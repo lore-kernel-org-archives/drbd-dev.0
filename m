@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211581;
-	b=iHptS3RLFPminzIAyr2WkXtDRtvpF82yuQ9ng/0ICawlrb5ZWiSljouYAL5EibTOM0EK
-	 uL+E/kpVHL9rGp+1TLIS2i3h+zHW5HgwUsr2hVeLCRZGLIlh1vvMm9jOG2Em5b9sdr2Rr
-	 mX0aOL8y4WlsnAW9mWAx/QmKCuisWrFh6mrDN/1DHn+gwFgNwpVyr4TNUSe3ZnF5nXTsK
-	 PayuKL5G62Du+bV7EmGe/ce64y126Qn0d3oURda1P1LjW8c7gsWI6tOOeSthVPFWKB4n+
-	 bKD+wNN6if9PvHZg8g/I6LRsvxojDvKCsc4Lftpcrs4UM4n4l3CrBxlgSmh2m+YRL5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211581;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796223662;
+	b=eHrszzAPRIVGSxrMqvVCk/9zDFxrF6LKtozGAjDBzfEsRuL8CzX5CKp/OrvRxUMFNSl/
+	 oc1RWkSPphqou6NLST41iyQl9IoF6R2gYl2qwgm0nmXbygi6x6P8GHVqyu5oNMJ/J8vl/
+	 C2Ahi29DGRdVhqVj8EAgANm4jSLGboIwo7piCKbXettTNAeIBuKP2Y8F8JzHgccz3cUPH
+	 j6KFmdLilRdkgbAOQBNnDuDmvTx+qVJO4Nbp5u9ShSuPATGMk/4nNCjkvn8vI6ssKhKgb
+	 jR7fJ3x7CtJ3eMv/V2eAfl0Uxe/oGjmUNel3x4Vz3+axvNMbWWiAXZyP8LqjUdGU9ww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hgEC4kWRvZlZG79DdMjHcPoTs4SVtYdNs7x9JLvbURs=;
-	b=AHS2nf3wQm4Qr6S6TDhX1wF5iZSe0wfYm7yfAvv7vFy+ta/q2/sHFOzejPaMkxCOp3sW
-	 Z7MyEMPQWoARuY/mruHRur9eeaA5cmYMq9sVu0oW97kPhCce5XeQQZBJaslkAzr0h2sky
-	 kAMAgRu4S7im4r5dCj6yNw5c+MlhIL+2CLrg8xPNKvzNj2CpZV02aEPWIWP92D5ESB04k
-	 x9vDYtfVi3cBTnMLPYgNpue35OmA1RyrHicEjyAytlTOb4GhiWSNmMBXlZITEEK/BuB5H
-	 7COt4PGH4suar+IHHF8vQcym+aurztDa/vYQ1xiMPWQrzHRYVFTz66MD8QEZSmjfdCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbExh6Z1;
-	arc=none smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
+	b=ayp508WsTyBzA+sF8nxY7/OSxcUHVQrjCZND47zcaILwTQDC9Myis/GQi9ZVsTv/v+YB
+	 nXQYd8xAws+EmD83+WJ2obxBkNsEnAz/1mQeQoLrwSExO2QAquxAU2gTMJdKdtNyMzDu/
+	 ni7ZR2RKP/LHqH5h0sFclyoV5Lcywr2EeVxioCzMvP1Yn9VJmM+ko+IIv4+TEFZ4i3GSD
+	 sVUQqCw/kSn2ZrWr6a6k2VK1J69BIb8Dqtt2mCVi0phSkqpE1mK76ztpgrw4yU66BiqHi
+	 +OwY7Wsk8HsggLGV70MF6IdXnMMlYZLK1nrOxSNzuRtpQUs70fy4aLwOL2442goyT5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dX2R6XQf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5343A606A323
-	for <drbd-dev@lists.linux.dev>; Wed,  2 Dec 2026 11:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5343A606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375DC606A325
+	for <drbd-dev@lists.linux.dev>; Wed,  2 Dec 2026 15:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375DC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbExh6Z1
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ab30d04674so12699241fa.2
-        for <drbd-dev@lists.linux.dev>; Wed, 02 Dec 2026 03:39:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dX2R6XQf
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so8637666a12.3
+        for <drbd-dev@lists.linux.dev>; Wed, 02 Dec 2026 07:01:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796223661; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QEPIMY12gTXdFdWfjNVVzqG9WUAyq5rcO4QYK35uMkX6exmb6E0CgE4vtOX8LsBBMh
+         PWV1icFIU0rxLSapM0KuxWHAFtMzc/F4ORY7HRurDUjOxHa6HWtb6GDV/ZSd6W3rmuWs
+         1gS1dD2KkGu2X0T3e/hilf4FAAjlBPmh2EXscZLlUYvhVUSVnEnP43JuiIrNKnTVMKyi
+         6gOPcEot1noXEwMDXRxb2nZKzpuRjvP0Un4tiZwOODC6uyW2F9R6hyVp1El45Cg8yOnq
+         Ti2JNbaKfgqVnU1WKCYMglZM02kco61VSKwjsiA9H8W2R6opDRti/rzp24rbApo4jWFj
+         mxRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
+        fh=SUbA1CDYoBDCCw+GBrV0tCWI5XK5OQYroan1CFJSd0U=;
+        b=W4zWmr500+c5TfhAxX4bQw3MiST2jgLh5cajuONnffOp4fOPV54zKXwglOhlQh9V/u
+         yzqaKmzYx+iNHRTVU1SIQa6TyBeNZ2B4KSjHxA3UilqSUPyIDGAd3la/ooaSqjRzPVhg
+         ZxhAy2qoWDFKJMqT8UeodLp2OIDmVx22rkrKuEGzvRY9Slj+MwDIKJVYA/1SMyb6UhEz
+         pgG1XrkkEv0kj4en0BHD2clL+enJm1yZ1NMUVgGlln0zOSWA/m6ApGy6yEFwNp2FeEWZ
+         gNjGydjrYGNflUs0wTyoUiuAhyb4s7+l3BSORucWjH3UPiZSzIBNtFyDp4PS4/hrV82v
+         74sA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796211579; x=1796816379; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hgEC4kWRvZlZG79DdMjHcPoTs4SVtYdNs7x9JLvbURs=;
-        b=BbExh6Z1Lrt7FV/m0hiGTnE6dFSvh82Kdqx30ZFd57srqVKNXmTOMow6/OBuzj816b
-         vimWCa/ne8VxYnWoLphmSKSWaF6QLmQS3o6pdhW6SM6nUi2OmLBgc0LUnCdbEisiK5eV
-         vxJHDJ0FShow7aIiUPnvvuZGPQcmksc2ccaL3TjU7kCzBUxXht6DHG+pDABjPGrk83nq
-         KN1zVkBeRC4Hx3XpAGomJ6GjCihFv3uANMrb3E1L+X0g59PfGN9qTN6PPy7Csdv26fc4
-         Bm8OnlTk9Sv5gcxoWt4CZ7asNUoZWTn1KVQEyTPti5CQ1FXjKpQbzvbrP9zAkhKqh/pP
-         K/6A==
+        d=linbit.com; s=google; t=1796223661; x=1796828461; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
+        b=dX2R6XQfYxGghDg5huWYc+uY+F9VtyUKz5D3U6tUwamGhOrP9gG0F4yBRQFl56oQUY
+         e4Iuq4Zl5IuY4eYwYkF3ganmuduqzCaN76llBEh7jCGTLOMg2QP9GILSHl3jOZTaSG7q
+         ZKdxe082Fu+9+c3OsZygZCkbYP4ca8Xn/p8ABLYJM7Z2BnYKDfxEs0yhhekOzgLloJSr
+         eAVCFdr5xQ/vtv1a2zpjzu4tqvDhYOW6KqHr5lnK9qJ0P/6viueQ+fDTczoKjpV+nPSC
+         g/QcFqtyL8xnnHRPO30dyWtKgm2EenvHnwEb0uuRAEZyfsCB7pof89qJEaKXrTYcFz9f
+         d9fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211579; x=1796816379;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hgEC4kWRvZlZG79DdMjHcPoTs4SVtYdNs7x9JLvbURs=;
-        b=blfM4qeAlYGWg4ZJzGgNZSVxZc8vOaKCWaPz5OIOFa2BY8rbM/J24Ui0k4eI4knomb
-         x0AL4fLSkIEBZdOS7ZEnmX0CoOBkn+nmJulI1hWYXa2prrVEs7W6JXSGMd38RB8VLrio
-         180vVlBL+/9+Tz07fhliGzxGTx5xi/Y3sCG1i2LCYCVgkOQhfOTbEw8o56GSPGWH8EuJ
-         dbVCeLrDSH4Uy50t5ZJunkK6//qNckn2hQbdssc3HjiKTP4tKAcHFcfuBZVDSwmBOarc
-         fAgdnyx/IlAyxxP6FTA7u9ZAQOz470XFB5FWqFCvKwLF0CpQV/jqjiq9hZmgxgh5GlA8
-         iqbg==
-X-Gm-Message-State: APuU4Z95C7qWEJlbsRycTE3N/KkBFyi7m9mqL+lFKfHE0lOiYATNo/Sb
-	kQqiWP/Eh5rWTP+UqHRyiVPs+vHQ3AG0/dNu23wWiep3igz4jP5PzYYI62QVcoYx0P32VQ==
-X-Gm-Gg: AZFdTZcPcy5qzUog99M3YFDtr1VmYn+uGjIIPnnPCGEl0jZ+adDGPU+AzJUaMy9AxGM
-	1cRacVPVCBcOGELocK4mvDeHXBklV3Z7btnJJ48H4kTErsTwY6FOmT6Pz+OxyNzmuHW/yCT0Yge
-	srgv3KvxpuuiSdmGv0nFPhDJs4tDVxxClRkEsviqQDm1OYZgunt2ZuuW4cfG/rHeIGjXeCAjR+p
-	NOcXwOstNNvWgpFV1Z/157+s5Mcrk+o85UwpTIBxcgZ3nXR3ttQIkZdo7HHmcLw78FEH7bjTBgj
-	P9c8qeWB03/A7EsVUNe106sWheHY6MOvEXLr6p7dZ22BEg41KaWFWXe0RrjeRuCN2BMVcwmqYgQ
-	ZaYrZtJn8ayhdAtEWlgD8abMjVHSGNSHjRL8fqdo4FCJF4Xeaj9rSlHfJa/5hMBshwqgktZ6mDG
-	W33zf8dvULFrA1vdUfpLFlACEGjYxrLFqh4GYf4lDltGIwm4hSsAyzWmzbHD+bJq60A5O5gLRWo
-	CoIa0itqjz50Ul0w8vHxqtnAMAaNUGqRDjOkchzbKweZq4X8trZ5QmaG1pXFJAkXlLxEhNKWQ==
-X-Received: by 2002:a05:651c:a110:20b0:3ab:1d67:caf with SMTP id 38308e7fff4ca-3ae7f7d1d48mr101065871fa.0.1796211579319;
-        Wed, 02 Dec 2026 03:39:39 -0800 (PST)
-Received: from localhost ([2a03:e2c0:5acd::2])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8052992esm96674301fa.24.2026.12.02.03.39.38
-        for <drbd-dev@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:39:38 -0800 (PST)
-From: Gleb Mekhrenin <mekhrenin@gmail.com>
-To: drbd-dev@lists.linux.dev
-Subject: [RFC PATCH] drbd: full resync for an Inconsistent SyncTarget on
- bitmap-peer-other
-Date: Wed, 02 Dec 2026 14:39:37 +0300
-Message-ID: <179621157740.72451.1497893062903032576@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796223661; x=1796828461;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
+        b=Pp/d29AOQVA025UhvyUCo0VB3Z46VVKMEX7wk3lMYeE5bG7TQCnV0gElWZRXRfrfVo
+         Nwu++na7ns1ewQSSI4ZadgaL8r9Q6v2Xa0IR6uMR4yXCMZjMRAeT27fSZwg2cNIY9SDT
+         aWzbDaWt7uwBRQxyU0cVUJxRbxwCVE3pV0wkYDcexcvdbTrhTVKgwPWJGFnqE4B5yJts
+         LJJWZzJ8TSEXvS1JkwLsysN9TDWIpFQ0fxhuBxk0MAEUIqXsgVvpv/m6iEFcPHXsr7x2
+         CP+U/r4rNqF8QctBZUHXJuHyBEv2+LCOSG9xVH111SWm3XyhnZxcc6/pNDJr4QqNcYIB
+         ZkyA==
+X-Gm-Message-State: APuU4Z8PWEHcakDxeptHLbRaC24kyYiImTwZDH3Cq8BRUwVnxo/f+2Dp
+	KJgFeZuwOyvrd6mupb4jZCQQ+Nd8lkiQzr4vE6lmqrEJnEhoHBgsXd03l/sCRIreuS5205A9cze
+	c3PdEuhByoofyL0p/dbglC7AXcwtMgDACRt5oZaepU/n+/WPZMNrWqa8=
+X-Gm-Gg: AZFdTZcqwV8ZKuZIJ7ZI66lc8Syp7prMNSZkEEvJkrevGvzzyhzcRw9MN1A7Ezwou9L
+	8W+fnvXO2y9Lb+36N2sXwP6Nq5puu9MB+IsSV9al88K6E/TZTgSZbBK5WC35Hx2Y3ct6zl/hN5E
+	TF6PJE0CtI7gQOF0lkJXKcrFOKGzfSh6fmCSQ3D40+pUMCBahiLA69a72OFcXejHEkjS0UzRBaZ
+	NpMkF1QvfksAYu1tx8R4j9qmJzIYU9dk9jvepei/M7SJTy4Py2jn50UZnEH3vaj5u+iaefTuIUi
+	nuzkExuPSOuE4z4XfuZYdkqMpBfJEmz091Z83RdAi5UMLGWiMSaTjHM8Gq01mB3keFvchJkchRi
+	5MqpZc8qVWh9WK/8f7zriJKR0m08KOvL7dScDMzmmOh5gwVAD0fWkRQ1PjqqBiS26IfaCUnkYHq
+	9XOJPOV2+xm4Z3esToUz33aHkiM/UXpT1e6WULlctw
+X-Received: by 2002:a05:6402:3222:b0:6b8:7e86:3e90 with SMTP id
+ 4fb4d7f45d1cf-6ba654bcff6mr29073679a12.38.1796223660220; Wed, 02 Dec 2026
+ 07:01:00 -0800 (PST)
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -93,159 +104,75 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261126103713.45457-1-ryugitae777@gmail.com> <20261127074019.53346-1-ryugitae777@gmail.com>
+In-Reply-To: <20261127074019.53346-1-ryugitae777@gmail.com>
+From: Philipp Reisner <philipp.reisner@linbit.com>
+Date: Wed, 2 Dec 2026 16:00:48 +0100
+X-Gm-Features: Aa3M54rMmqSHo-ha2RtJG8cZz2CTH7rU59DfylpNGEB4CxP693I1PShTgTu0vwo
+Message-ID: <CADGDV=Uj8uuBZkPmTMD4LXaeqBExENNjLShUmOC5DssMS6Wz4g@mail.gmail.com>
+Subject: Re: [PATCH] drbd: fix resync stall when P_RS_CANCEL_AHEAD overtakes
+ the state change
+To: ryugitae777@gmail.com
+Cc: drbd-dev@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A SyncTarget that is still Inconsistent takes the current UUID of its
-sync source when the resync starts. If the source then loses the Primary
-and the target first handshakes with a third diskful peer,
-drbd_uuid_compare() can match that adopted UUID with
-RULE_BITMAP_PEER_OTHER and return SYNC_TARGET_CLEAR_BITMAP.
-bitmap_mod_after_handshake() then clears the bitmap slot of the new peer
-and merges only the bitmap that the peer has relative to the old sync
-source.
+Hi Kitae,
 
-The bits that the target still needs from the old sync source are not in
-that bitmap. When DRBD aborts the old resync ("My sync source became a
-weak node, aborting resync!"), nothing resyncs these blocks, and the
-target becomes UpToDate after the resync from the third peer. Reads from
-the target then return stale data, and out-of-sync stays set between two
-UpToDate peers.
+Sorry for the silence. I applied your patch on the day you sent it and
+then forgot to tell you.
 
-If MDF_CONSISTENT is not set when SYNC_TARGET_CLEAR_BITMAP is chosen,
-set all bits in the slot of the new peer. None of our own slots is known
-to hold all blocks that the unfinished resync still owes us, and the
-state of the other connections can change at any time. The cost is a
-full resync in this case. The meta data flag is used because the disk
-state is still D_NEGOTIATING during attach.
+It is commit 27ce074c32b6 on drbd-9.2 and got merged into master from
+there. Both drbd-9.2.21 and drbd-9.3.5 contain it, so your 9.3.4 test
+setups get the fix with an update to 9.3.5.
 
-Reproduced with 3 diskful nodes and 1 diskless Primary on DRBD 9.3.5 and
-on 2b111550212c: without this change 4 of 4 runs left about 35000 of
-40000 4 KiB blocks stale on the target. With this change the new branch
-ran in 2 of 5 runs of the same sequence, and all 5 runs verified all
-blocks on all backing devices and through the Primary.
+I made one small change while applying it. With the timer re-armed
+every 100ms, the "peer pulled ahead during resync" message in
+make_resync_request() would repeat for as long as the flag is set. I
+moved it to got_NegRSDReply(), where it is logged once, at the point
+where SYNC_TARGET_TO_BEHIND gets set while we are SyncTarget.
 
-Signed-off-by: Gleb Mekhrenin <mekhrenin@gmail.com>
----
+I have seen your two new patches from Monday; I will look at them next.
 
-Notes (not for the commit message):
+Best regards,
+Philipp
 
-Symptom
 
-On one of our production clusters (Talos Linux, LINSTOR through Piraeus,
-DRBD 9.3.2) we found two UpToDate peers of one volume with 888 KiB
-out-of-sync between them. The state stayed for about three days and
-started when a move of the diskless Primary interrupted a resync.
-We recreated that replica and could not prove whether it held stale data.
-
-In a Talos lab (DRBD 9.3.2 and 9.3.5, LINSTOR) we reproduced the end
-state with PostgreSQL: one replica became UpToDate with stale heap, index
-and TOAST blocks, and PostgreSQL on a copy of it failed with
-"PANIC: could not locate a valid checkpoint". On 9.3.5 the pair showed
-Established, UpToDate and 354696 KiB out-of-sync.
-
-Without LINSTOR, on plain Linux, the kernel log of the target T shows:
-
-  uuid_compare()=target-clear-bitmap by rule=bitmap-peer-other
-  Resync source provides bitmap (node_id=0)
-  Began resync as PausedSyncT (will sync ~21 MB)
-  My sync source became a weak node, aborting resync!
-  repl( PausedSyncT -> Established ) [abort-resync]
-  disk( Inconsistent -> UpToDate ) [resync-finished]
-
-Sequence
-
-4 VMs, Ubuntu 26.04, kernel 7.0.0, drbd-utils 9.34.3 (54d5a64e).
-Node-id 0..2 diskful (A, T, C), node-id 3 diskless Primary (P).
-Protocol C, quorum majority, connection-mesh, internal meta data.
-
-1. P writes generation 1 of 40000 4 KiB blocks. Each block carries
-   a generation tag and a SHA-256.
-2. Disconnect T from all peers. P writes generation 2.
-3. Lower the resync rate between A and T. Connect T to A only. A becomes
-   SyncSource of T, and T takes the current UUID of A.
-4. P writes generation 3 and keeps a writer running.
-5. Drop the traffic between A and P for 24 s while A is SyncSource of T.
-   A becomes Outdated. P and C move to a new current UUID.
-6. Connect T to C and wait for Connected. Then connect T to P.
-
-Result without the patch: 4 of 4 runs failed (9.3.5 twice, 2b111550212c
-twice). About 35000 of 40000 blocks on the backing device of T held
-generation 1. Reads of /dev/drbd0 on P returned about 11750 blocks of
-generation 1. With the patch, the full-resync branch ran in 2 of 5 runs
-of this sequence. In the other 3 runs the timing did not reach it. In
-all 5 runs, every block verified on every backing device and through P.
-A run with the old connect order and a control run without the cut also
-passed, and the new branch did not run in them. If T connects to P
-before C, 9.3.5 does "resync-again" and the bug does not show.
-
-Reproducer
-
-The scripts run the steps above through ssh and drbdsetup and verify
-every block at the end:
-https://gist.github.com/CBEPX/aebf8df0fbf69c8a8f4a782ed1e7bd6d
-
-Workaround
-
-None known. We detect the state with an alert on two UpToDate peers whose
-out-of-sync does not decrease for 15 minutes, and we recreate the replica
-that was SyncTarget.
-
-Tests of the patch
-
-- checkpatch.pl from v7.0 through misc/checkpatch.sh commits: 0 errors,
-  0 warnings. --strict on the patch: no findings.
-- W=1 C=1 build with sparse v0.6.5-rc1-94-g0d159c10 against kernel
-  7.0.0: the same diagnostics as 2b111550212c, no new ones.
-- Not tested: LINSTOR or Talos with this patch, and DAX/PMEM.
-- Earlier versions did not set all bits. They ORed own bitmap slots into
-  the slot of the new peer: first the slot of the node named in the
-  handshake plus the slots of SyncTarget connections, then all own
-  slots. Both passed the same sequence. Review found cases that they do
-  not cover: the connection state can change between the UUID compare
-  and the bitmap update, a slot can be freed by forget-peer, and the
-  slot of the new peer can itself hold bits of a PausedSyncT connection
-  before it is cleared. We could not show that a union of slots covers
-  the unfinished resync, so this version does a full resync. If you know
-  an invariant that makes a union safe, a smaller resync is possible.
-
-Open questions
-
-- Should this be decided earlier, in drbd_uuid_compare(), so that
-  RULE_BITMAP_PEER_OTHER is not taken while the local meta data is not
-  consistent?
-- After the abort, the out-of-sync bits between T and A stay set, as in
-  GitHub issue #169. e8f97cc does not seem to reach the abort-resync path.
-- drbd_bm_set_many_bits(), like the other users of __bm_op(), returns
-  early when bm_pages is NULL. That seems to be the case for a bitmap on
-  DAX/PMEM. If so, this patch and the existing "Setting all bitmap bits"
-  path in SYNC_SOURCE_COPY_BITMAP do not set bits there. We did not test
-  DAX.
-
- drbd/drbd_receiver.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drbd/drbd_receiver.c b/drbd/drbd_receiver.c
-index a60031014..edcbd8e0d 100644
---- a/drbd/drbd_receiver.c
-+++ b/drbd/drbd_receiver.c
-@@ -6756,6 +6756,18 @@ static int bitmap_mod_after_handshake(struct drbd_peer_device *peer_device, enum
- 			return -ECONNABORTED;
- 		drbd_bm_slot_lock(peer_device, "bm_clear_many_bits sync_handshake", BM_LOCK_BULK);
- 		drbd_bm_clear_many_bits(peer_device, 0, -1UL);
-+		/* While our data is not consistent, the rule matched a current UUID
-+		 * that we took from the source of an unfinished resync.  The peer
-+		 * only sends its bits relative to node peer_node_id, and none of our
-+		 * slots is known to hold all blocks that the unfinished resync still
-+		 * owes us.  Resync everything, or we become UpToDate with stale
-+		 * blocks.  Decide on the meta data flag: during attach the disk is
-+		 * still D_NEGOTIATING.
-+		 */
-+		if (!drbd_md_test_flag(device->ldev, MDF_CONSISTENT)) {
-+			drbd_info(peer_device, "Inconsistent, full resync\n");
-+			drbd_bm_set_many_bits(peer_device, 0, -1UL);
-+		}
- 		drbd_bm_write(device, NULL);
- 		drbd_bm_slot_unlock(peer_device);
- 		drbd_resume_io(device);
--- 
-2.54.0 (Apple Git-157)
-
+On Fri, Nov 27, 2026 at 8:40=E2=80=AFAM Kitae Yoo <ryugitae777@gmail.com> w=
+rote:
+>
+> Hi,
+>
+> More test data for this patch, on a setup the original notes did not
+> cover (more than two nodes, newer kernel):
+>
+>   DRBD 9.3.4 (Ubuntu PPA 9.3.4-1ppa1~resolute1), kernel 7.0.0-43-generic,
+>   3 diskful nodes on one 1GbE LAN, replication over a WireGuard tunnel,
+>   protocol A, on-congestion pull-ahead, congestion-fill 8M,
+>   sndbuf-size 10M, 20G volume, resources managed by LINSTOR 1.35.2.
+>
+>   Workload on the primary, after the initial sync had finished:
+>   12 bursts of 20s 64k random writes (fio, iodepth 16, direct I/O)
+>   with 5s pauses in between.
+>
+> Unpatched, 4 runs: a resync stalled in every run. Each stalled target
+> sat at done:0.00 with about 4GB out of sync and "postponing
+> start_resync" repeating; in the first run both secondaries stalled at
+> the same time and stayed that way for more than 15 minutes until I
+> reconnected. In the run I inspected in detail, the target's log shows
+> the case 1 order from the patch notes. A disconnect/connect recovered
+> every time.
+>
+> Patched module on all three nodes, 3 runs of the same workload:
+> 0 stalls. Every "peer pulled ahead during resync" on a target was
+> followed by "peer back from ahead, resuming resync requests", and the
+> resync finished about 90s after the last burst. Online verify between
+> all three pairs found no differences after each run (patched and
+> unpatched).
+>
+> The stale "postponing start_resync" messages from the side note still
+> show up with the patch, about 2000 lines per run on each target.
+>
+> Thanks,
+> Kitae
+>
