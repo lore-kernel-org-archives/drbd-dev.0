@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796223662;
-	b=eHrszzAPRIVGSxrMqvVCk/9zDFxrF6LKtozGAjDBzfEsRuL8CzX5CKp/OrvRxUMFNSl/
-	 oc1RWkSPphqou6NLST41iyQl9IoF6R2gYl2qwgm0nmXbygi6x6P8GHVqyu5oNMJ/J8vl/
-	 C2Ahi29DGRdVhqVj8EAgANm4jSLGboIwo7piCKbXettTNAeIBuKP2Y8F8JzHgccz3cUPH
-	 j6KFmdLilRdkgbAOQBNnDuDmvTx+qVJO4Nbp5u9ShSuPATGMk/4nNCjkvn8vI6ssKhKgb
-	 jR7fJ3x7CtJ3eMv/V2eAfl0Uxe/oGjmUNel3x4Vz3+axvNMbWWiAXZyP8LqjUdGU9ww==
+	t=1796228039;
+	b=pPk5tvSJucInfLIb+CFoljdE15wCd8skg8x1RM00ApzOBIn1wkfSRx/rIRJ7fqzAxOPd
+	 dhkqRXEl7XkvXeWfdOpzBLMLpcKgeskFLLrdeJWjn8ntiRXaetuqjm28cdDzeicKxG7ZG
+	 tJGrlRO3B7K+MrmNGQEOyRmiCdrHSBgCg27IB28dwO72JCpJ0KT6bZqvxCofOIySeVdFI
+	 A8qRiWA3c+6GT3h69hAvF8icWl6zYSt27O4PwMrm3dm2DdijjkuGMfi0a5VHx1yh73f1l
+	 iu4qWp8YrxRY7kqo/6uu01q+6itMykmMEI2rREVE0ly1Jd4S75CTqZoOI4QRDsFI2bQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
-	b=ayp508WsTyBzA+sF8nxY7/OSxcUHVQrjCZND47zcaILwTQDC9Myis/GQi9ZVsTv/v+YB
-	 nXQYd8xAws+EmD83+WJ2obxBkNsEnAz/1mQeQoLrwSExO2QAquxAU2gTMJdKdtNyMzDu/
-	 ni7ZR2RKP/LHqH5h0sFclyoV5Lcywr2EeVxioCzMvP1Yn9VJmM+ko+IIv4+TEFZ4i3GSD
-	 sVUQqCw/kSn2ZrWr6a6k2VK1J69BIb8Dqtt2mCVi0phSkqpE1mK76ztpgrw4yU66BiqHi
-	 +OwY7Wsk8HsggLGV70MF6IdXnMMlYZLK1nrOxSNzuRtpQUs70fy4aLwOL2442goyT5w==
+	bh=c5ywbRK6Zbmv3opFskn4CgXA1wTVqXrkkhR5pGKyQb0=;
+	b=LGCeG/pWO56Mm9rlolA3XuPRBHwrCirVMbFjq84/2sSHoHXQ9OSVcDVMOTC0Rg/dvMqF
+	 2AxgeI6WgWLS5yotKv/eXdY+6I2ckd9u5U+9vUXxRIJNKyGXfC6FViZh9rZF7M+yOf7cb
+	 b0fpfglaYgXs2a05XqZvU6hQKR8CCOmEvPNZAmyegUR20vsL6fiLS50lolTPDeGo7nXcf
+	 BgJyZBBGC41OG+5bd2b85gFwdsGMXU/F5nrqPToDWWq2YeT2Bzxv/FuuEtEDBVQr+lu2R
+	 58hPSpmQSSIEcuSSYhdJjHU9nUcKQTUz4sYcYCAiJPGVHw1s4msxwmsKkf8/fiG7fjg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dX2R6XQf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ugcIZcI4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375DC606A325
-	for <drbd-dev@lists.linux.dev>; Wed,  2 Dec 2026 15:01:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375DC606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B294A606A322
+	for <drbd-dev@lists.linux.dev>; Wed,  2 Dec 2026 16:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B294A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dX2R6XQf
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so8637666a12.3
-        for <drbd-dev@lists.linux.dev>; Wed, 02 Dec 2026 07:01:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796223661; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ugcIZcI4
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c4322d310e7so1274822866b.0
+        for <drbd-dev@lists.linux.dev>; Wed, 02 Dec 2026 08:13:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796228037; cv=none;
         d=google.com; s=arc-20260327;
-        b=QEPIMY12gTXdFdWfjNVVzqG9WUAyq5rcO4QYK35uMkX6exmb6E0CgE4vtOX8LsBBMh
-         PWV1icFIU0rxLSapM0KuxWHAFtMzc/F4ORY7HRurDUjOxHa6HWtb6GDV/ZSd6W3rmuWs
-         1gS1dD2KkGu2X0T3e/hilf4FAAjlBPmh2EXscZLlUYvhVUSVnEnP43JuiIrNKnTVMKyi
-         6gOPcEot1noXEwMDXRxb2nZKzpuRjvP0Un4tiZwOODC6uyW2F9R6hyVp1El45Cg8yOnq
-         Ti2JNbaKfgqVnU1WKCYMglZM02kco61VSKwjsiA9H8W2R6opDRti/rzp24rbApo4jWFj
-         mxRw==
+        b=X4e/A+wgaJ4SaajZWeWXHXC3Gnc7xeuvVIu3cupAVx6orhH8gCOqYFfI23I5b+Jvoh
+         oZobgBZneqdBQheAXcTzFeyP0UsrOfqhXz8zrFSqWxsri9hiWnqN7nx2TLKZqJYyBo67
+         rNmHtgkUWft+cAlE3tIvjPgjxWLm2eTglLjh1xonfnWx8GMOYriTeRZ7FO04u7bOpI8u
+         uxC3iEKnZOuPVU+YRl7qOX4yZpUM8TQBRryqgok73J8X545qhBICTehNbuxsT3Omn9C4
+         B1bodwTYJmUTaFcR9qUrMZ17P/QhQ6bqKV2HKzLtIhkkkBqNjzUVusybTzKgof68uvzG
+         aOfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
+        bh=c5ywbRK6Zbmv3opFskn4CgXA1wTVqXrkkhR5pGKyQb0=;
         fh=SUbA1CDYoBDCCw+GBrV0tCWI5XK5OQYroan1CFJSd0U=;
-        b=W4zWmr500+c5TfhAxX4bQw3MiST2jgLh5cajuONnffOp4fOPV54zKXwglOhlQh9V/u
-         yzqaKmzYx+iNHRTVU1SIQa6TyBeNZ2B4KSjHxA3UilqSUPyIDGAd3la/ooaSqjRzPVhg
-         ZxhAy2qoWDFKJMqT8UeodLp2OIDmVx22rkrKuEGzvRY9Slj+MwDIKJVYA/1SMyb6UhEz
-         pgG1XrkkEv0kj4en0BHD2clL+enJm1yZ1NMUVgGlln0zOSWA/m6ApGy6yEFwNp2FeEWZ
-         gNjGydjrYGNflUs0wTyoUiuAhyb4s7+l3BSORucWjH3UPiZSzIBNtFyDp4PS4/hrV82v
-         74sA==;
+        b=sFyvLFM8gSHmDPGuqMeP5MfS8zFSsqETxvhENyFim6uDg1vM/jHhHUJSedqdCGEg3t
+         v32BWWKvwMMNPain8jfptb8YFMotAs3ehPpzUEE+4ac9g9zfgmIslLhTXgbYpk+eu/La
+         Xqwe9P7I025sPDgqx7JeS2mbUorSQoa+IWQuj5I2zvALRXXqhD4mXlC+VTWCXteYl8SA
+         cj0anjOKC78A4+a5gX0NsjimingF39rus8YZQI9ffbCAlGVzvPZxANAt2SDZyQiMEqbX
+         a7zbKHI3iivWgaCuoCRk/o/LK/8JcFxV3XpQ16AC2zzo/WvllZnAJRyXcRWWhjpLZC/H
+         QAAQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796223661; x=1796828461; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1796228037; x=1796832837; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
-        b=dX2R6XQfYxGghDg5huWYc+uY+F9VtyUKz5D3U6tUwamGhOrP9gG0F4yBRQFl56oQUY
-         e4Iuq4Zl5IuY4eYwYkF3ganmuduqzCaN76llBEh7jCGTLOMg2QP9GILSHl3jOZTaSG7q
-         ZKdxe082Fu+9+c3OsZygZCkbYP4ca8Xn/p8ABLYJM7Z2BnYKDfxEs0yhhekOzgLloJSr
-         eAVCFdr5xQ/vtv1a2zpjzu4tqvDhYOW6KqHr5lnK9qJ0P/6viueQ+fDTczoKjpV+nPSC
-         g/QcFqtyL8xnnHRPO30dyWtKgm2EenvHnwEb0uuRAEZyfsCB7pof89qJEaKXrTYcFz9f
-         d9fg==
+        bh=c5ywbRK6Zbmv3opFskn4CgXA1wTVqXrkkhR5pGKyQb0=;
+        b=ugcIZcI4MfnyS3jLLTf9piEVu/VViYtWT/up9vftCOGirr563ai5T7jwInF5dNtUH1
+         FGAHetPbWma7slbhMkBtA99LL00NUWfJ8h9ItDbaP4RXUSmaK4m/yEuwu2QRlFsVY7j/
+         yt3p7AdSmxHse+qocqZDKao6aN6BflD2/d6jCebspgOBiNXdH40flQQY9Rgd9Lf7kJA9
+         qeiPfOl0EUw+YDNudDfbSZY0XSR0QnjsP3sjbGDBs0P+j5T5knA6lMk0YqCI2zGnMx3s
+         eEmrE+knu0W4GGCTy7ZJQ+OQ9HAJ31nkDnslasmkmyg0adH6qP3tY8k6L8qmI7/StrP5
+         aUug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223661; x=1796828461;
+        d=1e100.net; s=20260707; t=1796228037; x=1796832837;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nupKDcuA9fB+zoaM4OD3dB0ktr5iNhAsh2MT7UfOU4Q=;
-        b=Pp/d29AOQVA025UhvyUCo0VB3Z46VVKMEX7wk3lMYeE5bG7TQCnV0gElWZRXRfrfVo
-         Nwu++na7ns1ewQSSI4ZadgaL8r9Q6v2Xa0IR6uMR4yXCMZjMRAeT27fSZwg2cNIY9SDT
-         aWzbDaWt7uwBRQxyU0cVUJxRbxwCVE3pV0wkYDcexcvdbTrhTVKgwPWJGFnqE4B5yJts
-         LJJWZzJ8TSEXvS1JkwLsysN9TDWIpFQ0fxhuBxk0MAEUIqXsgVvpv/m6iEFcPHXsr7x2
-         CP+U/r4rNqF8QctBZUHXJuHyBEv2+LCOSG9xVH111SWm3XyhnZxcc6/pNDJr4QqNcYIB
-         ZkyA==
-X-Gm-Message-State: APuU4Z8PWEHcakDxeptHLbRaC24kyYiImTwZDH3Cq8BRUwVnxo/f+2Dp
-	KJgFeZuwOyvrd6mupb4jZCQQ+Nd8lkiQzr4vE6lmqrEJnEhoHBgsXd03l/sCRIreuS5205A9cze
-	c3PdEuhByoofyL0p/dbglC7AXcwtMgDACRt5oZaepU/n+/WPZMNrWqa8=
-X-Gm-Gg: AZFdTZcqwV8ZKuZIJ7ZI66lc8Syp7prMNSZkEEvJkrevGvzzyhzcRw9MN1A7Ezwou9L
-	8W+fnvXO2y9Lb+36N2sXwP6Nq5puu9MB+IsSV9al88K6E/TZTgSZbBK5WC35Hx2Y3ct6zl/hN5E
-	TF6PJE0CtI7gQOF0lkJXKcrFOKGzfSh6fmCSQ3D40+pUMCBahiLA69a72OFcXejHEkjS0UzRBaZ
-	NpMkF1QvfksAYu1tx8R4j9qmJzIYU9dk9jvepei/M7SJTy4Py2jn50UZnEH3vaj5u+iaefTuIUi
-	nuzkExuPSOuE4z4XfuZYdkqMpBfJEmz091Z83RdAi5UMLGWiMSaTjHM8Gq01mB3keFvchJkchRi
-	5MqpZc8qVWh9WK/8f7zriJKR0m08KOvL7dScDMzmmOh5gwVAD0fWkRQ1PjqqBiS26IfaCUnkYHq
-	9XOJPOV2+xm4Z3esToUz33aHkiM/UXpT1e6WULlctw
-X-Received: by 2002:a05:6402:3222:b0:6b8:7e86:3e90 with SMTP id
- 4fb4d7f45d1cf-6ba654bcff6mr29073679a12.38.1796223660220; Wed, 02 Dec 2026
- 07:01:00 -0800 (PST)
+        bh=c5ywbRK6Zbmv3opFskn4CgXA1wTVqXrkkhR5pGKyQb0=;
+        b=vjUrCDdz2n5dO8FQ+2d/XH1FZuu9aQ20uR5CNuMvzZwBi6s3R3eejQIHNfSj6+Yoq2
+         t0k/C2nn7WD+JuhyhBCt9xjcijVScXf3gR6qIRKijuYkhyBkjaQY6s2eDzGNhWBVzY0W
+         Hqz48yARRUb0qr9+KAKe6Wlk6EekFafBH+ggwQzCYloqjCiiC6U33qkUCHvGa34Qjin4
+         q1r5fjjIS1B4oZgZvjhABWggA+MrGzAbg97VRU+/VxsjSh/e2O9fEkgQ2MCJ0VENt2La
+         qlWvwDdv6CZKl89JXYJlqASaXt7HTODFQVF6/NCSmWg/ljsm79KK4R5wte7D2tFN0NM6
+         PHyg==
+X-Gm-Message-State: APuU4Z9LnqANTv59/bmao9oKoT/AW2F0XZf2QIw4CoS9Ek1NOL1+kf4Z
+	coRCz1TxYDIlJ2NO/YAIoNzTMTUofTjH7egzqGYwlUG5SI7tClPjWsJjQmrlwD1ak683WdLxCOt
+	DzXStikSkvvc7OL0vhkp1d4q1jxE1fn6GmQZTYKcV6A==
+X-Gm-Gg: AZFdTZdSb4eH4GRpg/e0801SoLcXtm4sE4Uw4Nwgrqg13WUyis/a55Cvf1Lewr5+HiY
+	gP3ohQ07IFZG31VCNu4IwoQ+6Jd1B2CRUK8NvoGK9zoCQWzp+RJIqeGIfakIWCUCRshCB/oXH2Y
+	rbEaXaMsYkqbMrgRXb8s87JwcrGz5izOMd7nHKzREKuDhsjh1PMy9Vy6RktzG4SUAwV98SjTpHc
+	eFRykCsyOPYWtpiFbiJhB7Ns/6yvIu2FDLIUEopXSAYR/57aM6XqaeQ5yVx2mag9aMJBl6oBONv
+	Exj72oiSDQvGLXBzWBHk+6bpGCIHBmpEXVg0KkdZm2ZS5ZDdyMW9GL81xyeEK4UBo5hc322fw9I
+	yjm7pjnZXGQYUnMTZmV/NE90G6HpmJym3qNsjDJPI2VtUA0rRLKe1ygAFNoJ84X7Y+yP2zPccyK
+	g9wS9nBq7hS2BXruddeUI6cEbaIZISPx6vtg6z2A5X
+X-Received: by 2002:a17:907:e11a:b0:c3f:98d4:dfe2 with SMTP id
+ a640c23a62f3a-c513aac21bemr2168376666b.18.1796228036999; Wed, 02 Dec 2026
+ 08:13:56 -0800 (PST)
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -104,14 +104,13 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126103713.45457-1-ryugitae777@gmail.com> <20261127074019.53346-1-ryugitae777@gmail.com>
-In-Reply-To: <20261127074019.53346-1-ryugitae777@gmail.com>
+References: <20261130070234.62459-1-ryugitae777@gmail.com>
+In-Reply-To: <20261130070234.62459-1-ryugitae777@gmail.com>
 From: Philipp Reisner <philipp.reisner@linbit.com>
-Date: Wed, 2 Dec 2026 16:00:48 +0100
-X-Gm-Features: Aa3M54rMmqSHo-ha2RtJG8cZz2CTH7rU59DfylpNGEB4CxP693I1PShTgTu0vwo
-Message-ID: <CADGDV=Uj8uuBZkPmTMD4LXaeqBExENNjLShUmOC5DssMS6Wz4g@mail.gmail.com>
-Subject: Re: [PATCH] drbd: fix resync stall when P_RS_CANCEL_AHEAD overtakes
- the state change
+Date: Wed, 2 Dec 2026 17:13:44 +0100
+X-Gm-Features: Aa3M54qLz6r2YijBTsSagO-JOQf_0MN5q5k04jblrhj3fDaOUMVO3dsxHgt4LUs
+Message-ID: <CADGDV=XsWg9vJMQ7Jb3y3+KUzdVbBKdo7kgKbD--UDiDqwM-9w@mail.gmail.com>
+Subject: Re: [PATCH] drbd: drop a postponed resync start that outlived its resync
 To: ryugitae777@gmail.com
 Cc: drbd-dev@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
@@ -119,60 +118,82 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Kitae,
 
-Sorry for the silence. I applied your patch on the day you sent it and
-then forgot to tell you.
-
-It is commit 27ce074c32b6 on drbd-9.2 and got merged into master from
-there. Both drbd-9.2.21 and drbd-9.3.5 contain it, so your 9.3.4 test
-setups get the fix with an update to 9.3.5.
-
-I made one small change while applying it. With the timer re-armed
-every 100ms, the "peer pulled ahead during resync" message in
-make_resync_request() would repeat for as long as the flag is set. I
-moved it to got_NegRSDReply(), where it is logged once, at the point
-where SYNC_TARGET_TO_BEHIND gets set while we are SyncTarget.
-
-I have seen your two new patches from Monday; I will look at them next.
+Applied, thanks. It is commit f05e633fa940 on drbd-9.2 and will reach
+master with the next merge from there. It will be part of 9.2.22 and
+9.3.6.
 
 Best regards,
 Philipp
 
 
-On Fri, Nov 27, 2026 at 8:40=E2=80=AFAM Kitae Yoo <ryugitae777@gmail.com> w=
+On Mon, Nov 30, 2026 at 8:02=E2=80=AFAM Kitae Yoo <ryugitae777@gmail.com> w=
 rote:
 >
-> Hi,
+> do_start_resync() postpones itself while a previous resync is still
+> active and retries every HZ/10. When the start for a Behind->SyncTarget
+> transition is posted a second time while the resync it asked for is
+> already running, the second instance finds that very resync active and
+> keeps postponing until it ends. It then fires from Established and calls
+> drbd_start_resync() for a transition that has already happened.
 >
-> More test data for this patch, on a setup the original notes did not
-> cover (more than two nodes, newer kernel):
+> On a 3-node setup (protocol A, on-congestion pull-ahead, one slow
+> link) this showed up as about 2,000 "postponing start_resync ..." lines
+> per run on the slow target, followed by a start from Established once
+> the real resync had finished.
 >
->   DRBD 9.3.4 (Ubuntu PPA 9.3.4-1ppa1~resolute1), kernel 7.0.0-43-generic,
->   3 diskful nodes on one 1GbE LAN, replication over a WireGuard tunnel,
->   protocol A, on-congestion pull-ahead, congestion-fill 8M,
->   sndbuf-size 10M, 20G volume, resources managed by LINSTOR 1.35.2.
+> The callers that post RS_START (resync-after-behind in receive_state(),
+> the Ahead->SyncSource timer in drbd_req.c, and the postpone timer
+> itself) all do so while the peer device is Behind or Ahead, and retries
+> from drbd_start_resync() set B_RS_H_DONE first. So a start that finds
+> the peer device in any other state, without B_RS_H_DONE, is stale: log
+> it and drop it.
 >
->   Workload on the primary, after the initial sync had finished:
->   12 bursts of 20s 64k random writes (fio, iodepth 16, direct I/O)
->   with 5s pauses in between.
+> Tested on DRBD 9.3.4 (same hunk applies to master and compiles), kernel
+> 7.0.0-43, 3 diskful nodes, LINSTOR, 2 cycles of the workload above on
+> each module:
 >
-> Unpatched, 4 runs: a resync stalled in every run. Each stalled target
-> sat at done:0.00 with about 4GB out of sync and "postponing
-> start_resync" repeating; in the first run both secondaries stalled at
-> the same time and stayed that way for more than 15 minutes until I
-> reconnected. In the run I inspected in detail, the target's log shows
-> the case 1 order from the patch notes. A disconnect/connect recovered
-> every time.
+>   unpatched: about 2,000 "postponing" lines per run, stale starts
+>              fired from Established
+>   patched:   0 "postponing" lines, 0 starts from Established,
+>              "dropping stale start_resync" 3-4 times while the real
+>              resync was running, every resync completed, no
+>              out-of-sync bits left on any Established pair
 >
-> Patched module on all three nodes, 3 runs of the same workload:
-> 0 stalls. Every "peer pulled ahead during resync" on a target was
-> followed by "peer back from ahead, resuming resync requests", and the
-> resync finished about 90s after the last burst. Online verify between
-> all three pairs found no differences after each run (patched and
-> unpatched).
+> Signed-off-by: Kitae Yoo <ryugitae777@gmail.com>
+> ---
+>  drbd/drbd_sender.c | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
 >
-> The stale "postponing start_resync" messages from the side note still
-> show up with the patch, about 2000 lines per run on each target.
+> diff --git a/drbd/drbd_sender.c b/drbd/drbd_sender.c
+> --- a/drbd/drbd_sender.c
+> +++ b/drbd/drbd_sender.c
+> @@ -3223,6 +3223,21 @@
 >
-> Thanks,
-> Kitae
+>  static void do_start_resync(struct drbd_peer_device *peer_device)
+>  {
+> +       enum drbd_repl_state repl_state =3D peer_device->repl_state[NOW];
+> +
+> +       /* A Behind->SyncTarget or Ahead->SyncSource start can outlive th=
+e resync
+> +        * it asked for: the postpone condition below is then satisfied b=
+y that
+> +        * very resync until it ends, and the start fires from Establishe=
+d.
+> +        * Retries from drbd_start_resync() (B_RS_H_DONE) may start from =
+other
+> +        * states. */
+> +       if (!test_bit(B_RS_H_DONE, peer_device->flags) &&
+> +           repl_state !=3D L_BEHIND && repl_state !=3D L_AHEAD) {
+> +               drbd_info(peer_device, "dropping stale start_resync (%s, =
+%lu bits)\n",
+> +                         drbd_repl_str(repl_state), drbd_bm_total_weight=
+(peer_device));
+> +               clear_bit(AHEAD_TO_SYNC_SOURCE, peer_device->flags);
+> +               return;
+> +       }
+> +
+>         /*
+>          * Postpone resync in any of these situations:
+>          * - There is still activity from a previous resync according to =
+rs_pending_cnt.
 >
