@@ -1,85 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629127;
-	b=vP7EAzi6/2XBxW471X08dnWR/BwImlcdWsgq4De9kEwxhFoSoQ/BkXw8WKKLEgAqVplv
-	 kt300zPqGnWyOn8HSDk98qW5LGzLTTEXxGbFNTdQ0Dw21uAJ0FlFrgQ1K31wBXpw6B6qR
-	 L05LRdFC7fQ5bbj6EtUVChB7W7uNoLqV6fNY2I8F4YGTo6/biI75U3oveHLsM4+7+7oDq
-	 Xgi7uKohdYypKsqxDgw0fzRX8sK2XF8hOGTQmmgP8YL7nUfLBQCzIzRQolxaiZkQvrVyz
-	 Ww8+k9syNsIZqEUuARfyFvZMMe3nGGe3qdQaMJ3o8SY6dowdpEqXA1giX8YcttnBVlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629127;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0ZXhnpt/H69/3LaMcNciWVQVzbplFKmuT1aKFldW3Wo=;
-	b=1cJV2gEJUbLVTUgvaO1YjSj02eaLgkWwggq3XfrwtZo9ZcZn7TtE1tdKsC+LyYfscWmd
-	 BvxU0S2H3ipkXb2Ee8SK1jGvWIFy76nWy07erxfHyVcUkxte8yoJ14c0fmM8DpxOgozK+
-	 /dsTcNUOWX67gF78Xk5m4lDm4aqEx1lm07Yfy/IhJAPna27PzjmnvgrTuJ6CIZBqo4uZH
-	 MlkUEL67S+gpe3B8vKXndMvEhjDfDMwoIMrdZ8h3o8O5FUqo1f7JVS3AhcvCOJgkqig90
-	 9VaYxLTFZFsnWEkfvwFBjUJdhauYqjS3tH0lzAEksNW6/q761YQ/2p+WIMgtuTKkFRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RXre/OWH";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BC7606A31D;
-	Mon,  7 Dec 2026 07:38:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXre/OWH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796629127;
-	b=GYah00Yb6AQExgeLskcUgtuGd0KMoqLAkC20e75GGEM+GROHOdaZGO8MVJwvPxWSBPr0
-	 LhMEdcByzpGmBB4lQBcf8Kw8vvLiddnkujlZTbtXWz+KMc2zHuGolc2+FHBC+7nSIpK86
-	 VdzsVgxkxnYFDaLFugy5sBZ544Xo4N2gQrPzbo/PDGGMf6iHh2jmVsGExW1JlP6gpT2oS
-	 StiKGlMw9db7Nl/aQC+mQoX/SqFPxZkCvR14kqKldDAuL5EROEYc1KkApsvTvGeaFtCNM
-	 rqR0XRJs3/SLEKz9040RUDot1nL+t2vDf3X7hdV+ppVuzSF30k+Qvi8n7yE4eBmig3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796629127;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0ZXhnpt/H69/3LaMcNciWVQVzbplFKmuT1aKFldW3Wo=;
-	b=Hz8uzPMR0f9mOsdq21JNqQa3VojY5Rig0cHSthII4BQYkxiK/11Ok1Cb/2DMJXMer8WA
-	 ChYRrTcWXUfwXaaVpdadFeuGEucHERhKVjtS1Ce88wLPDlRQDK6uUZyej4UkWhVsO7TRb
-	 /Yv0TMCB30Y+gBm59Dzf9FgQqnJ0+HaP90RuEkXVoVOFvohTewYn7stBEpwye9E3Qf3yl
-	 x67YPEPOmwwIrbhL+6o3JD3R7kODpPj3rVdKcY6E/etqTMKFkWE5pr4cw6FjkH09YNm+Z
-	 NVFkaLOuZbigcRV/9KO3TeODIGq4/dmS1c0VxiCVhT26ih1k73hasef3YWKVEzGfvQg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796663226;
+	b=THrm6sScqxE47zDkyWR/+WhI0u3m8NLvdNiAXnMBiRyC4R8XkqJwAwDCX2aO5U3H21yY
+	 KaLgMUWHzegS0rS33QmHOUjf6KDltbQ8SVHShNoWx1yPj2JlIMI1EmaYntxG0SuKrVdQw
+	 uHjxOkVGsYCDaDZ17akdAbHAlJ+CT1ELd3Hcmc6ugs3e41v2gdwfiE4anOeTNMVZ3+YWn
+	 UjePQsaI6UK4eySKjsHnUx9lpYMAALM7tpW68OCmXNg1Ix6qPL+T2ESaNMa2u4R9m/LgD
+	 RHCce54gNo03A9Dsi/hylnIrMrtZNTbOtDvc/So3cWaOvT/+w6d4oQp2ldxW6EHcPgA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+	b=Aw/4sY6s+/5M3m8Yb+xy6NSDGPYTExqJsje8LssjcjSH/DZvZQmTpRNxJ/T6XmqLEiP2
+	 J13sb5HNOw//q24IGRGPtpLgnre+614ksqbgveLW5jm9ibS5QunhYbhkCeBGc2hVDousk
+	 iQ5s2fo3RZNJHT/sSHvvlo/LyENi20ccs+0BFPwCztpcHmhorPUDtHptOy+yexxtzSWSf
+	 le19XnBqvz4cNT2nJgtPrH4d2sdwdIXv/RiUy68KAsvdJAOc2LIk83x2ww+Qc1Ie270pr
+	 B8ZnEiT0A6HZUgrGDiMNDY3rl9IMhFgYTJr2uqKYWDZ5zoqiC++ff6E/+F9+0/9Pcgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 96A351F00936;
-	Mon,  7 Dec 2026 07:38:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629127;
-	bh=0ZXhnpt/H69/3LaMcNciWVQVzbplFKmuT1aKFldW3Wo=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=RXre/OWHGFswhz/1xx0DNWnD4hMiNrx1DcKjZUbaLORXUe9qRnIMoYB9AzfW+5nWS
-	 9OG63C7Wi3fyonEow4STv+6JMn7pISo98dFzkD49DeeV1FEGB0WrSrdGGKS+/XvzC1
-	 vq/JPFuehPs83uLWbSDjJDM5znHhmsrJFYrHswCbVwxbfHZ1ZZf9IO41XVletWKsdH
-	 5TyQtZ21WDzNuddY4GU4Gy6uhZEdXERX3AQLqaxuOmaN9vLqZQdSizbWYlVyU0VL3g
-	 yQUrmzs/RZjgWuuBQCrU3lHWtpo/RtctBzEbcjhr8A8QH5XZ421qS0JQBeOnYLoNFG
-	 gQWGXfsyyectg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EAB5A50B66;
-	Mon,  7 Dec 2026 07:38:45 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: philipp.reisner@linbit.com, lars.ellenberg@linbit.com, 
- christoph.boehmwalder@linbit.com, axboe@kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D31606A326
+	for <drbd-dev@lists.linux.dev>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D31606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso48941eec.1
+        for <drbd-dev@lists.linux.dev>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+        b=MSpf+vYoWFpjWajj+tYCQht/k+WGyCeAZEPuWzv3Mk7o2hJiLwz12f0EDdTT/xRzeL
+         KLBaKmyD5Ypt8/joA7/bQciUoCu06jdLx/2U0zbDCzq702/w5efkae8ALyETDJwhOxzm
+         ZMHSjOVFvvZAn8vy8Y24W0DldphaOeWJ17Sz/fiRJ6A3RNoB/AO/D6/DFqhms+i3agsz
+         sMbxTVQTc9iTQ4rrcnzpOnJ1pj+VZHkIB8vEc1/IROocaG9IlUk8qK6b5IUlESy9KTRI
+         3WXoQVhMxEpGO3omANpfT+1rzouMte31YzHP3iWA6H+ZTuStn3xlsMHK8TXqE5F4iRMR
+         7wSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+        b=cQ1PY5xqY5Jbdg+LYkkWqyhExQ0z6JUiUuj5aOMzwbqAl1xwFlBOVIBOuCKF1R2twJ
+         aGhsvOu5Kz2lLmUInT7PztS6VKUfz/Qjgc9rbiPQtxAAcZhcaVN2V0CdX+kfuqXvP5DE
+         JzvVRfiCoKhLjTcmJgCZakAma2ETDVk6B/QsaS8cVKhv1YD3iH++pN6IJPnafRxqDHJ/
+         9X15lZyxb8MP3o6MDYge9GEB6RXdSpIi+w8xS1x3/U1MvjBTVFeFUEHwA9K9GAg6A6tQ
+         i6tjQcocydJRFlELGlEwM5WtJNjyZZJTzC/ZjMsgQGNTRELaLJnl8U4f6jgd8NMGEzYK
+         /6fA==
+X-Gm-Message-State: AB4q+uHXhba8cJp8C1IP4RD8MAtCTmDX5JQcR23E4yNsj3Fm6ckT/i+C
+	3KDB6QfNSWXL3dUr687riPXbfO/0rTCEtsa1kMTcksWQ1p/PKJVQtce9RkEMDt0cJwA=
+X-Gm-Gg: AZFdTZc7gjOfkUCJscfqo4G25dQGALrSNa9boIrYFTD4DRyo+4AiVAADO6i3J+GNJM2
+	tEwpVI0F0+6G7dniKoIL8qe8MTfxPcBqCeigfKi54V/oW5oUJOre2RCmuxLg7u/H2rd1gKE6Lgm
+	4EiRSd3dELpn4Y084MzpIeJPKotBAZQwy2rntU+tzo7YxOPwKvvPDJ8SHwE9PTBQ0M4USCM96rd
+	eYYQx0bWlwad2j88RQKDKpKyq179F+fXgJFbYajy66/Ny1fW+kGFCtQZiYlaALapEmDQxnOsPUV
+	4DP/YHesjC/iijTwBwAMd4XBoC0taiztF6y+WfvB49qjd/NFbPYYOCztc/+FXpKOZVr3pAmq+6z
+	U5+VjUQvsao7vgXkJGzIgbR6MFzyhHhEblytW8nx6IOG/2chSsbxCYCH0ZWMaBY5ASQ8J7ToYWB
+	7dE2eFHU+ZCQXlWb+mLOj2ynd/XZYMasDHKjg5RL8Hf81J/otSTxm03AbE0RBiFaYOLbAtj7sne
+	EcYEI6bmfZ/l2C4KVw7x3nkN1mSyJoPEmMr2eKpxW9MCkT1DIlz5nUMrdt+5f1CgACglbT8ljxD
+	yEiZBR9hHBiNjuwKc4K5MPAO1tQ+CgTeDFib85T09tBt7xm/+ZQTXYw7xs+dQyHi52b1NBfhzP7
+	4ZEg0lUKTlyDKX6H4Wql40e4OBzyrN7YY4nqPwaAOyl6Asv5X
+X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
+        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
 Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] drbd: shut down remaining device timers on teardown
-Date: Mon, 07 Dec 2026 15:38:45 +0800
-Message-ID: <20261207073845.508-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+ kernel-tls-handshake@lists.linux.dev, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ Donald Hunter <donald.hunter@gmail.com>
+In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
+Date: Mon, 07 Dec 2026 10:07:02 -0700
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -89,102 +108,73 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629125; l=3860;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=26ZKLj6qQ3sfZNnqYzsLGd/ECm1FP3HOl2CNeGJmpTA=;
- b=R3Ps7+lSZ94/bzhOOK6y+tsHZs+kxRGBxQvozoLKylYV4YHymTeIHwQTkQRDEfQNBNFz91GWu
- kZ83a8FtD3oBqpE8XHBIRrlL8kE+FcqGTIy3czwamaVHO3KHv1x5ClQ
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-From: Bin Luo <luob87709@gmail.com>
 
-drbd_init_set_defaults() initializes four timers on struct drbd_device:
-resync_timer, md_sync_timer, start_resync_timer, and request_timer.
-However, drbd_destroy_device() only calls timer_shutdown_sync() on
-request_timer and start_resync_timer, leaving resync_timer and
-md_sync_timer unhandled:
+On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
+> As discussed in [0], this is the DRBD 9 rework series, for
+> for-7.x/drbd and linux-next, and later the block tree.
+> 
+> The in-tree driver is DRBD 8.4. Development has continued out of tree
+> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+> replication, a transport abstraction with a TCP transport, the new
+> state machine and meta-data format, and an optional DRBD 8.4
+> compatibility layer. The patches are grouped by topic. Some of them are
+> large, because they replace most of a file.
+> 
+> [...]
 
-1. resync_timer is armed for SLEEP_TIME (HZ / 10) in make_resync_request()
-   and make_ov_request() (and for jiffies in after_state_ch() and
-   drbd_start_resync()), and is only deleted in drbd_disconnected().
-   Because adm_del_minor() allows deleting a diskless secondary minor
-   while the connection is still active, resync_timer can still be
-   pending or running when the device is torn down.
+Applied, thanks!
 
-   Worse, resync_timer_fn() queues the embedded &device->resync_work
-   directly onto connection->sender_work without holding device->kref.
-   Even if resync_timer were shut down only in drbd_destroy_device(),
-   the timer could fire after adm_del_minor()'s drbd_flush_workqueue()
-   and before drbd_destroy_device(), leaving &device->resync_work
-   linked on connection->sender_work after kfree(device).
+[01/21] drbd: mark as BROKEN during DRBD 9 rework
+        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
+[02/21] drbd: extend wire protocol definitions for DRBD 9
+        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
+[03/21] drbd: introduce DRBD 9 on-disk metadata format
+        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
+[04/21] drbd: add transport layer abstraction
+        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
+[05/21] drbd: add TCP transport implementation
+        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
+[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
+[07/21] drbd: add DAX/PMEM support for metadata access
+        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
+[08/21] drbd: add optional compatibility layer for DRBD 8.4
+        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
+[09/21] drbd: add application/resync IO synchronization documentation
+        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
+[10/21] drbd: rework sender for DRBD 9 multi-peer
+        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
+[11/21] drbd: replace per-device state model with multi-peer data structures
+        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
+[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
+        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
+[13/21] drbd: rework activity log and bitmap for multi-peer replication
+        commit: c84a736fd1c02c80e83d54e1072162898681d43d
+[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
+        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
+[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
+        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
+[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
+[17/21] drbd: rework the netlink core for DRBD 9
+        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
+[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
+        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
+[19/21] drbd: add the "drbd2" genl family
+        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
+[20/21] drbd: update monitoring interfaces for multi-peer topology
+        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
+[21/21] drbd: remove BROKEN for DRBD
+        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
 
-2. md_sync_timer is armed for 5 * HZ in drbd_md_mark_dirty(), and
-   drbd_md_sync() / drbd_determine_dev_size() only call non-synchronous
-   timer_delete(&device->md_sync_timer), so it can also remain active
-   or running when drbd_destroy_device() frees the device.
-
-Shut down all four device timers in adm_del_minor() before flushing
-connection->sender_work (once the device is committed to deletion), and
-also shut down resync_timer and md_sync_timer in drbd_destroy_device()
-to cover direct destruction paths such as module cleanup.
-
-Tested in QEMU KVM with KASAN, LOCKDEP, and DEBUG_OBJECTS_TIMERS
-enabled using a loopback DRBD pair (two loop-backed resources connected
-over 127.0.0.1): 5 cycles of Primary/Secondary replicated I/O data
-verification + Online Verify + DRBD_ADM_DOWN, and 15 cycles of live
-DRBD_ADM_DETACH + DRBD_ADM_DEL_MINOR while connected during active
-VerifyS / SyncTarget transitions, all completing with zero KASAN,
-ODEBUG, or Lockdep warnings.
-
-Fixes: b411b3637fa7 ("The DRBD driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/block/drbd/drbd_main.c |  2 ++
- drivers/block/drbd/drbd_nl.c   | 10 ++++++++++
- 2 files changed, 12 insertions(+)
-
-diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
-index 111111111111..222222222222 100644
---- a/drivers/block/drbd/drbd_main.c
-+++ b/drivers/block/drbd/drbd_main.c
-@@ -2163,6 +2163,8 @@ void drbd_destroy_device(struct kref *kref)
- 
- 	timer_shutdown_sync(&device->request_timer);
- 	timer_shutdown_sync(&device->start_resync_timer);
-+	timer_shutdown_sync(&device->resync_timer);
-+	timer_shutdown_sync(&device->md_sync_timer);
- 
- 	/* paranoia asserts */
- 	D_ASSERT(device, device->open_cnt == 0);
-diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-index 333333333333..444444444444 100644
---- a/drivers/block/drbd/drbd_nl.c
-+++ b/drivers/block/drbd/drbd_nl.c
-@@ -4486,6 +4486,16 @@ static enum drbd_ret_code adm_del_minor(struct drbd_device *device)
- 		_drbd_request_state(device, NS(conn, C_WF_REPORT_PARAMS),
- 				    CS_VERBOSE + CS_WAIT_COMPLETE);
- 
-+		/*
-+		 * Stop all device timers before flushing sender_work so a
-+		 * firing timer (notably resync_timer) cannot queue device
-+		 * work onto connection->sender_work after the flush.
-+		 */
-+		timer_shutdown_sync(&device->request_timer);
-+		timer_shutdown_sync(&device->start_resync_timer);
-+		timer_shutdown_sync(&device->resync_timer);
-+		timer_shutdown_sync(&device->md_sync_timer);
-+
- 		/* If the state engine hasn't stopped the sender thread yet, we
- 		 * need to flush the sender work queue before generating the
- 		 * DESTROY events here. */
+Best regards,
 -- 
-2.43.0
+Jens Axboe
+
 
 
