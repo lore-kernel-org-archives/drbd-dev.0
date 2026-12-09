@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816019;
-	b=PicUcfR2Wa1Mzrh33zLN2t5YKjzigCi7jyeetL4ZQraPqCvML4/JcqI4R5OnVvJFSsP4
-	 ldncLVQtoWqJEKUxxt66V4XVOl0nFjjLFAAZMj+K1+JbsTuQ0YlcGBLOAovLtJFqcoMEK
-	 ypMEf6yy64Fuh2sQ8YzMAThoQQQxH2SeNFPBacu0Vlr/wYXaXm1KOwadB9Y0HaJtXb8+G
-	 A3zEu6H6DCGExjRwl1Z3QoploymTyI4x3qiWbTp7jdFNOMoaDraJRaybDlZCUWY1F7Jdu
-	 gZ9xWO5nZbDb3M7v3Hyo1uEqyMDtxOZSOwaATXQ98SWrpqvapGfZrdcgrSzZ0idmb7A==
+	t=1796824992;
+	b=xK9d+8dCCb8Eehm8i6bnChJbOCwaGNljXsOd9pmp+KzUbiCc2lCCmmTq5yyy809U5y7v
+	 gvBwst1XPuGp/AqOZogF35j5vESE7a35v9IwK3aio4XURPuIHpLvrVGNPcXZqe1KWnTLA
+	 +7v2u3SXBvS9yjatn30faER6a1njaTLMNMybiw6w537b+FFcWi9tr6tO135V5NCl/1USo
+	 ARjwb3JIYg+z0UKTD1nQmsiuoiVKk4QewBx0xTf2Ojt+sO5ynxByTR6e8X8d7kbl2Ss/j
+	 4UvPzi7w/7D9/rvUsjNgUDmgXNVbQHvjnV7l5p1fV6dvAmaKltzb3PYwEAcF73FxLHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-	b=VZFiARZ1Z5RqElrupIK4Fop0Af/1jbI3EKA4PB/3yAPLSwesEaIodXfViyZ8OynPdwu2
-	 x2ZsESQ+MYapnalY+GY1gr+eFip9TjgGyjgPvv8ydViUsAD8ZusulH+cYjNtKFt0gY3zn
-	 WJrpqmD1IR6GBWXjwq+7eti2N37M3iFc4eT0f0S2IWN8V5iztMos+5jO0EqZDc0uagp2/
-	 QLs3OLdLom9Iy7a+/3LE0cA6UnLYj4KUKJHgJ5OleDm5pn/OyoANgW10V2TmzzXo1wwP5
-	 OM7GRYv7ABV9rqTENyrOCbaDOYLKNXBiy3wDYhX9E+/NiiwmDctEi306cuW2DSQoFZw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
+	b=LjwRIiGjC6k0gzlFNinFHrltZn/lu1q+qgAzQJ4mO5lHIVuRLSETv/WlMFHBaoSEH7vX
+	 40dCGcKsqrh9FzzA/JjIBKDieJfrhEnt/I1myvw3nkehut7PRb9kyW4VYSh4YdwBVb19W
+	 nBZW1G9eOSAPUQcxkCosAp2ygB/+/E7DRxIJG2/7+9hJ3EBsO0t/XBkTTNiEsphdxy2oi
+	 5fl7r/MYAFdKu7mIU42QYlbvjhcZNqoToRZyL47Ly0Hj/jbHiP6IQapu4MwmITk5I/Bk6
+	 HB5+KoKgjx2PwJ45nLWFmxRMjW9TIW8tzpFYktD6OPihSGBkl04vM4rx4GcLDp5C6OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=XubEtnAj;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IAHYHh1R;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC9760A2602
-	for <drbd-dev@lists.linux.dev>; Wed,  9 Dec 2026 11:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC9760A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BD0606A686
+	for <drbd-dev@lists.linux.dev>; Wed,  9 Dec 2026 14:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BD0606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=XubEtnAj
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4aa5833c263so741508f8f.2
-        for <drbd-dev@lists.linux.dev>; Wed, 09 Dec 2026 03:33:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IAHYHh1R
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1389480eec.1
+        for <drbd-dev@lists.linux.dev>; Wed, 09 Dec 2026 06:03:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796816018; x=1797420818; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-        b=XubEtnAj+/EjvbuPK4KiSknEkIxbRTtL59OPgI+DD3RO9jUAOrpmsUt9hV+99qA391
-         4vSRkUIl/kEXkbx3yAXp7RoM3k8Yg+GRSWAP9fLE/SHW3EmcZZ8cr6sG+AWPfFSVyyKh
-         WGKTQm+61ceQ9UX7PS3hk7LREWU5Ih0WTgYntfwVBgq3Hh+XsXBNWp3WOa3zcZBPEKyQ
-         PXDc/DknOAAKIB8Jt/ws7iwYDsvoBUMjzH/IDfkF7iFLZR7XitiZz1Y04Bojb9HJO7Da
-         hGPc24x8SvNCgu6MYqcDVG5ErmfFF1ymxI0bbmODLNKRyNS9pHxw4PK8Y10EFWyjwpbs
-         siVw==
+        d=kernel.dk; s=google; t=1796824991; x=1797429791; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
+        b=IAHYHh1RdPtkr+r+0mQA4xj4glpLHrHSLNjgM7UUdoVmWOTMLlKQPgQf2C1jq5k6+V
+         JO5bUdrDnLbX2Uqtx7qxlSVbYYgSlDeGxjb5kP7vqxAo/Nl+0uAlgx7JfEB508YO5/Rx
+         gt9iN9zZ/Usy0C6c1AM3tx4EFu4cd5I6GuFCnsI0y2wkR4lDoCAf/+Ndw0yd6u7I37kO
+         maQQ+wcjMSMAH9RDyOh7jSI1ok+l3JxZOXkl0fcfaWemSIzrQJ0IMkNRqCQluPml30Wh
+         NIQOqsIQOuO7RWKgpYz2lDs/CH3/VSUR71AguK4DDS/EIxhYFTC65ZoonY/2NyzMdPNs
+         h31A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816018; x=1797420818;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796824991; x=1797429791;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-        b=G6ZMF0k0G4HjqWmmkGim1Nd+8GW+qKiiNwh8Lil2UK68JH62W7w7rH4YlbxJ6ZXdgA
-         ZryXLrXCu9pzYcgEN2mPRabxzAIo3gR9Ix1zA2imfixT5HqNWY1dsAlcl0q6KPppqJhu
-         cZDNbMpxNMnLXZj/47wgBuuTeTo9+g5yBS2jkIjeAPEYthXY3ywVSFu9OM0Yt2ZpuHOh
-         vaIT88wE6+Bg2ER2eTIwRij+Y6cMJayLM1j9ighIuZkh963QLcKXsbqoWKESf+NB5yzK
-         HvQcLCQz8LAnfXB4XgyYNdzytWcFXtR2dOpeluWFZ0g5grk7Y4j4gt1q7Yrtkx5oviZw
-         I0bA==
-X-Gm-Message-State: AB4q+uGEbE1CsHGZjrzavxEqqq+/kXdKDZVXW3habJcDRXDHHb9Rcxaw
-	aV7Bjku4nCRrtCL70BpOSnn2JwgL8xMASBnqjZ5bEyeg9iys7ejZOv3cDKIldAHepUs=
-X-Gm-Gg: AZFdTZfrvV8Xs2AeBOmzAk25jg25LXfl0Lv+6HmSyNcvpgC9uowzrYijA5T33k8FV44
-	y2pgwTbkwynIGPArjwq3ktTiezwWxujr4PYmIffz6jeDDlV+BKfH3NoIKSfqidbc3PnBUtF66Hg
-	/1fODnn1n9VFS0LKOaTlrAMEtppoQIi8MYAtJEhlSvd1zDcz49bK0EDb0CWE6QaqRZJBnW0CrCh
-	uDrY/9qG6NZCUNABJx1hnmNMvVdrXur9NgEwrpmvMko2Ww9tsxImk2QZJqE7FyVoKWCpY72zFED
-	7oI4s6SOX7raZIH+XG3iYzxvtTlFfWVyy6Qy/hHAf7xbZiTeDWqJUP4biOweXSXVCvYw/Tlv6H8
-	3bzWLF/G0kJBmduwx1nx2acYwMH/sEeLPthyshAlKfM09Ul4VKFiHXwCyzRWUEL7RkRT8AJGsj4
-	eb7dPG0ArWg6+OUNc/oEvSVAgeCmATzom2IGzGU7St1So8dQCRdcNXbHgvqC0KipOZz3qGExuu+
-	8R2+lNhIqgZqDOy8FiD6ERwS4dESXUQc57bTxgwJRSkMtzMM7fvfJffNwVscxPXrtYLqF8o9NYx
-	9Vzcgq2wec2Mr3yh7kRTiwHPD9gg4oJkg2h+jnGJJhS4Yqgb+ibSXCVsIF0IWLvQLnbEpTHyAg=
-	=
-X-Received: by 2002:a05:6000:3101:b0:4d1:45e4:6e12 with SMTP id ffacd0b85a97d-4e03fc973e1mr5391038f8f.3.1796816017858;
-        Wed, 09 Dec 2026 03:33:37 -0800 (PST)
-Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.37
+        bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
+        b=bQRdqam22rfQtmJCozSjbN0LF0dNXk8zp3/9M4Cf19wXwzlfsk4fYO7tyNkh//TyoA
+         jy6iCuSswtY6ZJ5R1BAd5WaMnQrKmyYQu13wCBYNXqbim6fBt02l3vvMgWlpOIAL1YL4
+         B+xP95gzLgBMQWEfBKzGV0rrXml1vPVoVByVoxQWlUoyqkzwJTFJz8c3mcB3oeHjvPia
+         jJfRuy/ZeJh+AblMo849VPMvSb9v0iJbvOGV/9GRW+Xa54tRHub35gz0krS5NGoTibZb
+         21X2J0rhP78C7L0nziCyHPKWkTg30C+bd8yE4I61booNgPIBCIhWkCu9jJQh+46DXvvD
+         GDkQ==
+X-Gm-Message-State: AB4q+uHbNZ+GTGMzEae+zGfs+MskoKi3A6SsZQsvkrVhudI3U0LmnFbs
+	ggc6GfaeSRHt9NhDv5BaTVCnsgwsQUe3f+6KbayZZ5A+rj2X3cCoauVjoGO/xIP8v14=
+X-Gm-Gg: AZFdTZeCAdgmNp44J+c5R21O++tzUfIjYKaG2T5WrmPWbQGaGT0gBndW8JK8fCnDNjl
+	MyFD/Q8hA9WiLe0XPDD2+Yh1z6m2Pa3TYVstIG3pB8WpHFqgspf1J0UNa6jobjdqJEB4oP6DLSM
+	APOgyCMoWyDfs4svnxPt5nflhN4pjaUag0bHW7rD+A4GirMI5Ezp1a7pebo8KVJbQ5CYdmgX8wD
+	xUTOknYldqt22D2ymBq9R/8X0+eGJk0cDz4z2Ma9/J9AnuNrfAQYsTzY2bqUT93THXB6bGVzcci
+	/+p9GDtKf33LA7M3AiTvmmoifRnuuf98HU1iQHqSXseJr29DBmutjZl2wxusDPajxi15QkQjDIm
+	EmB+XnIVLaz5mrRh668WpuaXYyjaBkaQiff019S7B0f9WJwdLEk9xSFD9Etf7bLeRwoMwy0rChY
+	ylTdve9S2qWDsgeeDLz0eV4UiyQkxPRbbOa4fcy9Wn8IgcCAC1FVXg9zKl0kLdv86aED6BhN5nU
+	OmWGPiOPLSMPqz/FnQuF1X69Jrn8hk9VhGIHdn/xqqwJSKW4EMtPxLIXFiD4dFwlyxvLidLe63Q
+	EvX/EJXzl3Lop8v4PF6EOF/5ptGwSLoQrKWSJ8HUw9qjDDTs9DVZXMBhBfCr1qM0FmQ/741ikR1
+	XRIDL1mmKvDfuntJ3VgpLoQdSC6ln3C5EZmTJOk9MPRo71a5z
+X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id 5a478bee46e88-389bc5d3195mr2384832eec.19.1796824990563;
+        Wed, 09 Dec 2026 06:03:10 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm8385031eec.4.2026.12.09.06.03.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:33:37 -0800 (PST)
-From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH 4/4] drbd: pack the trailing union of struct p_twopc_request
-Date: Wed,  9 Dec 2026 12:33:31 +0100
-Message-ID: <20261209113331.1837009-5-christoph.boehmwalder@linbit.com>
-X-Mailer: git-send-email 2.56.0
+        Wed, 09 Dec 2026 06:03:09 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>
 In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
 References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH 0/4] drbd: fixes for the DRBD 9 series in for-next
+Message-Id: <179682498886.6093.13132555855225772917.b4-ty@b4>
+Date: Wed, 09 Dec 2026 07:03:08 -0700
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -103,39 +98,37 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-The union after nodes_to_reach sits at offset 20, but holds 64-bit
-members and so keeps an 8-byte alignment: the outer __packed does not
-reach into it. Compilers then access primary_nodes, user_size and the
-other members as if they were 8-byte aligned. On strict-alignment
-architectures that traps; clang warns with -Wunaligned-access.
 
-Fix this by marking the union __packed. The layout does not change:
-sizeof is still 36, and all offsets stay.
+On Wed, 09 Dec 2026 12:33:27 +0100, Christoph Böhmwalder wrote:
+> four fixes on top of the DRBD 9 series in your for-next branch, for
+> problems found since it was applied.
+> 
+> Christoph Böhmwalder (4):
+>   drbd: remove the unused page chain helpers
+>   drbd: allocate the connection's digests after its net_conf is set
+>   drbd: don't truncate the divisor in the c-fill-target 0 controller
+>   drbd: pack the trailing union of struct p_twopc_request
+> 
+> [...]
 
-Fixes: 4b8615812663 ("drbd: extend wire protocol definitions for DRBD 9")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261209033830.p8L0Frod-lkp@intel.com/
-Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
----
- drivers/block/drbd/drbd_protocol.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Applied, thanks!
 
-diff --git a/drivers/block/drbd/drbd_protocol.h b/drivers/block/drbd/drbd_protocol.h
-index 390470e130e6..a97012ba3f22 100644
---- a/drivers/block/drbd/drbd_protocol.h
-+++ b/drivers/block/drbd/drbd_protocol.h
-@@ -673,7 +673,7 @@ struct p_twopc_request {
- 				__be64 exposed_size;
- 			};
- 		};
--	};
-+	} __packed;
- } __packed;
- 
- #define TWOPC_HAS_FLAGS     0x80000000 /* For packet dissectors */
+[1/4] drbd: remove the unused page chain helpers
+      commit: ecb3e0ac033728e1749f1e4222b7ba43fb387e90
+[2/4] drbd: allocate the connection's digests after its net_conf is set
+      commit: 7198b760ae4f2ad7e5740cbb60e318624788c9a2
+[3/4] drbd: don't truncate the divisor in the c-fill-target 0 controller
+      commit: 92fef3e21305cfbc588c76ca1184f00eb150b024
+[4/4] drbd: pack the trailing union of struct p_twopc_request
+      commit: 22719ed5794a43d18b66356e3b3002574660fca6
+
+Best regards,
 -- 
-2.56.0
+Jens Axboe
+
+
 
