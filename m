@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824992;
-	b=xK9d+8dCCb8Eehm8i6bnChJbOCwaGNljXsOd9pmp+KzUbiCc2lCCmmTq5yyy809U5y7v
-	 gvBwst1XPuGp/AqOZogF35j5vESE7a35v9IwK3aio4XURPuIHpLvrVGNPcXZqe1KWnTLA
-	 +7v2u3SXBvS9yjatn30faER6a1njaTLMNMybiw6w537b+FFcWi9tr6tO135V5NCl/1USo
-	 ARjwb3JIYg+z0UKTD1nQmsiuoiVKk4QewBx0xTf2Ojt+sO5ynxByTR6e8X8d7kbl2Ss/j
-	 4UvPzi7w/7D9/rvUsjNgUDmgXNVbQHvjnV7l5p1fV6dvAmaKltzb3PYwEAcF73FxLHA==
+	t=1796894682;
+	b=3jX3SFFO/wx6IZfTjaQdmJb5Fe6GFBVsh5pw2mH/OJuiZSicLLCZsWGSkFqmZyq1DZ/g
+	 jg52eg/ES4p82AzlKFEqLu9TOCKbHGvSLAcyGoaaVDPtSLJPvCpN/7z+kYA+uJe3YoseA
+	 qXKgAfFeWzZ/SQEWbq6t+ehUnOoYwTXv+LSInHVM/GGonH/6C+rbmKzlk3QiYntVKPNFJ
+	 RwY1T4QbgykIuD3fRimzaj6ImTVhx0Gvv8W9NEvLTMuk3/RXJ9VmqbKE1Ye1W3O700DwQ
+	 Y5micyoG126OdEOUuHUlD7IdRMJ3kjXEQgYp5a1Lkxas6RJvQTWqpyxBWJHDjXWOH8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
-	b=LjwRIiGjC6k0gzlFNinFHrltZn/lu1q+qgAzQJ4mO5lHIVuRLSETv/WlMFHBaoSEH7vX
-	 40dCGcKsqrh9FzzA/JjIBKDieJfrhEnt/I1myvw3nkehut7PRb9kyW4VYSh4YdwBVb19W
-	 nBZW1G9eOSAPUQcxkCosAp2ygB/+/E7DRxIJG2/7+9hJ3EBsO0t/XBkTTNiEsphdxy2oi
-	 5fl7r/MYAFdKu7mIU42QYlbvjhcZNqoToRZyL47Ly0Hj/jbHiP6IQapu4MwmITk5I/Bk6
-	 HB5+KoKgjx2PwJ45nLWFmxRMjW9TIW8tzpFYktD6OPihSGBkl04vM4rx4GcLDp5C6OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894682;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
+	b=NYXnyMSZmeDw/P84NqN51hZ1UtLjRRrCUZIce2sJvwmF9OX54dK+E9RSeg1T9rhlKOS4
+	 EaSQHzc39Pt52bDeW1F6ymlURhFe3ZOBVOioBb14HoYLOWG/uWF1HSwKcIzwQZ4Rhd5nt
+	 yM6QCv5eQCYCm4MicdE/qsDp3q+MNQoGRe8VSZCPAaVkHSq8YPBJEJqFeMbkx8LZwXbU7
+	 gnnClVwr7EzNzLAZGD93Y5ug8LMUA+DVbctc+ZRaWDkGaEu0IkLbyJTlol60pkHkZe60y
+	 iyOQVdiMvzhO5XxauIu5avQQyiTg+fwociDJ5csPOQi12jRks1iNnCEJkW2x205XKew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IAHYHh1R;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=ogWFTWIP;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=dLMx5ZbF;
+	arc=none smtp.remote-ip=23.251.234.4
+Received: from e234-4.smtp-out.ap-northeast-1.amazonses.com (e234-4.smtp-out.ap-northeast-1.amazonses.com [23.251.234.4])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BD0606A686
-	for <drbd-dev@lists.linux.dev>; Wed,  9 Dec 2026 14:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BD0606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B39D606A323
+	for <drbd-dev@lists.linux.dev>; Thu, 10 Dec 2026 09:24:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B39D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IAHYHh1R
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1389480eec.1
-        for <drbd-dev@lists.linux.dev>; Wed, 09 Dec 2026 06:03:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796824991; x=1797429791; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
-        b=IAHYHh1RdPtkr+r+0mQA4xj4glpLHrHSLNjgM7UUdoVmWOTMLlKQPgQf2C1jq5k6+V
-         JO5bUdrDnLbX2Uqtx7qxlSVbYYgSlDeGxjb5kP7vqxAo/Nl+0uAlgx7JfEB508YO5/Rx
-         gt9iN9zZ/Usy0C6c1AM3tx4EFu4cd5I6GuFCnsI0y2wkR4lDoCAf/+Ndw0yd6u7I37kO
-         maQQ+wcjMSMAH9RDyOh7jSI1ok+l3JxZOXkl0fcfaWemSIzrQJ0IMkNRqCQluPml30Wh
-         NIQOqsIQOuO7RWKgpYz2lDs/CH3/VSUR71AguK4DDS/EIxhYFTC65ZoonY/2NyzMdPNs
-         h31A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824991; x=1797429791;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
-        b=bQRdqam22rfQtmJCozSjbN0LF0dNXk8zp3/9M4Cf19wXwzlfsk4fYO7tyNkh//TyoA
-         jy6iCuSswtY6ZJ5R1BAd5WaMnQrKmyYQu13wCBYNXqbim6fBt02l3vvMgWlpOIAL1YL4
-         B+xP95gzLgBMQWEfBKzGV0rrXml1vPVoVByVoxQWlUoyqkzwJTFJz8c3mcB3oeHjvPia
-         jJfRuy/ZeJh+AblMo849VPMvSb9v0iJbvOGV/9GRW+Xa54tRHub35gz0krS5NGoTibZb
-         21X2J0rhP78C7L0nziCyHPKWkTg30C+bd8yE4I61booNgPIBCIhWkCu9jJQh+46DXvvD
-         GDkQ==
-X-Gm-Message-State: AB4q+uHbNZ+GTGMzEae+zGfs+MskoKi3A6SsZQsvkrVhudI3U0LmnFbs
-	ggc6GfaeSRHt9NhDv5BaTVCnsgwsQUe3f+6KbayZZ5A+rj2X3cCoauVjoGO/xIP8v14=
-X-Gm-Gg: AZFdTZeCAdgmNp44J+c5R21O++tzUfIjYKaG2T5WrmPWbQGaGT0gBndW8JK8fCnDNjl
-	MyFD/Q8hA9WiLe0XPDD2+Yh1z6m2Pa3TYVstIG3pB8WpHFqgspf1J0UNa6jobjdqJEB4oP6DLSM
-	APOgyCMoWyDfs4svnxPt5nflhN4pjaUag0bHW7rD+A4GirMI5Ezp1a7pebo8KVJbQ5CYdmgX8wD
-	xUTOknYldqt22D2ymBq9R/8X0+eGJk0cDz4z2Ma9/J9AnuNrfAQYsTzY2bqUT93THXB6bGVzcci
-	/+p9GDtKf33LA7M3AiTvmmoifRnuuf98HU1iQHqSXseJr29DBmutjZl2wxusDPajxi15QkQjDIm
-	EmB+XnIVLaz5mrRh668WpuaXYyjaBkaQiff019S7B0f9WJwdLEk9xSFD9Etf7bLeRwoMwy0rChY
-	ylTdve9S2qWDsgeeDLz0eV4UiyQkxPRbbOa4fcy9Wn8IgcCAC1FVXg9zKl0kLdv86aED6BhN5nU
-	OmWGPiOPLSMPqz/FnQuF1X69Jrn8hk9VhGIHdn/xqqwJSKW4EMtPxLIXFiD4dFwlyxvLidLe63Q
-	EvX/EJXzl3Lop8v4PF6EOF/5ptGwSLoQrKWSJ8HUw9qjDDTs9DVZXMBhBfCr1qM0FmQ/741ikR1
-	XRIDL1mmKvDfuntJ3VgpLoQdSC6ln3C5EZmTJOk9MPRo71a5z
-X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id 5a478bee46e88-389bc5d3195mr2384832eec.19.1796824990563;
-        Wed, 09 Dec 2026 06:03:10 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm8385031eec.4.2026.12.09.06.03.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:03:09 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>
-In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
-References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
-Subject: Re: [PATCH 0/4] drbd: fixes for the DRBD 9 series in for-next
-Message-Id: <179682498886.6093.13132555855225772917.b4-ty@b4>
-Date: Wed, 09 Dec 2026 07:03:08 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=ogWFTWIP;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=dLMx5ZbF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796894680;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
+	b=ogWFTWIPAwHZHMFgRWSkv+XR9VQHMCeufExk2AYeSDm4XQQldsWja9LnYEYTMQq6
+	l8bb4SaamgjIjfocze7b0OjP147K8oVteH1cNH4bWQejTx2OSoBEcAmgTjoTtJ8/Z8I
+	n4ZVBVghINXOvxdnCCprno8s+GbVJVYN1pQG9YlMSlwnNCYQu4+vur5Pi+jvGLsbPUg
+	UgYmgVGsUdEqqgj5fCVe2PPN/XKlE/dCj5XwftWYm7FXSpNv0ADUtNN923QFs2CcYd8
+	9pteR6L4e2xR4rn/HP1EH4I7DVQa19fwgcVq7IqPYFw3pQzGgAKsi6+VKWzZxxoirN0
+	7oWp5VpC6Q==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796894680;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
+	b=dLMx5ZbFJ3PNJfS9lh0EE1v0HbEn0kwiTgnXGDSozw318+nkPxrYUJENAkk84+VO
+	+KhTws/n2GL4kVY3JpA5IVepfRjSPlvjqLZ3oJVRtegQ7/FKG+NnidvZQZKRn34Cid3
+	7CQTEcVS9o3FTQKrT3fNyNb9d/X8VhapKLimMbys=
+From: Customer Care <care@chinamailservice.com>
+To: drbd-dev@lists.linux.dev
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8C?=
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -98,37 +65,24 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f44e6d7-e4052279-d06f-4dc5-8743-2df3cbfbd951-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 09:24:40 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.4
 
+Hello,
 
-On Wed, 09 Dec 2026 12:33:27 +0100, Christoph Böhmwalder wrote:
-> four fixes on top of the DRBD 9 series in your for-next branch, for
-> problems found since it was applied.
-> 
-> Christoph Böhmwalder (4):
->   drbd: remove the unused page chain helpers
->   drbd: allocate the connection's digests after its net_conf is set
->   drbd: don't truncate the divisor in the c-fill-target 0 controller
->   drbd: pack the trailing union of struct p_twopc_request
-> 
-> [...]
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-Applied, thanks!
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-[1/4] drbd: remove the unused page chain helpers
-      commit: ecb3e0ac033728e1749f1e4222b7ba43fb387e90
-[2/4] drbd: allocate the connection's digests after its net_conf is set
-      commit: 7198b760ae4f2ad7e5740cbb60e318624788c9a2
-[3/4] drbd: don't truncate the divisor in the c-fill-target 0 controller
-      commit: 92fef3e21305cfbc588c76ca1184f00eb150b024
-[4/4] drbd: pack the trailing union of struct p_twopc_request
-      commit: 22719ed5794a43d18b66356e3b3002574660fca6
+Kind regards,
+Customer Care
 
-Best regards,
--- 
-Jens Axboe
-
-
-
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8B=E2=80=8B
