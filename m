@@ -1,84 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915234;
-	b=pWSvbr5kmJdUzNqdtXJ4SLImclsWIF5dEu6zsrooyNrZVlPhPX9Dn0NToKKQEj6casd+
-	 HWMtO2h8XeilYdvxU36cmS9lrCzmZU+V2dpi6Mn1RAtHqx6N9MOc+6k7vhf0n04hD7zLc
-	 j1KwccOMEFuC6LN2lbspgsp11SLz+5j37oSVE7DtDo1h2mWYMm7P+0ADx3HThdv5VNl8M
-	 nY2huCl5o+1QcXjZh8wEUo2X8RTpJsR+T7TUJp9anSXbbK8nMVl+GZR2DEbHzddaXCPZb
-	 Pa+Fu1H3XypGD8VkxkOD0rPn+EJezdNvtiFFp4muJ0Agvh5WtSNDN+BHJ7b20XxHSCw==
+	t=1796916678;
+	b=O1ZQJ5leB8z598zd1LeZtAtgl0gjXqgyUrHHW9Ujmw1fv7+oIZIjtY5N2zHk6uZdWJ1c
+	 REoOI5ADurQfnx95hGA2T0UAPVkQG7dLpCkSM5wmLa4KfKEyM2slGHd3W+PL9M6JgnuTU
+	 qiNXQfbXbCmhE9/ElbP+859ftuspyNoWBbr9iUjzXrAnnglapvPNTp1NmkEjVl+0HDv9V
+	 m0FsdosAGk5TpNUvK68y7wCjWE1Zy2CP1wBXWj3fV+cGIEcECy8sE9zcG1y7ij8LXJaap
+	 f5RqXoNAq65VgU6ywmV0KYYVxYvPLiZq22fU3tNlnaoLwrrNlRmBIdQbw0VsVPwOVcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=Tkyf4MunkwTlQsu160Hb1zAPWFEz6EQH83u/894F8vY=;
-	b=RFfpjn8zDjXQRjWueQqO8rQF2V8HUPvb7JD44wQnrYGgg7+VymauegGbv6hlpjtxVK2n
-	 7HkjSXmmiDQULyhEwuL1oHelDj9g+8pc+Vkvi5aA1FKAQhf/HK4cWHvqj3Wf4qcLBEoQH
-	 cQxDkvoOULyImFaxG52eNGLJ+SG+qGySj8P6YlcfqHPzgwrv19zFXFqfS7hIpB1n/+i3m
-	 eUjbqe1v+nkDIgniVZ3S7KPBFqKSrVmg8HnVbz4Yaf6Qvk3Q3t3JbxQqfaYaTmwFnr1A6
-	 6pEk/2HA2e23BjRTglATvC4rUx9l1sr4vvGTxNUxTAaXEq6y8licmOhyCiFJMFEdW0A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=f997XQoVKXciInSbJlxoza7MNb5reFBjJDpL+C3hkxk=;
+	b=KdUesK3NCFJztSdjaCw2dZZgoiioT3gaS5AKxXMLQ1D4N6vGZX2MT7qJemPKVVxv/dwz
+	 hhg0g4OtwPScOl1G8WrX4/mFWi9us2yEFP+xpltrEByx1cQq+fjw96a2M+YK06Thg8o34
+	 Ji0/xR0DjUWNY527fpsjNx4Nd8hhV0ePL3sKwOcjuJpVly18PQBr06Nd11VIfZnKHu55s
+	 qDQtXRC77qsd+fIo9RDPq1HF5vICQsUO7I2aMBAlS1nL+2Rw6kD8wByp8imHC8tAgWcXa
+	 5IT+8nK8DYIA/igm/i/W9XeUClOLUct9raCRh1fZqKLuvDJDgQuaVVcp9dkMm5EjZqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=mUYt4VgZ;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="YZOCW+4/";
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4672606A325
-	for <drbd-dev@lists.linux.dev>; Thu, 10 Dec 2026 15:07:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4672606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA718606A31D
+	for <drbd-dev@lists.linux.dev>; Thu, 10 Dec 2026 15:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA718606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=mUYt4VgZ
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc20334795so7260655e9.3
-        for <drbd-dev@lists.linux.dev>; Thu, 10 Dec 2026 07:07:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YZOCW+4/
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38190551625so3531108eec.1
+        for <drbd-dev@lists.linux.dev>; Thu, 10 Dec 2026 07:31:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796915232; x=1797520032; darn=lists.linux.dev;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Tkyf4MunkwTlQsu160Hb1zAPWFEz6EQH83u/894F8vY=;
-        b=mUYt4VgZ1Gsz+U4RTFreWNjh3+5h+3A5l+dxPXn6Nj9ZzCpAxLRibiRVdI/gWWa7Jv
-         37MlF0f+pnV0YdNOsPQwgKGeYtADNMWidsNXBZw/HwInz+Ux0Bm1c+SPTW9J/22hC5Xh
-         bpqu7XTCpx8YdQiFpfCMGzlceLGxZwijJkPSCg6HZvfjWUHrhnwOoRQ5i/dwXRjFr5Rv
-         ikMXTniciiD3A2pqj7UN1kKbxmKDOAn9z5X/6bhR7Zn+FuFD7coLx6kzEaRYbMI89vV2
-         lfsJ4K73nasO+ML735erSwn4S6lXDdFlgau5HbEEyt4/TBw8J80I1uNQ7CPfL8wmJZmn
-         eDJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796915232; x=1797520032;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1796916677; x=1797521477; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Tkyf4MunkwTlQsu160Hb1zAPWFEz6EQH83u/894F8vY=;
-        b=aXrq+TjLY7kCN3KVG0HPKNWkjP6i3olmPKVgG34Jl+KyjpMuZ4Pc6OQv6ZEW9IaOcr
-         ddt8rq4a5X+iq2kTBpzyk48IuyOPZQ+R7xiUVXURhk/COARkR6Gp10LfsD8G3Lhlglzl
-         wJZV9Td2OntINKxUD6tXFYToN7GjRdElEytP0ivLRe0eXA8fMpkoNLO5VKJHJ/iWnB/s
-         mPkpjZ7ls+ZrBiRUclar+c0PJL5dkgdEK1HFrBtGj/++XocH5lgpJC6tfi5iaMetnPMl
-         IwOYfO0xNMPaod2P2/FmWsq1EtBgKPkJIJ3pbCjnooWUp24m062Tcj9cKpaAxTysBWS0
-         c9KQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJSPdtRqBfWXbO1qQdIizJiO25b0ArZnRbSWgeVnB68jPwUUCDSnmjQE35LHeDoJk4YJ7hYo6oMw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG64FNsJBY8HhHrP7AaLVJFGTKty/pbJMqxZf66mgPSyM7P4YLa
-	ZKn+pc6XjPNmAzZjmqNmBp9ZX+AbniWp/utFUsGPpqTImrK1uVOqDJw35f/m4pTXgH0=
-X-Gm-Gg: AZFdTZcItW47/4v9HxwV3K1BLyXNmwGqBrI8jTqWCAwkYm2g5/1JWZhE9SCZ4IahFco
-	WH2KvQiIjeu0vqD9zL0RR3AjUbU+FpWHfS2835x52UpASCEsCxQ9nnx6r2CnZY6+q3ZIKxIKZB1
-	SF4+qgXL43Ekeb4p5aPOuDl6/mIHuo/Iyj8p4qOIhnpqIqg7uEEbaDrTMvMMPRuQg/2+Qj6u5Bm
-	mgcYLzy4F9TEFSPCAZ4LZqcaYgIt9ZNJJHAWqIsmi12WAdvyrBrlcQkA3YkDBPJDGKpcIiH/R/z
-	DWvItyevy8qDul4YDXcghrYDmqUiFb3PKHPqlQw9QQQJ1PVDYRBDcFFhM+5Fo9GVeublR5zTTYG
-	E4Eii4+XhJT6iU0wOLAmw9psWp3E63ib0XJoWq6SV47oMFQeg7uhNrHLccvtVOLLM/b4NGDzhB6
-	q3fMv0bbby1MnA25ubKxwKodzgN/c+0LJ6JhLmSlTUH4eY3RIpXx+IGZFxL/xi1x7wB1dHRrKmV
-	fc6X2zbRNdacoRcilgjqj6bIvbQ1+tW2ydCftSNSaC4g/cNHgU8mr5rvvzkKfmabgUhEm19DMi5
-	GVCG0kIcyQUMDa8Dj8gOSA4Xt9g6vkvuYcw+uP1D7X01x36cAwJqRMwo4IXwd0va4Mme5hRh
-X-Received: by 2002:a5d:5d10:0:b0:4d3:7dc9:c2f with SMTP id ffacd0b85a97d-4e04c3f587fmr10394801f8f.42.1796915226497;
-        Thu, 10 Dec 2026 07:07:06 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e2b27704a2sm2233440f8f.47.2026.12.10.07.07.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:07:05 -0800 (PST)
+        bh=f997XQoVKXciInSbJlxoza7MNb5reFBjJDpL+C3hkxk=;
+        b=YZOCW+4/KuWsZLVBmNGjMJ50pDNOPKtod/2PlwDQfqvTjW/YYHBmYdWodg24Dp/6cQ
+         MET6wLdrmWEJbPr0k3Bzi7TTJexKRlI1JXd+E8G3pSvQW/dwSgF2wdjhRBqbPTN/gdFw
+         Cflyfunorvzg/gK4ltpEuU15BaecRM2NbRRulmrAch0KIdTg/TwIOPnwTn0n6p7bxhXW
+         bBoI5Ff0iow7DFbG83hzhVR5/M3/x/m60KHYl2UPUWrG1Yx0VoUhqNbiwsDlbYJE/KqU
+         DIJkOMnDtLakf4UW9T4LnQa8ltRIq5FnvBsSvB2nU2jsup14BrNy6n/aX2VxtGTeJsO9
+         f+7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796916677; x=1797521477;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f997XQoVKXciInSbJlxoza7MNb5reFBjJDpL+C3hkxk=;
+        b=F4Q3t7wj+1YFSvMYsyRKX35MLEg8CSX+huGILP1+T/TlTlWSdD6dvETKpbNT8IN6TN
+         KE4d1mBoxImwpIsMyulhRWe14SzU27FKHkShCc7SnYaLEZ+OPvLQ/HHaoUCTLDWmFGsr
+         iZ1U/lWbDMUdxoNWJOd/TgQa8VCWM14lmOczWcIKcgCzz1UItdaiVnwe4QjnUtadpzxz
+         85Yvj+F7eJI35UCc19JpVeW6KtpKqI98CkWbkHRAYlHvUAuu9mJ8fCciYe7+xy1Jn42P
+         NuWns2gzf2FgJi3bjB7fkQHuZXC6DG77+T8rSGbmY2cbFxfwf3tgrFRVYHlw0e2Wvb7T
+         nDrg==
+X-Gm-Message-State: AB4q+uFAk51Ri2PyRsvqaBiRY5zdXYbycAZk1nIO5V2IP7WlTQjErIug
+	x+RPU4qrIH4DJe3v4SMewTNtgOahy1Yeuh4doge1Pxq+U+A6V6Y2TF00FYzKcadcqF0=
+X-Gm-Gg: AZFdTZenTYcns0MADbE5/CRV+wSD7XLP3CgO8DdavOaVhbRbgKBfOVZbs7uFnWh6NzS
+	bX+Ek0uVirDm1I/qzAjjy9ikX01TmRHaTU2lPwp1EuEXvBh5ECThtMjY7yt44RdXUo7TxQnooo6
+	x/3KTHo9hwR15ucsmMf3v5gKThcrplgLzebOem8/7x1eX2q6GSjFr/9XOdTF3WExmP2XRMV7c8c
+	itzlSWZzCzMhFr5Z7qFDZdYJfNccYjJgOChemF14vbtGuDMhJCX/Ks9rhE2au36IAGQ2Lbqr+IA
+	znzG/M1HnigOPFCmySMvMXFmzzev0wxMSqF23rbxU9ohZpAXTxnMCOfUraFRiOmWPmUuSz9x5cu
+	xITQphGfOkrD/ugzm6SFRQBt8lcNzGOSQiu5bCJtEu/Xb7OIKVfUR+lVB7TCaD8RrzVFvzzBZTz
+	dO679X1J8xjrCUq47tOMx2xac6bi+Qf8x9uEVDZfO6BQFhdCxh1Wyyu3HA/QESZBjCOEMaKViqN
+	qCBrRHURSjCrFnXW+CTzI1JsEkMMqaatWqvWNOwZK+xj4cRRltrRCkv3DTUy1axEdEeQakD1ji8
+	5MWyBn+N72qTnZhM4YqABMnjWqF2sn7UQLxw75PSKpXww3pD0GZT1MPqRHYkHAUztv893rOher9
+	DGxJ/eWjIZYv81wq0JOQz+IsbhWrhauzMzu/t4ts6I6YGL3M3
+X-Received: by 2002:a05:693c:8642:10b0:387:465a:8e77 with SMTP id 5a478bee46e88-389bc58f6f4mr6277516eec.16.1796916676750;
+        Thu, 10 Dec 2026 07:31:16 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm20879415eec.13.2026.12.10.07.31.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 07:31:16 -0800 (PST)
+Message-ID: <9ec4ebda-1c3e-4af6-8f68-98116523943e@kernel.dk>
+Date: Thu, 10 Dec 2026 08:31:15 -0700
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -87,54 +90,101 @@ List-Subscribe: <mailto:drbd-dev+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] drbd: fix use-after-frees of disk_conf and rs_plan_s
+ in chg-disk-opts
+To: Binbin Deng <18983559317@163.com>, philipp.reisner@linbit.com,
+ lars.ellenberg@linbit.com, christoph.boehmwalder@linbit.com
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260922150104.156635-1-18983559317@163.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20260922150104.156635-1-18983559317@163.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:07:04 +0100
-Message-Id: <DNH5AA7PV7KN.2SMIU4H9UJ314@linbit.com>
-Cc: <stable@vger.kernel.org>
-Subject: Re: [PATCH v2] drbd: reject an out-of-range offset when decoding a
- compressed bitmap
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>
-To: "Yehyeong Lee" <yhlee@isslab.korea.ac.kr>, "Philipp Reisner"
- <philipp.reisner@linbit.com>, "Lars Ellenberg" <lars.ellenberg@linbit.com>,
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- "Jens Axboe" <axboe@kernel.dk>, <drbd-dev@lists.linux.dev>,
- <linux-block@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261006141509.521128-1-yhlee@isslab.korea.ac.kr>
-In-Reply-To: <20261006141509.521128-1-yhlee@isslab.korea.ac.kr>
+Content-Transfer-Encoding: 7bit
 
-On Tue Oct 6, 2026 at 4:15 PM CEST, Yehyeong Lee wrote:
-> recv_bm_rle_bits() decodes a run-length-encoded bitmap from the peer and
-> accumulates the bit position s across the runs.  The bound was only
-> applied where bits are actually set: a clear run advanced s with no check
-> at all, so a peer could leave c->bit_offset past the end of the bitmap
-> once the bitstream ran out mid-sequence.  receive_bitmap() then carries
-> that offset into the next packet, where the plain-bitmap path computes
-> c->bm_words - c->word_offset, underflows it, and hands the result to
-> drbd_bm_merge_lel(), which only WARN_ON()s an out-of-range word offset
-> before reaching bm_word_to_page_idx() and its BUG_ON().
->
-> Check each run against the remaining bitmap before advancing s.  A single
-> VLI code decodes to a run length of up to about 2^56, so checking after
-> the loop would leave s free to move far out of range (and in principle to
-> wrap) in the middle of the sequence; bounding every run instead keeps
-> s <=3D c->bm_bits as an invariant, which also means c->bm_bits - s cannot
-> underflow.  The set-run bound becomes redundant once that holds --
-> e >=3D c->bm_bits is exactly rl > c->bm_bits - s -- so drop it rather tha=
-n
-> leave a check that can no longer fire.
->
-> Fixes: b411b3637fa7 ("The DRBD driver")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Philipp Reisner <philipp.reisner@linbit.com>
-> Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+On 9/22/26 9:01 AM, Binbin Deng wrote:
+> drbd_nl_chg_disk_opts_doit() installs a new disk_conf, drops conf_update
+> and then keeps reading from the old and the new object. A concurrent
+> receive_SyncParam(), which runs from the receiver thread and serialises
+> on the same mutex, may install another disk_conf and kfree() the published
+> one as soon as conf_update is released.  Its synchronize_rcu() does not
+> wait for these reads, because they are not inside an RCU read-side
+> critical section, so the object can be freed while it is still being read.
+> 
+> BUG: KASAN: slab-use-after-free in drbd_nl_chg_disk_opts_doit+0x16a8/0x18b0
+> Read of size 1 at addr ffff888100d84950 by task drbdsetup-84/100447
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl+0x53/0x70
+>  print_report+0xd0/0x630
+>  ? __pfx__raw_spin_lock_irqsave+0x10/0x10
+>  ? drbd_nl_chg_disk_opts_doit+0x16a8/0x18b0
+>  ? genlmsg_put+0x12f/0x330
+>  ? __pfx_drbd_nl_chg_disk_opts_doit+0x10/0x10
+>  ? __nla_parse+0x24/0x30
+>  ? genl_family_rcv_msg_attrs_parse.isra.0+0x17a/0x290
+>  genl_family_rcv_msg_doit+0x1e0/0x2c0
+>  ? __pfx_genl_family_rcv_msg_doit+0x10/0x10
+>  ? __pfx_cred_has_capability.isra.0+0x10/0x10
+>  genl_rcv_msg+0x419/0x6d0
+>  ? __pfx_genl_rcv_msg+0x10/0x10
+>  ? __pfx_drbd_pre_doit+0x10/0x10
+>  ? __pfx_drbd_nl_chg_disk_opts_doit+0x10/0x10
+>  ? __pfx_drbd_post_doit+0x10/0x10
+>  netlink_rcv_skb+0x11f/0x350
+>  ? __pfx_genl_rcv_msg+0x10/0x10
+>  ? __pfx_netlink_rcv_skb+0x10/0x10
+>  ? __pfx___netlink_lookup+0x10/0x10
+>  genl_rcv+0x23/0x30
+>  netlink_unicast+0x5f5/0x860
+>  ? __pfx_netlink_unicast+0x10/0x10
+>  ? __pfx_sock_has_perm+0x10/0x10
+>  netlink_sendmsg+0x70a/0xba0
+>  ? __pfx_netlink_sendmsg+0x10/0x10
+>  ? selinux_socket_sendmsg+0x8c/0x270
+>  sock_write_iter+0x405/0x4a0
+>  ? __pfx_sock_write_iter+0x10/0x10
+>  ? __file_has_perm+0x30f/0x410
+>  ? folio_add_new_anon_rmap+0x254/0x5d0
+>  vfs_write+0xa4b/0xcf0
+>  ? __handle_mm_fault+0xd1a/0x1e30
+>  ? __pfx_vfs_write+0x10/0x10
+>  ? fdget_pos+0x53/0x4b0
+>  ksys_write+0x17c/0x1c0
+>  ? __pfx_ksys_write+0x10/0x10
+>  do_syscall_64+0xf9/0x540
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>  </TASK>
+> 
+> Fix this by caching the values needed from the disk_conf objects while
+> conf_update is still held, and by waiting for a grace period before
+> freeing the previous rs_plan_s.
+> 
+> Fixes: 813472ced7fac ("drbd: RCU for rs_plan_s")
+> Signed-off-by: Binbin Deng <18983559317@163.com>
+> ---
+>  drivers/block/drbd/drbd_nl.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+> index b77f901fc3ef..f34ed481217e 100644
+> --- a/drivers/block/drbd/drbd_nl.c
+> +++ b/drivers/block/drbd/drbd_nl.c
+> @@ -1657,7 +1657,6 @@ int drbd_nl_chg_disk_opts_doit(struct sk_buff *skb, struct genl_info *info)
+>  		old_plan = device->rs_plan_s;
+>  		rcu_assign_pointer(device->rs_plan_s, new_plan);
+>  	}
+> -
+>  	mutex_unlock(&device->resource->conf_update);
+>  
+>  	if (new_disk_conf->al_updates)
 
-Looks good.
+Please look at your patch before sending, this hunk does not belong in
+here.
 
-Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
+-- 
+Jens Axboe
 
-Thanks,
-Christoph
