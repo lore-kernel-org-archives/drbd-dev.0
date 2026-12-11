@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000415;
-	b=iRgSCzwYZeyanN07WTE2s4wlTkWJATWBhlyAEew35OG7Z0L5sEBeMKRhgnQuLvNcR2La
-	 sHUS7LUjB52phudfwA+Y/dPq2liaD8zBMdXoq0SyHRCwPmgX6Lr0sGssAwNAHxxmJvDsc
-	 1ZYnL/oKxGmML4npfzFOpVMcimduBxl8xLaKgrKhk2zWUcN3wr82wTqpJA7WYSS5NPvsx
-	 snydJkM69GyMnC/1fMJjdGXFnlV3Bk8wrIetN3yXf2JH76ZOayKzfmqhhL1mCYJo7+NZh
-	 WUWRFuFQe11gRC7kGNLY3k5HGoWqKstznBlYB5nJ00/ddYPhtvUUOjW2p53PbjtdDMA==
+	t=1797000417;
+	b=F9sVy0hHIwL+EqyQQopwKMGPXh5HcWC+5ePCHWXG61Bx90I2JopVoCVfb8XSwFmjmXZg
+	 pR4rPsoMrOb+rJxxmo8hjChp3p0x2VhnRp4Yy4pEehMvM7u79oTeQJwAKHeUXF/wb+iCA
+	 BbJbqeb7BMmh3joiSeXGxMHKiTohE8SmES4BkERbHCStu8q1lG0MpAYWBBEWFrGu9xjIf
+	 fgr+yeaJxVVuX7q0Gpm/8dY6272kKDiwdAjZQUb/WCY4FT3EcrfGlM383I6pT1K6LaE5y
+	 6lyskmZ85EqCTZSzbErWcMz9WHzKcIBO3BwQeZK7Ysp3YdlM7GA3rckjHFqAezFOqMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=V4vAgbDNm5GNHYNO9lZwGs68CHOdeEeEnuRUA+rvHUI=;
-	b=gnGsV7QBqL0QbxZsHcAcJL3OFvlmk546v3GocMUMaeV7N5ndcFz03fP6yJ1pvQUB1FAJ
-	 /Gt4pyXQIBoWzF8oRTZnSk89PFFu1r0mOViwKApaRHIXY5e+ifl6d+p+1nt4iawOsSMZH
-	 RMdQCC2haIvE6MEwaay+qT1z2JmBEHTKwXIRLlTdOj80DJx0RTjLt6qkXuBr+EkROnTeD
-	 kw49Ahyz7XxSGQHRUHFe5Szzw29j+Zhgppu8t25Z7Tx9b1kaeUuV9z9cOFwMiE7bDXSnU
-	 Y4WWs64/6YhpLscCFmE9kRSp1UN3D9BxVRBQWqGFsaFxYbS7R8cWb3psPpKCaCTPH+g==
+	bh=USMHMJyqVIti5A+CycrKJEJE3MNIryOq8tiOQe3nMJk=;
+	b=y9nsPZFOMxP9ry+FfjBzkE7rl+M9x53f+ui2POuZUbilcdXp+bmMs7Fmap6mTc4kGM04
+	 Tx6dmY2y9Iyzbmj15+25ZQxKjsmnrmpkixYkPAol4tsbaiLnbAFlqsvdWoD7NP+3AtKEC
+	 074pjfrGpuRZw4Gme8i5arMZERMF0STW/fqcAikP4pV1eBiFj0rwLu0nCNe+tfaevWwxQ
+	 4gjrWiD8KkKEnvATmdKNsx8csQb7eZ0quOHivvLqSIpO842ok9dRKULW8xKOQ2TiKBnk9
+	 e+ROdtmxyamQAZLSSVlzkrVzOzlDDmG8eKYqk1+a+5k/mxERH+e2D5y+xKTVuq7n2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Hs+ABo1E;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=KEnNKYAO;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F15606A33C
-	for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 14:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F15606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B13606A692
+	for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 14:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0B13606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Hs+ABo1E
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so9455075e9.3
-        for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 06:46:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=KEnNKYAO
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so617412f8f.0
+        for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 06:46:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797000414; x=1797605214; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1797000415; x=1797605215; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V4vAgbDNm5GNHYNO9lZwGs68CHOdeEeEnuRUA+rvHUI=;
-        b=Hs+ABo1EtoINH+Ex9LIzQhHn4aGJhYAki/NMa62iHfO9tuYsTVA8cREBO3rN+xKfHc
-         nJRtIR+mJKfuiwYxDRHzd1MhJvrLp23FW8suc1jk/a6hM5WGbroNTrlCx0LZ0DQ4E90P
-         WO0G9RGMRdg3FzD5tRqD2dUxtiAAw6On4cH1khn+L6jnRaTbEluHUEhfVBGUlfloPQNA
-         a789dHUrGWz+Cf5sHKYOnXFn9XDn9DHWFfgd5ibx0fUf7Cwl3WW004mjYplodSvxE6K4
-         v3PX6FrGJJB/83Ej6TKsCa3gCgSHA+4Ql3k10X+ohA2MKXtOSKHmDqCiN10ejEGBS+Ag
-         Z6hQ==
+        bh=USMHMJyqVIti5A+CycrKJEJE3MNIryOq8tiOQe3nMJk=;
+        b=KEnNKYAOquvSTq6tZnGzncCWL4bV+2mB+UTfW/8psPldkhadGJuZlVvImW9y23TXba
+         VAe0EtzTJT/KSbB+ERKJZiKJfJX21KIE5dj8rCSQwLjZOC4bnmHvWrXm2pMSBd4kOlhh
+         dOjeQcqPZf0D03DdDC5/Oi6K4aSoGaTwzBXEZSJwWm4ssmBU5usr7U0tTrUZOEdHyRiM
+         wYd9KRkElE1w+fO2/DKrW+dXeB9EAY0fux6VwpgIhNSiSs9ik1xTUVK4nHCVSOg3dF9L
+         2YMFvvgYqaRvQmmkQdYD0zKeMahSxYc4YczFMdMESdCjhKMi2XZ0qh226FmT4Q46BttM
+         f0Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000414; x=1797605214;
+        d=1e100.net; s=20260707; t=1797000415; x=1797605215;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=V4vAgbDNm5GNHYNO9lZwGs68CHOdeEeEnuRUA+rvHUI=;
-        b=MH0TZ7gSAT4IMe4Y2+E4WGxZUei64Sjlp6vmUXktkidESFKmEkn4z93ro/xuLN1/ey
-         tR+9yOLxCop9aSwXkgWo1bVRD83mEJgYG6fNL0+awNKUMtYCQmw0oQAyCI8RW8fcshck
-         IjK7TJQh+W23321MXQc/kK282tGaNzHcYQCV3KCngD9uehMOd9orBjGi/2BoGd07EaBS
-         IR18ep9p1neCKsBj/y1bSuIFOuxFnwCjlFcUd3IiPardzg15GZJq4iM1LauF0Z7SGRNS
-         5JIG6zqML+mRVmAAOIc2TpoZU5PLcfXCcPKORt9oPcjOZwdyLyZs4Sb+kicHsD518eOW
-         abKQ==
-X-Gm-Message-State: APuU4Z9uuilCvSk0D4p+LcIdI7Kxo0NYBc2ZE4NLJ7Miyr+WjWDtk+fQ
-	aiIQNh2PScERvAJsuIb7wXltZR+nC8hdZwzxL5DQK7G1ml5HxsvjVnJ4zooLB12fQlE=
-X-Gm-Gg: AZFdTZdO7gFuLMbVTqZvDlsXPV9tJ7/pIYWyjzl5ebsa/UTNWNfHvOFaa7xgO7fK77w
-	Cd3XUGR4G81ZTEiG3QfE8GFMf2byx65IDUIj45+2cd6idEstccagkzmZ+JIizVBoHXayNuGKCRW
-	1tkbADKzno3SFLHX/Joa1yHoYps7amXfPJhEIowbrKw+acpUA4hc4uSkofBgm//YGEbZXWKenJg
-	7mONSKrmlPx/8CPNr3+LSETbI7Nz36TW+RTGMykTDG2V12Cd2N0+srzI4AGpXOGyjdMx98ES9am
-	M+aSgvKml7kWxKdUdVzzjCJemjD/bBi5OMV1ZhiyQcTgYlLdPYFk2SDGmiAph0piy9j28RKLHO+
-	5DYI+v6NbcNa1fl1CJpFeIVpdtzDpgmZjPa0i44RxpDJEE31p+AmqJ8TMrTW75zwBUGpCQrX65r
-	cdDuhi8TxZMCRoKW9BNs/M7iSdihK++5Ktmw7L41ExTeifpm9SvLyesCldJFbNA/XGuphe9mCvu
-	/8Eaylnfh4Y0vhtfcllmkG/oVOIbNi50pc1dWMvHOa3r0qSf380HOBEJvb5ClVn2w4LT6m2cDmT
-	jZI/55sRyswp/3RjWt+DboXC7l6gvFxdOK7abLc4KItqQ4hKu2djacRHweAEUxFdlB6JNvXCLLS
-	4l+4wef867778
-X-Received: by 2002:a05:600c:5486:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bc27a33e47mr57378045e9.23.1797000413644;
-        Fri, 11 Dec 2026 06:46:53 -0800 (PST)
+        bh=USMHMJyqVIti5A+CycrKJEJE3MNIryOq8tiOQe3nMJk=;
+        b=mLHfvn1a/Fz3vgxsi26uNYq+g5lE8gw1pAOEUrI15Bx1Ml7k6OLXICHqY9Z0oTwJae
+         W30QTKHBMMSpYKhfzDF8nBhOG6/HJUuHhFkH9pavWndaAR+ulKqXaylHIt5FYjLo7nJ+
+         jHLHL6yqdCRoIGX1xms9D/AxkSID3Rfr4l+e24DmKfVYC+o7gkPBOA7wnlr8Nf9PpW3b
+         cueJoLRQpsTnnvQeOafkb48RAB/2OF5KFS/CHrdWjkRjvKhXSAjdb1HXaq8yIrXQN2MY
+         yFq95O8FzI8hp2noIhfD5yezwcaGrvBVVOMpW++AFR5jiJBQWsXPsmFgjJdgW8tbu+2c
+         eWLw==
+X-Gm-Message-State: AB4q+uFZxsiUu4E6n6PR19qUdH0aLYpq8xAxCVNs/iL67kdSn62vjD4T
+	LgjNGtl6BqXfMwM+SAT+K6/EpnGNQ1fXVzSK9HRBvVxnryEn/UG+xC2wsJfxG9OT1oXEFPyvLy+
+	bYzXtIeA=
+X-Gm-Gg: AZFdTZe/Ulau0HO1uIZLZBLKWBR857vjTlK8HSrl5gxjdDor6I3GvTMxN1qbX8g2La1
+	lgTkZFo5st3xrveJyjneMSN8zn7y3TxtGSa1J49yeGXjy+ivJdkb6JxBvUsdcbRgxS/8ftPZKzV
+	bn62esjzOgKAruWsTX/qBY062QCO+5tQbRRk5GBY+QsPDaGJYXZzBAihLFp+mETK2qJpwZOuPAk
+	lmLCnBeSYpabewPyVbJ8sk2bMlPMDyjebEYuqLMbO+sjd7PWOrimLw2dul3HRADPLh+SJ6ah0PZ
+	VUTUgqhaGzu070n1e5QvUC3VXGdHAIgsgMBqjtU21s341VVlEEbnw/4NXNgj3r0w29Z8tx3XQnD
+	+VCgr2Q73JTdnjqGz9XgoigxR9krsI5huLmUY1LSBuZx/hckccwV0Br1D6rN7ubi0Yxncl8G1Ck
+	IvQlACXvXl0EfbmxomsVx8kvROaSu2GL61JmlUpHcX6rr/h3oohLJPIQ27Uo4U8+BDzdyDZ0RCe
+	PdBCMMn7u8hYJS+k+gqpT0fUg8ZELbRXp4ujI2noDyDe/rPANiSNZ5OdmCPEe9+n/hk0XSwnVdu
+	jP5MgLjqRjo+mmKZG+roel9NoKfaa/kpkQJ2DgCC70mrL4IhJeXZzyV5P1q5mJs0IOTannuVDvN
+	Oz9/dWP4R4oSxdaqe2CP4Vxhqg+Ha9g0ITQ==
+X-Received: by 2002:a05:6000:24c7:b0:4a8:12d3:c0b2 with SMTP id ffacd0b85a97d-4e33ea6bff1mr5254136f8f.23.1797000415210;
+        Fri, 11 Dec 2026 06:46:55 -0800 (PST)
 Received: from localhost.localdomain (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:46:52 -0800 (PST)
+        Fri, 11 Dec 2026 06:46:54 -0800 (PST)
 From: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Date: Fri, 11 Dec 2026 15:46:51 +0100
-Subject: [PATCH 1/5] drbd: keep discarded packet size unsigned
+Date: Fri, 11 Dec 2026 15:46:52 +0100
+Subject: [PATCH 2/5] drbd: reject an out-of-range offset when decoding a
+ compressed bitmap
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -93,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-b4-drbd-7-5-1-v1-1-653c98cc796f@linbit.com>
+Message-Id: <20261211-b4-drbd-7-5-1-v1-2-653c98cc796f@linbit.com>
 References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 To: Philipp Reisner <philipp.reisner@linbit.com>, 
@@ -101,68 +103,69 @@ To: Philipp Reisner <philipp.reisner@linbit.com>,
  =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
  Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>, 
- stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh
+ linux-kernel@vger.kernel.org, Yehyeong Lee <yhlee@isslab.korea.ac.kr>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-Packet lengths are decoded into an unsigned int, but
-ignore_remaining_packet() stores pi->size in an int.  Values above
-INT_MAX therefore become negative; min_t(int, ...) preserves the negative
-value and drbd_recv() converts it to size_t, allowing the receive to
-overrun the 4 KiB rbuf.
+recv_bm_rle_bits() decodes a run-length-encoded bitmap from the peer and
+accumulates the bit position s across the runs.  The bound was only
+applied where bits are actually set: a clear run advanced s with no check
+at all, so a peer could leave c->bit_offset past the end of the bitmap
+once the bitstream ran out mid-sequence.  receive_bitmap() then carries
+that offset into the next packet, where the plain-bitmap path computes
+c->bm_words - c->word_offset, underflows it, and hands the result to
+drbd_bm_merge_lel(), which only WARN_ON()s an out-of-range word offset
+before reaching bm_word_to_page_idx() and its BUG_ON().
 
-Keep the remaining size unsigned and clamp it as an unsigned value so that
-each receive is bounded by DRBD_SOCKET_BUFFER_SIZE.
+Check each run against the remaining bitmap before advancing s.  A single
+VLI code decodes to a run length of up to about 2^56, so checking after
+the loop would leave s free to move far out of range (and in principle to
+wrap) in the middle of the sequence; bounding every run instead keeps
+s <= c->bm_bits as an invariant, which also means c->bm_bits - s cannot
+underflow.  The set-run bound becomes redundant once that holds --
+e >= c->bm_bits is exactly rl > c->bm_bits - s -- so drop it rather than
+leave a check that can no longer fire.
 
-A KASAN reproducer reported:
-
-  BUG: KASAN: slab-out-of-bounds in _copy_to_iter
-  Write of size 32672 at addr ffff888027129000 by task drbd_r_r0/5002
-  Call Trace:
-   _copy_to_iter lib/iov_iter.c:197
-   simple_copy_to_iter net/core/datagram.c:521
-   __skb_datagram_iter net/core/datagram.c:435
-   skb_copy_datagram_iter net/core/datagram.c:537
-   tcp_recvmsg_locked net/ipv4/tcp.c:2846
-   tcp_recvmsg net/ipv4/tcp.c:2949
-   inet_recvmsg net/ipv4/af_inet.c:896
-   sock_recvmsg net/socket.c:1159
-   drbd_recv_short drivers/block/drbd/drbd_receiver.c:322
-   drbd_recv drivers/block/drbd/drbd_receiver.c:331
-   config_unknown_volume drivers/block/drbd/drbd_receiver.c:3624
-   receive_SyncParam drivers/block/drbd/drbd_receiver.c:3671
-   drbd_receiver drivers/block/drbd/drbd_receiver.c:5366
-
-Fixes: 4a76b1612f35 ("drbd: Map from (connection, volume number) to device in the receive handlers")
+Fixes: b411b3637fa7 ("The DRBD driver")
 Cc: stable@vger.kernel.org
-Reported-by: co+4618907cccdeffa@bugs.sh
-Assisted-by: LLM
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Suggested-by: Philipp Reisner <philipp.reisner@linbit.com>
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 Reviewed-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 ---
- drivers/block/drbd/drbd_receiver.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/block/drbd/drbd_receiver.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index 9cc41bc07ae5..37ede990e714 100644
+index 37ede990e714..c6185f563dde 100644
 --- a/drivers/block/drbd/drbd_receiver.c
 +++ b/drivers/block/drbd/drbd_receiver.c
-@@ -3623,10 +3623,10 @@ static struct crypto_shash *drbd_crypto_alloc_digest_safe(
- static int ignore_remaining_packet(struct drbd_connection *connection, struct packet_info *pi)
- {
- 	void *buffer = connection->data.rbuf;
--	int size = pi->size;
-+	unsigned int size = pi->size;
+@@ -4538,12 +4538,19 @@ recv_bm_rle_bits(struct drbd_peer_device *peer_device,
+ 		if (bits <= 0)
+ 			return -EIO;
  
- 	while (size) {
--		int s = min_t(int, size, DRBD_SOCKET_BUFFER_SIZE);
-+		int s = min_t(unsigned int, size, DRBD_SOCKET_BUFFER_SIZE);
- 		s = drbd_recv(connection, buffer, s);
- 		if (s <= 0) {
- 			if (s < 0)
++		/*
++		 * A single run can be up to about 2^56, so check it before
++		 * advancing s: that keeps s <= c->bm_bits throughout and
++		 * leaves no way for s to wrap in the middle of the loop.
++		 */
++		if (rl > c->bm_bits - s) {
++			drbd_err(peer_device, "bitmap overflow (s:%lu rl:%llu) while decoding bm RLE packet\n",
++				 s, (unsigned long long)rl);
++			return -EIO;
++		}
++
+ 		if (toggle) {
+ 			e = s + rl -1;
+-			if (e >= c->bm_bits) {
+-				drbd_err(peer_device, "bitmap overflow (e:%lu) while decoding bm RLE packet\n", e);
+-				return -EIO;
+-			}
+ 			_drbd_bm_set_bits(peer_device->device, s, e);
+ 		}
+ 
 
 -- 
 2.56.0
