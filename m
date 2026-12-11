@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006134;
-	b=2imCerQaLe7FjvyPi4/VYtwAgDXwd6u7l1hLxGER/NDhicy1MXqqBFTHZ4euh2SCCzxj
-	 wx0i3Emu/QKS8/9+FGvCtuI0Q5UMKrV5Fg5a2bRSRmPhqHZQ9GOu50RjIlejJq5gwHTRg
-	 gH/gyocHVb8A16b0XpXq37yaAtNT545xlvpKwl9ucKhEHdWivLDWhhIMxAPpZg2tOB963
-	 hRCpGT4Z/gzHyqzRDApVOLRetioxDcp7IyeMX3HxeA+LaxNTiTYXQBFbHr8oxN2YYqBrG
-	 K5hscMU2sSePNt85vmwvwvDJft2Q1UnxWP4kQv5aZsNfe+RQqSSXXXdfwsuDOBCokgA==
+	t=1797006803;
+	b=uqCYXZfcMw8YOMyX/S3kf5LemhGAzH2WHV5jsUoi/fFOd44Q6qok3CN48xm+CWeEjqf4
+	 jRhhm7hrf9T2jc6LI32S2DvX+4DEimo+ni4A4c8+IfpWfkfR574bNvKQOuxTrMF9DB++b
+	 0/G29EBy+GoEozVvkUZ1LITIRmn5nHoLhVpJYBMKa6/GO2rNezHS0IwCz8jDlF1m5Xr5w
+	 3Q4BzQsDelbxrCHE+ClrM4kZt9L0UDuMkb1tPZ2WzO9gj2ZwXvgcKUun6re0CiwuZtL+i
+	 UL0AADLD60HmwxLyHtiPntoNgRc8rxpnheRcA1tqqL+Q9ljk27JsrVsHSyykBZiAnXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006803;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/zkSZ2VzutjEbzSyggEuSiMtJTGVaiKddWMBqHoEs2c=;
-	b=Qczk+QLfkUrMsJCw1wQbJWFteK4LdTbHoSIYJHM64eDT/oM2DKCdWTH85cIAe6OJu0UD
-	 YEvvl2BkJtvIH9ESnRQRIKiZKokgeNHvLxY6/Wxo4ZBTJGDZ2n9FRF+SGnOUFeBZUhhGF
-	 +4+uahMEzPCrmAP7s8rEh9+4EoDlWboHVAQSZ7MIetrQnOU8Bxy7BWB9X8ums9wwuWu0j
-	 xr5lp74LA87v16aH90gSwTu8mHC33w5TMR3Zrof1DyzcPJW/jIm/SyhHhrGzkNKTNinaq
-	 lhFUQOuAUkh7i5RnQ+WeWmXoNTG0n7FGYSwnRmNMkfawKUKWt30WiVZkZ7G3igp/SCw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
+	b=2vrpoIiq6wFUu8/fdpHwPbJ3afBdqqmjGQJs/saNnsuN+Rks7iVsr1MmHe+K05zy354h
+	 P6x4WGcHEDJQ68C2FKB9m/yDKvR1ouho4C49V/n2ajUhNWYGOyT7UPCrgKc5/jl+bq7JY
+	 MsdvpBtlLFjHoYWL1BYg2SO7dzsw/c4bpOiAD69C9SiF8yX88Bc7QYgxmrcKucUkEntUl
+	 rUY2xQXHrPZNTku1hUNIaP8AgQ1pJltVZh2DioyLklQDPDiqkxzHYEJ2jVdPFfwF1Kv62
+	 6z8wPHnXdddT87v3uhy5YpZOFlNTCz7oIjdGzAz+8EkYujPPJjM1pgBta7OThIVG5PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ddEo3gTN;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="F/BSnfpS";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE31606A325
-	for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 16:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE31606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC53606A327
+	for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 16:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FC53606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ddEo3gTN
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so579386a91.1
-        for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 08:22:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=F/BSnfpS
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0918f9e6cso5420175ad.1
+        for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 08:33:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797006134; x=1797610934; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/zkSZ2VzutjEbzSyggEuSiMtJTGVaiKddWMBqHoEs2c=;
-        b=ddEo3gTNtiq7NjEq0pQFM4GEU/79i/UoIlFWumddEvq/1OiXNPJFgV/+tTejOHL1Uu
-         qT9i9p5qF4X1803taR2wBMOAoCU/FNg5Wp7X8cTIuppexeZZHNWvi6uvx1jlLNrKYyF/
-         w7Ggf8OOfQZYK1L64yjDZDELsJArgVhn41+BVnvECXhu/HONoF4rqix6IhNUUqfF1phS
-         2/7N5Xzn6IrtQDhkahN/KAYuCxEuyIpQOgpkU3gam/X3z0XrcQDkUPID7UdZbfk0bfmX
-         zxhtZuQhqtYOMoDM8LQefksli8A7u1SV9M/UQ3edWXlxV68DauEigNMtwUx525Xxl/x3
-         P5/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006134; x=1797610934;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797006802; x=1797611602; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/zkSZ2VzutjEbzSyggEuSiMtJTGVaiKddWMBqHoEs2c=;
-        b=nToyH1cubCsllBZlvS+WCTSK4ArQdqzXJEaYB37QFY3SkcLv8CN3pYogm95LLBd3kL
-         MQJXRm9Bejp9c1ZF1GUQHmxXeNSb5stmWydzfMh/C7bGoZADk6B/gECrAHI8Cbjdat+6
-         tL21D/bRk/fu1DrVx9jefuCbTnwqO4ZiLU+IgWh+cEZhrZiODWZBrnNHUsJIrixodobj
-         U5OEHvNtqVg8f68FdSCAOXC4BnXMO4dR8OpaHrgSdu1xBcwvWBtBLll+Wu+X6hDTinGt
-         xQNBv5ZnR3LX9vHtYSTGZh1oTfjZ00WoMl7He+9J6F26PPzD6theYGhEKAOyhLCM/H8g
-         HZgA==
-X-Gm-Message-State: AB4q+uGQZtgFNcYjRGxphJhmuu6XLRjmxYBhCxTMguCYfhFOhy/ez/jl
-	p4EpxldygvDGAMlEmb4ccDnFaROlJ5BmK0IjKsmG2bfAjDNjkYpjBXTkxNfyI050WiY=
-X-Gm-Gg: AZFdTZfeSas1BKmFhDIpr0y5qf6PozQZAyVGvO/FhYeNsXV4agVR/YEl2I/0vqJrQPm
-	2PdnCrgri+xMssOEh7kM206Rr9LEYlIOmPpmPvLj51mqbN9YDAEJhoHc9wBMuuPx9jaH26KF4+E
-	hKAINRYVRXn4hBHVwhtKtLXkdbszlVz/nA+IlgvNrM/OMU1HjczedCN6bmmN/F86JGA1hIpOHW/
-	Rq39duoE9HFJjeFuLJxwOR4YlwLy9oa5eYihE6dMOxsmm5g87WcS/JopB1TFeqjblAQe22VTU03
-	xgZ9R9TU/O+fRG3lj5saY6si7CTXnHgvMjkSx8o7vYFoI97tFxCUGypA87OMJJy3bTeTfcx/8HL
-	LoBGqFIur0AdU3HO0mSxFa+ljsfa7qtYhgQm+gSZ8EG51Icvb6pHIoIRQgjYHooOhTPkz//Gw66
-	bVBsLvnVO2zb9u9t14qj1CN/hl5Ku3hsid3OZpsa94OWVdmkg8Ny2xMOk/VVxB+lbOFBnPe5Alk
-	AxDnDzkPuGPWAOBxLfSKENvtKCSR5dLjnxYjdFfr9/TXK5Yxd14HUIE4wAtV4vzF/JQV4oyRbyF
-	SCMUGwIaiwEOIy0ZDzaIRMm59uRQP19lU7u8CnnbzHxqMz4v5KeO3T1REAmsZGj221Mz2SHyWhZ
-	s3B6hbVvd0Uw4PX2iX+qtmaBcSUz9hzfqMf+RzW7jCh43XHo9
-X-Received: by 2002:a17:90b:2886:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8ba1c5554mr2792079a91.1.1797006133612;
-        Fri, 11 Dec 2026 08:22:13 -0800 (PST)
+        bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
+        b=F/BSnfpS0IwD/5IddnowyhEMfiSn8s2LOU1W9Qf2nSbyN5c4/gjNTg+X4AUyWiBsgR
+         LPz0/IxhiSunS0IQrHOq95ykZc+BOnyJBEI+CzzUG7pdz2D0XXH8TzZTwH4bpg+FCevV
+         IMntJeg9iDRw5fx1ux/42afElIblOcNcXlBlC/Ij8QXT2EwAxKriWcq4+LV8cLdI8vFi
+         5Sa5sgnPB3By7yEyXmzrAKEvzD1Y8m60K3lK6P0lNTrz0ZCBQQGfR2hiiyVCRyaGPhPC
+         x2vidrTfF6Zgk0r+Hg0BkEvj72RFFivYmjLciAhQf0bdTrQkjnQkTHOSCuzYPHNtOTwO
+         2O+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006802; x=1797611602;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
+        b=vrW8GJDmJhfKh5/36pFYTsH3VS++m8NF66JmXkyxsCQ51G8Q+p09ILQk1hasBeElII
+         yR6pZghnUMZzhVo7yPxTTYlC5OSaA4LLcHX4/1B7E0c6z0vSLLN3Uh3/2wb6b+H8TyqH
+         +gYWq7+J8LX837uPuogZzuuxJmqAigyGfohyqqgP45Bsr40NXYLUpNHCPio3WOfPxm61
+         0hO9K6L8r6jPGdrinS8jplnTSjUE2IuiNAEsq6LWcqxFS4yW6XB9moFjiyRfo+6k1B8s
+         GpudNbHh/05gueL669PjIpm4nGiI+k+RyDWMK0WZ2waYjeuhlhs6j5z8vEWwjHqmMrq0
+         lCfQ==
+X-Gm-Message-State: AB4q+uFnzQ/U25Hi5TyTjEEB83bPGK88W4bMXDwhN4KZxaCeXP5oawGi
+	FLbhN1RKzZXEHyMZ//QHhIBSDpegN3sMKlpHDULXQKekY6frspjDxHLiFDOl+bDiMms=
+X-Gm-Gg: AZFdTZcLeJJHgcOBjWUf4kyCsGW9THA6Y4bfIUqL4PbY0XSAiGazG8j61SBKdm9ANZx
+	C/mS5zTQidJy4/k9ry7Jq3zNXhrUxC24f1iwln8uL/aH+cf/HHACfEGkWDNw5qwt0NnWNdNAcBK
+	2NkPADSX3bpPvvOSaKNcFRtEpIq16RnJNegwG4vV9IrOjf2M8LAsVeSQ751BbaUD8k5KRNsGsYi
+	Sbyar2WvBUz13CzGWCReveW3g14m1C47x2n2aEFUTNaoo4pCNKjaJGKM4ZCpOnoyW0cxaft9kdc
+	A/SHMK0W3oDZIS2EALnhKV78APjNpR2Ug6FxirFOpC6bZ8bP3MRnuSfgWrNVjSQFFjNdy40V5IN
+	biPj9oMop4NWD6rp2WjeKOkVhrEoBi61j8uHBZDhMEaJMswXsptUKjg7w2jM9rMJluiXTZfer3j
+	V9cNlheSt4CctRLotNHkotLSR6qrmZCO/UQ9SC922zy+MfTNG6vLRRF32I54VFeCi7B8zwf85di
+	rgE6qPDZCTNM4Tt65Iaghv6XU052PMxH4DObqGiWoh2Nq75QBhQ9aayHRZ8WFcpxEBTs0tNdhGT
+	/cuJOH59bCS0pA+gQTMV9DSpx63hgH/9IGBDthj/bqdOdqdAmngtLAXUCfbDouzwkHY8wB1rQnz
+	lyqbhQy37MMMNX89q28cysJDSvr6R04ffAcliku1eP1XKvIjmqA==
+X-Received: by 2002:a17:902:f642:b0:2ef:e0a1:1015 with SMTP id d9443c01a7336-2f47b8fad23mr29654995ad.27.1797006802006;
+        Fri, 11 Dec 2026 08:33:22 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b3edsm4369147a91.7.2026.12.11.08.22.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:22:13 -0800 (PST)
-Message-ID: <7d4b258d-9d2b-4e78-a8f1-5c74cf2f9a03@kernel.dk>
-Date: Fri, 11 Dec 2026 09:22:12 -0700
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a4c51sm21905405ad.54.2026.12.11.08.33.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:33:21 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>, 
+ stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh, 
+ Yehyeong Lee <yhlee@isslab.korea.ac.kr>, Bin Luo <luob87709@gmail.com>, 
+ Wentao Liang <vulab@iscas.ac.cn>, Linmao Li <lilinmao@kylinos.cn>
+In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
+References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
+Subject: Re: [PATCH 0/5] DRBD fixes for 7.5
+Message-Id: <179700680085.189222.14980572971283168980.b4-ty@b4>
+Date: Fri, 11 Dec 2026 09:33:20 -0700
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -91,26 +102,12 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] DRBD fixes for 7.5
-To: =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Philipp Reisner <philipp.reisner@linbit.com>,
- Lars Ellenberg <lars.ellenberg@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>,
- stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh,
- Yehyeong Lee <yhlee@isslab.korea.ac.kr>, Bin Luo <luob87709@gmail.com>,
- Wentao Liang <vulab@iscas.ac.cn>, Linmao Li <lilinmao@kylinos.cn>
-References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-On 12/11/26 7:46 AM, Christoph Böhmwalder wrote:
-> Hi Jens,
-> 
+
+On Fri, 11 Dec 2026 15:46:50 +0100, Christoph Böhmwalder wrote:
 > here are some old DRBD fixes from the list that were never reviewed
 > and/or applied, collected into a single series.
 > They fix the in-tree (8.4) driver and are based on for-7.5/block.
@@ -119,11 +116,25 @@ On 12/11/26 7:46 AM, Christoph Böhmwalder wrote:
 > In each case the resolution is to take the for-next version.
 > The next revision of the DRBD 9 series will be based on a tree
 > that contains these patches, so the conflicts will go away then.
+> 
+> [...]
 
-I'll just drop the for-7.5/drbd branch, send me a new one
-based on the updated for-7.5/block branch and we can stage
-it again for test purposes.
+Applied, thanks!
 
+[1/5] drbd: keep discarded packet size unsigned
+      commit: 1346a42179b6a5528a42d34ca2c349d17a62b551
+[2/5] drbd: reject an out-of-range offset when decoding a compressed bitmap
+      commit: 7bed91d545126720275f931e53f120bafb9a3ac3
+[3/5] drbd: shut down remaining device timers on teardown
+      commit: 35e2aa7cb7d12a2c9db96c6366d980382eb50d81
+[4/5] drbd: Fix double put_ldev in receive_SyncParam on fifo_alloc failure
+      commit: d15d537e88fd5d6e1fda9d5c3acc9174c12480d9
+[5/5] drbd: reject out-of-range sizes when draining data
+      commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
+
+Best regards,
 -- 
 Jens Axboe
+
+
 
