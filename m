@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000419;
-	b=i1qDzst0qsVUYK+4VTduQaGD07oItx4fzoDIHSpN0zOiCSV2cEyMJ9lw5ZG5M+PPm/n1
-	 Cun8eXl2V7NxcoAt31B7ePHV10LfHWKIcjhrVfVkwdSztD0CuXC0dCYs16E2A5KlXAume
-	 6fjjHhNYBwlOdtTPJCFEuOjzALM96CxNQcN5X8QWjrmZCpi01dkNljEDPxZ8vOiSQjbKj
-	 ByZHTbFvUVEy6ztM6eWcLKH0OfEuHkUums+qBCfPMkDygVn1u0/Y7detX1Jjvo4as/Jsp
-	 m/inyRD7hpd3Dav84heREbL6gzOWoNWbnacRwPLIJkOSEskXVicZVHiFpxhzRf06mig==
+	t=1797000420;
+	b=T/fKHnSorjzeQUB8Or/ubDu4F5nGKl7xCbOZat/cfghgAX9t4NPjJvfEWdcDT5eYk0wj
+	 Z6hyasIFpMhHkFZrBKHei0aRmXgugteyDGi8NyTL/qv5Uj46gTAh0HthTHmuYjyEyQy55
+	 W3kdEF4RCRfTEGaRPoAOM5uuCmnxl1XYzjgYSc/2GLWYp8kLvSwOGNMdIH13OrJLxkpCT
+	 +KPbEcitnU021xFeotxq42cnaFkRs6cK2RFlS0QS9B+Q/aBsbHqbXMpmx3Sd/6i4RE4eh
+	 PFfo16EL0s+9QGDORQCwPybEDseYJc/NxbhRkmpJpk2bymbJGS4Zf1jSBcZ0TL4Yv4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=95irfEPPn2gZ47x8Z5c0n4gYb7SRbBoOgWXXAWiXZJw=;
-	b=M0uTNNPmtkroWPaRH3LWYVcRvkVukzdyDUPjo7j8tT9NdFJTUgI7dlQ6aNtjT7j1Ej8d
-	 w68j5KhJ+asVxYMnyH1tO3y9B5TKckv79eFpZaB6J2Ur+jqdpXlO/rKlUgU70zgj4dADW
-	 +PXeKz+eaqxKabGSkevVEwyRn9sBrNDx4uE9ntIpQFaFZ3MRjvwMVfvs4+d2t9NPDUnFE
-	 0K8nGmEbAScMKPl82OBwvnuQvj93x/oLflHLsw3e/cWw2uEJ23eLtIDPIPYApD72CT48b
-	 WkyMU6Bv8dKiCD6Y4kRC27ZQUECr3l7lsxe+iSgOU39dJQvHPptOyiwVuj27S73Nnhg==
+	bh=kUTTE2iY30VW+WJhI8ngIwM9XIUOv1FQb7/OnM+d+C0=;
+	b=27UzBk7M/jL8Vv7jX56n5b9C1XZuysb7J/JF1NUBEaYk5Wc3Yo8xstuNByHSSGOleWEm
+	 uaAf/T1YVjxWwrAY1wnmW0qwbISwuQeDj1vv2ldBx1tiTaN2DdU/gR7KLMABS7NzcfGlD
+	 sH24cR4MtuMoyOGSzJ3bpC3M3C+AhhOHhWeaGvt6fBHUlxaw/eJ/Sml1oAuG33qTj5LJl
+	 XAke6ZcAfQFSF3r7ZsSfBGdHIgENEh12gCx2O3GK98cbASgvrjXltJ/8SlesTSGbRvZqC
+	 NkcKDJFTXK8zVQeDJzEuUCzsxyrovQBRiQEPn+mKz0vUGS9PW3ihTOxd3pDRg25qpnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=jd+Mg+do;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=SWWuQtwD;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E260E606A6B1
-	for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 14:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E260E606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E5260A2608
+	for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 14:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E5260A2608
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=jd+Mg+do
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so555861f8f.3
-        for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 06:46:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=SWWuQtwD
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so737509f8f.1
+        for <drbd-dev@lists.linux.dev>; Fri, 11 Dec 2026 06:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797000417; x=1797605217; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1797000418; x=1797605218; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=95irfEPPn2gZ47x8Z5c0n4gYb7SRbBoOgWXXAWiXZJw=;
-        b=jd+Mg+do4sgQgA2kmPVTroEZtIhzWaZRBf1NjlUX4f1N61fT9Fchaa3bLiH+LxxgqI
-         laHZLmCyNpa89T/xjPDn+CJHHJLTWkaF6s48mFVM5KF5E1e+kDnKQBIk8ncV2T/R0q8K
-         TcFYzyMMkrBhByeBKCKpfYBzgfoCz1/gZ0Ahv5PTGfLBUFledJ3eGnhlKlFl/KpVplEv
-         6nMer3S7TiFsaET8xc7OACGTGTS35kcHv1jXTFJAgaQiTNvxpvDWtC5TFGb/5yfeBAkE
-         imOypiZ5HBjDBHwBoAYDHGRM3x4OOfQHtSMHymf6s21C/ff/U7qrC5cc815b2a0tTfLx
-         VTAQ==
+        bh=kUTTE2iY30VW+WJhI8ngIwM9XIUOv1FQb7/OnM+d+C0=;
+        b=SWWuQtwDoIWFYp0zSJAkxSr8uaJOiVBBaGsQZutFrDCgbBOW3d7hJ6RtLVySRNVeLw
+         auZGKYUGT4SX/OzVlRD6WPoLZ937GykioARMEBlsKHjSFLstY471pgvz0n1khVnv9gB7
+         /TaMBgCFWXQGtMXYyhA+IeQ+ly5azGbfbUH5t6aVqYU90PGAZM4t+5FNaDiL8l8sxBNJ
+         8ST2WlYizz3ryGucGoxG3WYX73YvfpGeuNhCkgrZHmdOAcNXmuWb6Xvb2iO9xlC1aHtz
+         UNllTMzbwJrOjN568g7bobdzpVbfZPqMdRKbJ7CRBKdV5J5fA0Ez0uBQsSWeAuONc8xY
+         wUKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000417; x=1797605217;
+        d=1e100.net; s=20260707; t=1797000418; x=1797605218;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=95irfEPPn2gZ47x8Z5c0n4gYb7SRbBoOgWXXAWiXZJw=;
-        b=NFzXX2U6aCiu5mKE6B8xXKMELSk3FFsN0FlPY6FbkKQ7RKywDaSSuf1+fb5HQCHStK
-         ztHobJG96ISFQG5ZoJnumz5uFU+XP72arQeO+/VQD+ooD2WV1a/SpoFLgAL9CW1GvobA
-         8qtYJjmVqNtFekhv1DbjVfiIxEfbS0+nYJKKY6hA/Q+beA5X3BBgvFEDuICtyU5D1Ixe
-         WBzW2vsvy2DPemtgmQjfinzAjSrywunHc/E2EmSg6sIpbS2ydWFnRH37oAKkVfWP1bg1
-         62ScInO+YRh0aP9RR+vt8HiAPsIW4IbSU19nNxl/rkGS2uW2uKoWswSN4/bjY2L5ypCV
-         2k9A==
-X-Gm-Message-State: AB4q+uGnkRSIvPEHaiVFLTaYPDfftOEyebYeZWCb2niH3q6P1YQWjqNS
-	GFEdebVEWazFee6UvRGBt9zyQ4WiZz2UInfiFSmm0kj9Y0Ren6dbBgKxDTXAuUZdiMs=
-X-Gm-Gg: AZFdTZeWVQjEI78U81B5MmS2dPfWD4yhKL0+LJj8rX86VqedM5f0ImMDcATSVuv2Oie
-	x5G67qeSU5V4BbUjvNVEm3JSOh2E1lejFgBvLATVVU2IjRCwHt3P563LybqKWenXH6b5HwFSSFE
-	LYcetOE69T2tJUnUjmF/cqq5PXy8ykAMkcusJdwfRZpkkA8jij0ROj1X+zC0xyFpLMdvJ5Qj66R
-	epVnR8RZ6VBqx+3vZ6Q4AdXy7D4jUJAQCxfT/AsLC2GtTjgF4j2hTzk7y9PlK7LCNmsN0HPj7j2
-	I0AjuAeMpMNTzTXtX+AcsMHG5ig/6WShnpBSW1Sc38B2rpdU4ZycZCOFZsyKGed8CWy3gN6CyHX
-	asq8mt5utInqe5r8ERqVp+zSjOw7cf8+9H1HW5cGs9Iy105wekHDnnSuAiIlbm4Zt8nSkqQv4Z2
-	SAeukTm2mW6Kf1si3/3KaoSxwzqyq+BP6Pa0/tZeS3mR1mAmRSAvXLjnpKerr5F7j9Cf9AJ8yyv
-	KN0YyncCy5odDFrOP8kXSuRaOVOlWM6I+kROMZuVDt/6GDX/vkS3zX+q0a1J0hoAQVwaV2e+pMI
-	g6503kF3umOwOAp/cFJL449IDN4GUHrJqAx0dYpnVTsZnarhwz7Sd5+tQK2ZCtfFkmih9UewyX1
-	piIdYD9tcVpBm
-X-Received: by 2002:a05:6000:1786:b0:4a8:714:7ad4 with SMTP id ffacd0b85a97d-4e33f5f9620mr5200562f8f.32.1797000417313;
-        Fri, 11 Dec 2026 06:46:57 -0800 (PST)
+        bh=kUTTE2iY30VW+WJhI8ngIwM9XIUOv1FQb7/OnM+d+C0=;
+        b=uGhQOcp+1qK29IXW0QX91KAZZMMNqwh2Wgfs0Yr+mTPFa4PMw0/9Tb/Fpoi795IOmh
+         I4RP4/s6GRmnWh3jZVn2Ohd7ej7HK/2HCSTsPy58wZoY3f0OKBU2kbIhqyOtTrjUGvCQ
+         bPSEArXZkETXNnbCb3lQ6bodDb+6io2pnebbkv4MXRD0wHkxAPI5WcQKlKtetV5q7/qF
+         xtzozxUhDjQyEMVEjiraO4b9FfkU+lRcjbdO5DLq2ozSuGhyLQ0hUd3QFQOj8hsqhcfo
+         Uzgzf5hl8caeMyQmnYtIMnKLUUT04chIuBEcNnAaDHqcRTNJuQZHtz+oxYxiZejLsMeF
+         8ULQ==
+X-Gm-Message-State: AB4q+uHSZiQNW/cwytjIIXlj+ySG+q+iw64h4MTf+YJd2fh/taPbb7Yd
+	xdU1X2ffgNMUqNHBnoP+WLCv9gb4ASmlcKIx6IKKeannfQngLwHHOMcuw88EfriR53ELaSBjkjr
+	doTxIRrE=
+X-Gm-Gg: AZFdTZdCwtBOFeieHLeCoUZsVgdyZVHDb9FqB81fSLs5xIOYaWKmNUOW8pZAe0uet+1
+	Wa3UUctjQ7ZvrMET3HcbzMuq0GLeVNeebTsDqsfXJPaadA4oOgfN3UmU9I3H3huA91+IdwI2Sp6
+	S+exnzIPqLqAaW4MIn+RpOwpzkWxso4XD3m3iwsg+IbA6hbkwiiRI+tK+auUCzTSRtz4bDY2bOI
+	6HUeJyKiVXiOgR07vTr8k+4gqnMu9WSjENKP6Vseo170S/k67mRZmvh/lRyMMrNf1PSClufjaAf
+	ZHowBhMGNMcIcubCkcmL9foXd3XW6es+KqrxkCknbaIE8yeVr+25Huqslc+MBimRelGhpL8IbzY
+	3pfF7BCAZeHuvCmuG8VqopQL/msCgYX3lGZIziPdDNw0VSYBXCY62rBf8Hw1ulMa9ah4eH2FSif
+	T2VwpJZX3k6TPSKR+WGf399dY+BfWfRbQ5RvxUuseeH1Vq2o3VLhd3H8L3XFs2kjK298emiuIVB
+	2bcLOJ2seki6lUz1tpkMeNCi3taeWAH7Zv972T+SjjniQ1+tNi+T7Ph4NJva+HoRe+AMmlEKobd
+	FIbceqReC5YbgZxT+FZWgHwnvPX83pvYwi1wND+WnClNncM7SiQE2LEXuPVphK4mMa8VZghsoPL
+	voG+VZhn6TSZY
+X-Received: by 2002:a05:6000:2482:b0:4aa:bcd2:c3ff with SMTP id ffacd0b85a97d-4e33e3b6b4dmr5515931f8f.31.1797000418327;
+        Fri, 11 Dec 2026 06:46:58 -0800 (PST)
 Received: from localhost.localdomain (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:46:56 -0800 (PST)
+        Fri, 11 Dec 2026 06:46:57 -0800 (PST)
 From: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Date: Fri, 11 Dec 2026 15:46:54 +0100
-Subject: [PATCH 4/5] drbd: Fix double put_ldev in receive_SyncParam on
- fifo_alloc failure
+Date: Fri, 11 Dec 2026 15:46:55 +0100
+Subject: [PATCH 5/5] drbd: reject out-of-range sizes when draining data
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-b4-drbd-7-5-1-v1-4-653c98cc796f@linbit.com>
+Message-Id: <20261211-b4-drbd-7-5-1-v1-5-653c98cc796f@linbit.com>
 References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 To: Philipp Reisner <philipp.reisner@linbit.com>, 
@@ -102,49 +102,49 @@ To: Philipp Reisner <philipp.reisner@linbit.com>,
  =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
  Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Wentao Liang <vulab@iscas.ac.cn>, 
+ linux-kernel@vger.kernel.org, Linmao Li <lilinmao@kylinos.cn>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Linmao Li <lilinmao@kylinos.cn>
 
-In receive_SyncParam(), when the fifo_alloc() call for the resync
-plan buffer fails, the error path executes put_ldev(device) at line
-3790 and then jumps to the disconnect label. The disconnect label
-also calls put_ldev(device) when new_disk_conf is non-NULL, which
-is always the case by this point (get_ldev succeeded and
-new_disk_conf was allocated).
+drbd_drain_block() receives the peer-provided payload size through a
+signed int argument. A wire length above INT_MAX therefore becomes
+negative. The receive loop still runs, converts the negative result of
+min_t() to an unsigned length, and may receive more than the single
+allocated page can hold.
 
-This results in a double put_ldev, causing the ldev reference count
-to underflow. All other goto disconnect sites in the same function
-correctly rely solely on the disconnect label to perform the single
-put_ldev — the fifo_alloc failure path was the only one to
-prematurely release the reference.
+Commit bd910a7660d2 ("drbd: reject data replies with an out-of-range
+payload size") addressed the same issue in recv_dless_read(), but the
+error paths which discard payload data still use drbd_drain_block().
 
-Remove the spurious put_ldev(device) call before goto disconnect
-to fix the double put.
+Reject negative sizes before allocating and mapping the temporary page.
 
+Fixes: b411b3637fa7 ("The DRBD driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Fixes: 813472ced7fa ("drbd: RCU for rs_plan_s")
+Signed-off-by: Linmao Li <lilinmao@kylinos.cn>
 Reviewed-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 ---
- drivers/block/drbd/drbd_receiver.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/block/drbd/drbd_receiver.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index c6185f563dde..ead4ce1b0952 100644
+index ead4ce1b0952..4869434dc73a 100644
 --- a/drivers/block/drbd/drbd_receiver.c
 +++ b/drivers/block/drbd/drbd_receiver.c
-@@ -3794,7 +3794,6 @@ static int receive_SyncParam(struct drbd_connection *connection, struct packet_i
- 				new_plan = fifo_alloc(fifo_size);
- 				if (!new_plan) {
- 					drbd_err(device, "kmalloc of fifo_buffer failed");
--					put_ldev(device);
- 					goto disconnect;
- 				}
- 			}
+@@ -1767,6 +1767,11 @@ static int drbd_drain_block(struct drbd_peer_device *peer_device, int data_size)
+ 	int err = 0;
+ 	void *data;
+ 
++	if (data_size < 0) {
++		drbd_err(peer_device, "Invalid data block size\n");
++		return -EIO;
++	}
++
+ 	if (!data_size)
+ 		return 0;
+ 
 
 -- 
 2.56.0
