@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797724244;
-	b=uTsmvyzhUuU63tqxGRVyi/hXxH+5H6pdJ0KkVwBmOhdoFjbOI+9BuNEGkZ1UTC8V+Mil
-	 1by52ALTYHZ61GMzsNn+KnokGF89UEDXUj/Eev4vOi52ndvmnUwG6OgYkBll7cVBiy9HE
-	 hC21yjDGhrkP7k1wTSTjlkv2aLaepbKAZtQuIfYZN+lRz7StsX8rmh55IKZfaZil0GWWy
-	 v0qTzRZglKZsEcmDS5GXo8vvyvOXkXmD+T2Nn4S30SbYPdiYhoGIb6xwEFMOE913cJlia
-	 GYlTYwVu/zqU23eCiSc1imqQ4BB53ora8JUql0iCuk/Sdf0k3+oDT/VPmnss6TUuGZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724244;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ag0FGnk+g5WVEGjb3BeVD/i2gTDogYdB2YFyEDDzaKI=;
-	b=vDFgCWPfuLTiZiCaNWmFt7fyiTbf00R7Kii0kDRGH++kFqkUofPoTBL/MRBKMSEv+eAR
-	 gfqhN1yM7zNpjWcmW+6yWSyGERRZH1x8ZCE1zcpRz5JI+DlkhAcNBsRfhHOEGnvMpZxOX
-	 r2BJfX1TTJytYhgnN0MqvTJ0R6B7DDMfEwOYJmNts2zpmosaI7w9Xj9b6eokPfUcNtyk1
-	 UWgjqf1bBKvPoHv6rnhrGFv7TVv0aET7pmkvH5M6ZHzjYCkhMlZ5xMJ5Z97hENVbDLxMc
-	 ENo4OXvf4tuMi186fA4l5ufj8WsO3rN5kLSAhEbRDH3qmrZ8+JcCWi6Ec18uhoNqZrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7x07mVw;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797806254;
+	b=jhTt8Rwc2Jiwh/snJI4lTrBAeK7AxEYxBAQfL2G1SFu29yyn9o8h2OIf54v10PGactWE
+	 onz8NRCNdTf1JP5Tm6Co8bc0g8PnvVtQyiApgy6FizOZjxbIDgx09RScKtr1n7cmLy6MM
+	 znSTUAhz9z31JSTQEfngeZWoxwofZCIhdCLXPojQrRiCeLUbmbuAaGkdghIp+3WPHvQ+r
+	 UAZ3ypjInM2utaGpfmAVFiWtQQw/n7u1v0ayLsigj6Ztcl/vNkUw520LnR+pyGtjUZez5
+	 +vY0xMoEfBvtgnFdxCWBIt8bUvn1/88P8tonADE/iFPp87XhUIGYrChJvhuV9hm9P5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806254;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
+	b=amaMmk64Uib7h1WV+jiZXpmsA16Ib/WGFCR9ugTnyPFAHyVpu4uQ1JdWT/MItDO15WdG
+	 1dUKOxQHXXHQVK1VIslNZRtqjnR1IX/ZTNFKp7Cw488XyOFQYhhEsFfnvYUqhuMty5cdz
+	 hXnAx7E07avN1lz6BAlpbWyJCoXVLv9J6jx3e6XRVEetQ8mVrd/Mc70YndCiZXUhpQiS9
+	 tQF8zgJm9J3Ucqug6VKS/aUmv8aK8fQivY+IaJywUM+5Exnvtd69Pp389ftx12NJv35hf
+	 zeHLYGEehJND9hy0TixiUClO92hBP2H1GYmH3i37/Xo8PHJf3E0omC1pHI651XVnNdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDBYZ2mk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B97606A32F;
-	Sat, 19 Dec 2026 23:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6794E606A31A;
+	Sun, 20 Dec 2026 22:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7x07mVw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880E51F000D9;
-	Sat, 19 Dec 2026 23:50:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDBYZ2mk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797806254;
+	b=VTNFlSjgzB/YKmJIUMmXrzxTu33ArUPk/sVxV89XAcUbIq+wX3h6sD02tO7E510jggbM
+	 TMkdZn+qQb/+YCYyELiUj6c7vnESesd3oNro7BYlZ/BOy6l0A01ZLovRw1GQ+JQnkvw2k
+	 1kPDHyQiYVmY7mDDo2Zr++TretlutovKQhvHalgu0kftzX72IwSIUVwdlPc5PnVCtBPwM
+	 ZYMpY0UwFefbBtUx3m0Wi7Q8ctgUKnleUdkisgLSQim088IYMz1cbti2U5bMrYDVntn+5
+	 C37T8M8/4YK1JKAc8IKjdF9Z+HQL4Mry+kyjHndqdOs6Cu53StSQU9C7v38UKOTHQvA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797806254;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
+	b=EKZMfCwTuKnr8ir1vG3SPZJzrKs2SMrdsIJuCGapypaHxM4G6h5nU1vFz6G8aIr477kN
+	 BiOhsL9wpy09bPQop4NYHb62BNuTcn5DSNjPf98Bw2SFM1ROVdGzsAipm2x0brVT/Y3Ds
+	 SEEF9sZSgW2dYSFvs74g5g2Cla5uDszaFoLomO165lDDRSBS99j0FzPVAGNRVzGmRcviQ
+	 m9q1jJaB5af05q4eT3TZzCwM7CGRF5zSve5TGr+ZAIzK9TDlhpXH7JkAD2GU7m15iySKA
+	 YROFCS1WYVruroUlzVafyxLA8dh2PvxpD1/a4ntv0EaZikDnsYQonbkfe09bzROG1lA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 866921F000D9;
+	Sun, 20 Dec 2026 22:37:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797724244;
-	bh=Ag0FGnk+g5WVEGjb3BeVD/i2gTDogYdB2YFyEDDzaKI=;
-	h=From:To:Cc:Subject:Date;
-	b=D7x07mVwAml6wXrGTgCyuPcomvGZPAM5Azh0/+65dzcnWPJBp+/5nFdBj+e5DY/uJ
-	 NiR+Gm7S/X4RLzeAQ4jYIREpUwpKPVouGcbUziSAX2qaTUTffb4VA7KZsyJithSrUR
-	 mqzuieGoSzCguJqzJWNcALAyG7PUDEy2PNlUdX+0e2+2lOX3S2SZYHfBEw7Ulf+9Wb
-	 BmoQeBsiWFf/H/125VFfh28MY5QShxXtjSTqymcFmgvO5CkPriU/+2+n44qpepBUan
-	 LDfKqDUNY9nN51dM6GdhwYXeMjYiKsxaTQ+8fhHeAN96euFr/3ysk4qF0ZPfHRaWFr
-	 2xXiDHh6NxzIg==
-From: Sasha Levin <sashal@kernel.org>
-To: Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org
-Subject: [PATCH] drbd: do not sleep under RCU or touch a detached disk after fencing
-Date: Sat, 19 Dec 2026 18:50:42 -0500
-Message-ID: <20261219235042.3708186-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797806254;
+	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TDBYZ2mkAw+kWFvG/SroRHgjgasdZ/7h2N7tLzlvRUAy6tOZh8JT/TDdOY5iiq7dP
+	 WafhEfXttiNgYHytivndeKgPgXIEEu9GmifurFK8OhSxqJaYgn3RC5TxZDki1Uh2ZO
+	 X3VK3tPAmEwIA7dJFNOlpffYqM9Ng5szbLpbfiXF7JpL/V7XA9A+scIVsyTXsg9Uor
+	 XTXhpuItZRSAcSmgC7X/UMwW46vYt5jgp6r+emAdvOTs+3V0SVO0ALTmuYE47PEeTB
+	 7jsIrQBkIumy7UQLfJI1lhwRWtl8ZFreAh25eic0KUbJCHr4/b6edPz7lY86/qdLz6
+	 oU+GWXv2I71RQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 08BAB55DF8;
+	Sun, 20 Dec 2026 22:37:33 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 16:37:31 -0600
+Subject: [PATCH] drbd: Free unused csums/verify tfm in drbd_adm_net_opts()
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -59,102 +82,76 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKpYKGsC/yXMTQ5AMBBA4avIrDVh/MZVxKJlyiBIqyIRd1csv
+ 8V7F1gyTBaq4AJDB1teF484DKAd5NKT4M4bMMI8RozEpFwv5iRJc1FKqbKs1FoXCD7YDGk+v1n
+ d/LZOjdTu7wHu+wH0L586bgAAAA==
+X-Change-ID: 20261220-kbug-l3346-8aab558fff72
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806252; l=1608;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=+BsGMQ9JtPKPK2UD/4w9mIR0I4muog7tUL/vvTi7e9M=;
+ b=LYCns5soaTKkkblNaPVukwlUMFQJy46/0nDJMomgEE43vieXahJ+m1yRhBetQIT38IhVzlv3Q
+ 2XrcFG2JaI2DKRt6cGB3KFHX1oNcQlMXyG9Rb+ZhCzhKJoNSqSXeQQy
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-When the fence-peer handler outdates the peer while I/O is frozen,
-w_after_conn_state_ch() creates a new current UUID for each volume marked
-NEW_CUR_UUID inside rcu_read_lock(). drbd_uuid_new_current() writes the
-metadata synchronously in drbd_md_sync(), so the worker can sleep in an
-RCU read-side critical section during a fenced failover:
+From: Zijie Zhao <zzjas98@gmail.com>
 
-  BUG: sleeping function called from invalid context at drivers/block/drbd/drbd_actlog.c:88
-  RCU nest depth: 1, expected: 0
-   #0: (rcu_read_lock){....}-{1:3}, at: w_after_conn_state_ch+0x275/0x520
-   drbd_md_get_buffer+0x40/0x310
-   drbd_md_sync+0xa4/0x1b0
-   w_after_conn_state_ch+0x370/0x520
-   drbd_worker+0x6a1/0x1380
+A net-options update can allocate a new csums or verify transform that
+it then does not install because a resync or online verify is running.
+The success path does not free that transform, so it is leaked. Free it.
 
-followed by the "Voluntary context switch within RCU read-side critical
-section!" warning. The loop also holds no local disk reference, so a disk
-detached while the handler runs can make drbd_uuid_new_current()
-dereference a NULL device->ldev, killing the worker with I/O frozen.
+Found by a static analysis tool.
 
-Drop the RCU lock around the call while holding a device reference, as
-conn_md_sync() does, and take a local disk reference, accepting a disk
-that attach has already installed. If there is no disk, change the
-exposed data UUID instead, as resume-io does for a Diskless device, so
-that a later connect or attach refuses the old data generation.
-
-Found with slockdep.
-
-Fixes: 43a5182cccae ("drbd: Delayed creation of current-UUID")
-Fixes: 695d08fa94ce ("drbd: rcu_read_[un]lock() for all idr accesses that do not sleep")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 0fd0ea064c30 ("drbd: Consider all crypto options in connect and in net-options")
+Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
-This is for the in-tree 8.4 driver and applies to for-7.5/block.
-398e6c7c2c0e ("drbd: rewrite state machine for DRBD 9 multi-peer
-clusters") in for-7.5/drbd removes w_after_conn_state_ch(); its
-replacement loop already drops the RCU lock around the mint, so the
-conflict resolution is to take the for-7.5/drbd version.
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-An attach that runs while the fence-peer handler finishes is not
-serialized with this work (attach holds adm_mutex, the worker does
-not); one that has passed its UUID check but not yet installed the
-disk still loses the new UUID. I left that alone.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/block/drbd/drbd_nl.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/block/drbd/drbd_nl.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- drivers/block/drbd/drbd_state.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/block/drbd/drbd_state.c b/drivers/block/drbd/drbd_state.c
-index f1a5d899fd54a..52b6e69c98fa3 100644
---- a/drivers/block/drbd/drbd_state.c
-+++ b/drivers/block/drbd/drbd_state.c
-@@ -2037,6 +2037,25 @@ struct after_conn_state_chg_work {
- 	struct drbd_state_change *state_change;
- };
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index a1db06d6e0b9..97f9d013fa0f 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -4632,6 +4632,9 @@ int drbd_adm_net_opts(struct drbd_adm_ctx *adm_ctx)
+ 		connection->verify_tfm = crypto.verify_tfm;
+ 		crypto.verify_tfm = NULL;
+ 	}
++	/* Not installed while a resync or online verify is running */
++	crypto_free_shash(crypto.csums_tfm);
++	crypto_free_shash(crypto.verify_tfm);
  
-+static void new_current_uuid_after_fencing(struct drbd_device *device)
-+{
-+	bool has_disk = false;
-+
-+	if (get_ldev_if_state(device, D_ATTACHING)) {
-+		scoped_guard(spinlock_irq, &device->resource->req_lock)
-+			has_disk = device->ldev;
-+		if (has_disk)
-+			drbd_uuid_new_current(device);
-+		put_ldev(device);
-+	}
-+	if (!has_disk) {
-+		drbd_set_ed_uuid(device, get_random_u64());
-+		drbd_warn(device,
-+			  "Lost the local disk while fencing; please tear down before attempting to re-configure.\n");
-+	}
-+	clear_bit(NEW_CUR_UUID, &device->flags);
-+}
-+
- static int w_after_conn_state_ch(struct drbd_work *w, int unused)
- {
- 	struct after_conn_state_chg_work *acscw =
-@@ -2082,10 +2101,14 @@ static int w_after_conn_state_ch(struct drbd_work *w, int unused)
- 			rcu_read_lock();
- 			idr_for_each_entry(&connection->peer_devices, peer_device, vnr) {
- 				struct drbd_device *device = peer_device->device;
--				if (test_bit(NEW_CUR_UUID, &device->flags)) {
--					drbd_uuid_new_current(device);
--					clear_bit(NEW_CUR_UUID, &device->flags);
--				}
-+
-+				if (!test_bit(NEW_CUR_UUID, &device->flags))
-+					continue;
-+				kref_get(&device->kref);
-+				rcu_read_unlock();
-+				new_current_uuid_after_fencing(device);
-+				kref_put(&device->kref, drbd_destroy_device);
-+				rcu_read_lock();
- 			}
- 			rcu_read_unlock();
- 			spin_lock_irq(&connection->resource->req_lock);
--- 
-2.53.0
+ 	crypto_free_shash(connection->integrity_tfm);
+ 	connection->integrity_tfm = crypto.integrity_tfm;
+
+---
+base-commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
+change-id: 20261220-kbug-l3346-8aab558fff72
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
 
