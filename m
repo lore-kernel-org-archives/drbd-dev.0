@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908236;
-	b=uvm93JxWOQjnvil8QVgwOZopfbIIEVhBk0s9JCiNxoVm4vqMI6IZZLKgtQCPY9HKcY2+
-	 IoBgnCv1BnWaAIlTfbBVzGJEfQZc8XG/dP4YsIdDXEudQkq4JQq84aVAr4VuXowthAjNC
-	 Hv4sz0NG5g4IXSJb2Yv50gDI4OvcpEvi7Z9sOpT9FCzBLY3I3BHqPoCaPz0cWNgsnO9Oz
-	 nJzD11wKgxh4+OY1WND4QD0tCHaIb1WailpUh5CQ+K2pf2M+MtUT15EApoVyMAnwH23vH
-	 uweUa8qkM+T2HTGCVg5A9Z+2tiDkQFiKNBkc75Dyn2GNpMIto7JH1r3XTWlpdycy7IQ==
+	t=1797915798;
+	b=aKIwPFS3EUNJd2ApyyiNo/jJU4HYVWi5tiVLgIIyDXmMtI4gVRXF2gmrpu04nc4md2yz
+	 vFu0m34JLLa/shdD14zHftlT/5DA+amF8GCjpytb4X9/7ucdUbP7+95GCv6fqA/RyV+Yf
+	 iyvwsJxgfdNm6cKimh1XjChXM363a9M3px4MIehNuE8j+3svg3V1wI2HYyA/mxeZ6wn6D
+	 bMtuA8ckQVdxEAEN/npqA1/ahcUYmRYco12nKLxabnsvUGBAOsAecjW9P3MTBi63ROVJ2
+	 uBljfSz41f7DZfXbca9bjshWPvTCkA0F6mbflYo6avg8zyiGb0KhTKDlsVnF4o2RUbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908236;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
-	b=OTDBR8b2rJSqU5R9q77AtRSAJDcYgMX4o3/joL4MWO3t18UjyGFyPrAjvzPPYWetICqC
-	 KP3J5v24l2W09MNinjJLklXiQ10kKQRU3sA3/6babTYdJfEg1kwTv5alKi4a2FyGrHwcn
-	 GiKWZjBU0qPfiRW5Mh8IGmQ5xEVfy3x7c2vCos7uh9nk6yjmnrsqaTq7JYhp0KiGep3Ij
-	 qZ9++GyQbVejb7217HKasQljskstk7xaKxH/AhnCTZ1K5WXg9LSx5mJBAWZZDZgYu1Xnc
-	 DdmTBiqGd3IpL/eV7F0oObiwX5TRdWL68a3qqmM9JDzakae8dlbXdQEQER2IbAQjyTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NTjcc1E61tXsbqnojQWd/+xyFP091ionGuVUijv0Mgw=;
+	b=zL92MByor6XAQelq18aaJecEjsAOkPhJLaaIbeFw0pIGnfguzjMsky3J6RlvZuD5GmAk
+	 bN0k5LunmSR4DMpxuwOBSjzlZA0nC13eNRwXG1fC3/h6PkBXukgj243c9E4QyxQwCpjyA
+	 gRArnRQpsQ9CquA9k7/HmNcJpljnFbzPRdnwOi8VCE2LLUYiKWCcIB5lASE56kKCtjcUR
+	 8dtEDvJfodjBgbjulLTmAlFEbcQwg3rOfVZGBCLdMtK0I7Hz5MoEHz3c2VEgP8ygge2Cj
+	 WZkrIAcNFrIiWD9cFOxd7z6V2SCJLmAmzGSR4m1cBCwt3m9uzV5fAJ9Ru5qk0M0LjFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="O+/6p9S8";
-	arc=none smtp.remote-ip=43.163.128.43
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4sUuFKB;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6182606A31A
-	for <drbd-dev@lists.linux.dev>; Tue, 22 Dec 2026 02:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6182606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850ED606A31A
+	for <drbd-dev@lists.linux.dev>; Tue, 22 Dec 2026 05:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850ED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=O+/6p9S8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797908231; bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
-	h=From:To:Cc:Subject:Date;
-	b=O+/6p9S8c/QOGf9jbF3auiIZ/x7xHHBlUt1FciU4N+68NUhGL1wsWRn0r5nGFk3F3
-	 xi7RlYuJwnFbGrGl9JYa1p0hr7mpk+ihpaq7kk9BooZaycCBlgD0/QlyV6siELU8nh
-	 5tNNlVyhc/dGzbm1bG1UErslQ0mzAa5faEecOyl4=
-Received: from server36.. ([2001:da8:b000:6213:5e7c:5217:a5c:3fbf])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id E489307A; Tue, 22 Dec 2026 10:57:08 +0800
-X-QQ-mid: xmsmtpt1797908228txqlf9ovr
-Message-ID: <tencent_CE30CAB98F2FBBFE2D38F4F37D9EB80D940A@qq.com>
-X-QQ-XMAILINFO: NirymN0fup0HOVHSkGtfibbldaE6LGBLM3KTKruWmcZIi+t/lImBoQ/HJSKQfJ
-	 Wf9SF/wrK1jPkxJkXBr2GFP1ASmNOe5ca1EA6JkvA7SasD9oIGY/XvywRf2LPGBvYBPqQNNCO2aG
-	 VU51FwnUk0fWsNE7x2n17LA8XH9fcx9zh23nT3cth6KRg6q3H4IrkdDmzqt/EhkV5b834J57pu5C
-	 nXZksddO3/9p2/AQVAYw4EVmEa46dBc74wUXHCvR1P6eUi3eczStGLw55tH8CMTrRE/NRlbrIRs9
-	 SO/BFjG4d88rQoiQJRboHzygxgmrz9XQro/IPjGs/go3v6ubEFG4IKLO9kQWMrhDgGTkBF1sBucr
-	 YuxeBwvxZxMoEF8j3GQG3dJTuMtPoCiW1l+jWn7AINq87b/OWCUGX5QqJSIsAXeyEC97c05B7GgV
-	 /p7vNk0kiALUbB+zYWf3R4amnUkLg2xZZL5ItNIrtrdHEje21Bml8VRT14EpXmwmJVEVvENzrlzp
-	 nyoglzeA5wMLT02Y4oAlS+fwyacYDm5FI5zpSb2EhocxorI6V3yBBlAQWwEWE6d9EDDbsXmUvVTL
-	 cZsfgtTYzdBUQhwbbBC3eH9Bt+H54Pn46oW1eGiBQEneswqexIIMnq4NcpyDIwhKtrBzl8acGc3z
-	 vJLBNLLjXMySlI27+lg8qMg5BBSRKB3/s7wbm3rqTGDeSjbHPAywnTz0m8s5Y2gKERwDq8iWOttu
-	 yLUiTspJ06Q31WhcSoWdHT7fa7clazlaCu5tTSz3p6imC9m+KRhVh8G1gCEKUml2OWwaUWHcqiOu
-	 hJvaQvWmWVB67PYpJFhydPC+7fiCvjM7YPlYnNOIyv0uaofsPRiDb+4x9V4NJwY0Xm8QAWnOpwhP
-	 4reUrhD67B1zO/dvnJ61ljBU2XVCx7vv3NgEKpqTyKpmeylqNe1FS4JpnvrdfRqU+E0H9GkAQRee
-	 mtl5LPWkbWcfQ9ec9i8O3newiRe7lNUEjVHJPRG/OOEs2oc3Jp3ghGoyKJGOCPMF2KaPw9rqdjfJ
-	 puBtxgOadFLYmrZgWynhkaa5BvdqctYBhLROJR/6OklEpxMRkVTxs+e2Szs4PPGZgamHUjvJQ3Op
-	 1ZSPD+
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Syh-Xiong <1850029304@qq.com>
-To: philipp.reisner@linbit.com,
-	lars.ellenberg@linbit.com,
-	christoph.boehmwalder@linbit.com,
-	axboe@kernel.dk
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH] drbd: fix net_conf TOCTOU and use-after-free in maybe_pull_ahead()
-Date: Tue, 22 Dec 2026 10:57:06 +0800
-X-OQ-MSGID: <20261222025706.801626-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4sUuFKB
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so486740c88.0
+        for <drbd-dev@lists.linux.dev>; Mon, 21 Dec 2026 21:03:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797915797; x=1798520597; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NTjcc1E61tXsbqnojQWd/+xyFP091ionGuVUijv0Mgw=;
+        b=g4sUuFKBHJzYse9ZQlgCGJK0HmiuoinuEJB11VkacAHRZnLUtpnZwcv/gPIforj6bT
+         46V6hia3brAPFUUK5s1Z6fxa6wduGYTRXisttXNuqBMLw0JkqsMkV94zKDaChXbAeHPN
+         Iw3+6AwPonDCIEsID2g/CIc4bGLnNGH3CFDXj423MeiEXhN39w8dhio0lhGNZrORJYRh
+         l76X8EvHoSAxncQ2cLVLHM1TDkRxr/sIC4WAAV+9HlFtdcSMwyApOOfd1KDAHJ/AV8v4
+         nye/bZog/BPMywze2TZO5Mc3LTjloOmBougGibJDw6OG3kWw0vrWnL9kykSRwo5l94RJ
+         cqNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797915797; x=1798520597;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NTjcc1E61tXsbqnojQWd/+xyFP091ionGuVUijv0Mgw=;
+        b=ZurJ9yaH93xDrvSHsR6mewyw7CBMvEoQvsoTxnGbTC0ofd3x6zi86bY6TSm82M3Uwk
+         AKRX2Yr2m2C/5AiIf9i8L74obZA6LgFLtI2+VUH4yev9y4XTJVILRpdQCt/mUvE4OSQM
+         AfBe6bjIRHWXyh42XSWmKMqIwc2cqbdycG9fcfFrOH0SLri0f+ye1i9Ss2YWCf2gf8gI
+         O0/W62sH0bwkXA8zSQ51hJvu1L8McBk43hahQK12JCmAC5Opbpvtq/CcvZDxA1JcZ2kT
+         RA2CKXxHHoy4ouAXpue4jxGdMYmWw973Sgp3cHv1r3nDCgTegi442IQOl5sKO6pCo+kk
+         RQ6w==
+X-Gm-Message-State: AB4q+uEEdP+wo/foIavZ4PBvASIP1yfMDOFMvmtb+K/TvInqeRSSRg2c
+	/cD875cmFOeutsql3s1UwZb2ThBrbmcJvEvSqjOzVmwrom4iaq2/+IdC+dvIIw==
+X-Gm-Gg: AZFdTZf0NjPggAP62RVmt3189ACdCBFIhN8dsOIS3g3/nQne3KTKVbGjqvQ/3WXSQKY
+	FG5puJ2RBCiA9Yxm83iDYRa8aOJB1W17lQ3lgWhU5XObEm3PS4myjGvtEroFyTJtt1GLxaRwjMs
+	N4zTA2OjadAToctgE0gCtSOf+VjF8nxMdBUVpkKRfWSWPBGNTTSgKt4lN2FRoE2uiBgD9RHNjLt
+	W3fish1gMnNdqSGSx6dLUERYYsKB3DKRT1+R7VyGDKH1Ehg4gg/CHp7HO46kXsclwEAdXOPToDq
+	KxpcwuxIBLCdunhQCJKxnDhjnDqv6cFmGTSKBJ3Q7POw4eah3EhiaLs21XOf4hP/SKuVKwbRkNx
+	nxJznDgzFx+7amQ3dgx4JeH9cQtLWTu4Dj3xxkJwc7yCybSWr3H1/YiVwmuxDEE8aW6RgAhRSps
+	hdecnzLAcGwKbkrseTrN2l3XHce5hch/0X4BEp4AAPZMWzo97fGoWQ8bzLC7zNRSfkS/IArEFuf
+	4cTjzEl1t3BWj6nHv4ibvWfxBfCjGM71a7i7xedsU6ZLKviliUNwABngReRgmPj5RTG+VL4AhMn
+	Xzv85AN38t/1i5ClOEjAxrMnrEjeMM5Eao/lXp/V1QA8ooh6P5am8n0zk4O7v+nUS3rgvgaUTiE
+	B
+X-Received: by 2002:a05:701b:4186:10b0:1bc:64fe:a247 with SMTP id a92af1059eb24-1c9b731bd69mr862827c88.25.1797915796913;
+        Mon, 21 Dec 2026 21:03:16 -0800 (PST)
+Received: from localhost.localdomain ([219.251.253.167])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm28766620c88.9.2026.12.21.21.03.15
+        for <drbd-dev@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 21:03:16 -0800 (PST)
+From: Kitae Yoo <kitaeyoo777@gmail.com>
+To: drbd-dev@lists.linux.dev
+Subject: [BUG] hard lockup after promoting a SyncTarget: unconfirmed-generation hold taken on a completed protocol A write
+Date: Tue, 22 Dec 2026 14:03:03 +0900
+Message-ID: <20261222050313.44678-1-kitaeyoo777@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -83,173 +94,159 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-maybe_pull_ahead() obtains connection->net_conf via rcu_dereference(),
-reads on_congestion, then drops the RCU read lock before continuing.
-The remaining net_conf fields, cong_fill and cong_extents, are
-dereferenced later, after get_ldev_if_state(), while nc is no longer
-protected by RCU.
+Hi,
 
-Configuration updates (drbd_nl_chg_net_opts_doit(),
-drbd_nl_connect_doit(), receive_protocol(), receive_SyncParam() and
-w_after_conn_state_ch()) replace connection->net_conf with
-rcu_assign_pointer() and free the old object after the RCU grace period
-(kvfree_rcu_mightsleep() or synchronize_rcu() + kfree()).  Once
-maybe_pull_ahead() calls rcu_read_unlock(), that grace period can
-complete and the old net_conf may be reclaimed before it is used again,
-resulting in a slab-use-after-free.  Even without reclamation, the
-congestion decision can mix fields from different net_conf versions.
+we hit a hard lockup in drbd_find_overlap() on a node that was promoted
+while it was still SyncTarget. The request accounting goes wrong a few
+milliseconds after the promotion ("Logic BUG" in drbd_req_done()), and
+the lockup follows 12 seconds later. We can reproduce the Logic BUG
+line on unmodified drbd-9.3.4 with a single 4 KiB write (recipe below).
+By code inspection the same path is present in drbd-9.3.5 and in master
+(d55a9db2a).
 
-There is also a check-then-use TOCTOU window: the congestion policy
-checked via on_congestion, the thresholds used for the decision, and
-the resulting state transition are not serialized against net_conf
-replacement.  A concurrent configuration update can disable the
-configured policy (for example, switching on_congestion to OC_BLOCK)
-or change the thresholds after maybe_pull_ahead() has checked them,
-yet the stale snapshot is still used to call start_new_tl_epoch() and
-_drbd_set_state(C_AHEAD/C_DISCONNECTING).
+Setup
+  - DRBD 9.3.4 (plus three local patches in resync start/cancel and
+    peers-in-sync code, none in request or interval code), kernel
+    7.0.0-43-generic (Ubuntu 26.04)
+  - 3 nodes: A diskful UpToDate, B new diskful copy (SyncTarget,
+    Inconsistent, full 30 GiB resync), C third peer configured on B but
+    never connected so far (pdsk DUnknown)
+  - protocol A, quorum majority, on-no-quorum suspend-io, auto-promote
 
-Fix both issues:
+Sequence on B (dmesg, trimmed)
 
-- Snapshot on_congestion, cong_fill and cong_extents while still inside
-  the RCU read-side critical section and use only those local copies
-  afterwards.  This prevents any dereference of nc after
-  rcu_read_unlock() and keeps all decision inputs consistent with a
-  single net_conf version.
+  repl( WFBitMapT -> SyncTarget ) ... Began resync as SyncTarget
+  peer( Primary -> Secondary )                       (A demotes)
+  role( Secondary -> Primary ) [e2fsck auto-promote]
+  gen-obligation: NONE -> ARMED(promoted)
+  gen-obligation: ARMED(promoted) -> MINTING(promoted)
+  gen-obligation: MINTING(promoted) -> UNCONFIRMED(promoted)
+  sending new current UUID: 71E1BCE5686036ED
+  drbd_req_done: Logic BUG master_bio:0 rq_state: e916000, completion_ref = 1
+  gen-obligation: UNCONFIRMED(promoted) -> DISCHARGED(promoted)   (+37 us, same thread)
+  rotated data generation confirmed durable in a quorate partition
+  role( Primary -> Secondary ) [e2fsck auto-demote]
+  role( Secondary -> Primary ) [mount auto-promote]
+  ... same four gen-obligation lines ...
+  drbd_req_done: Logic BUG master_bio:0 rq_state: e916000, completion_ref = 1
+  ...
+  (+12 s) watchdog: CPU3: Watchdog detected hard LOCKUP on cpu 3
+  Comm: drbd_s_vol-80ed
+  RIP: drbd_find_overlap+0x4f/0x90 [drbd]
+   drbd_find_conflict+0x5b/0x2b0
+   drbd_conflict_send_resync_request+0x5e/0x2e0
+   w_resync_timer+0xa74/0x12a0
+   drbd_sender+0x168/0x490
 
-- Replace connection->net_conf under connection->resource->req_lock at
-  all net_conf update sites.  maybe_pull_ahead() is called with req_lock
-  held and keeps it until _drbd_set_state() has completed, so the
-  configuration cannot change between the check and the action: a
-  concurrent update either happens before this call sees the pointer or
-  waits until the state transition is finished.  This closes the
-  check-then-use window and makes the policy decision and state change
-  atomic with respect to configuration updates.
+rq_state e916000 is RQ_LOCAL_COMPLETED | RQ_LOCAL_OK | RQ_WRITE |
+RQ_IN_ACT_LOG | RQ_UNPLUG | RQ_COMPLETION_SUSP | RQ_UNCONF_GEN |
+RQ_COMPLETED_OK. So the request had already completed its master bio
+and then got the unconfirmed-generation hold.
 
-The new lock order is existing mutexes -> req_lock; no code path takes
-conf_update or data.mutex while holding req_lock.
+Promotions of the same node with an UpToDate disk go MINTING ->
+DISCHARGED directly and show none of this.
 
-Fixes: 607f25e56ee0 ("drbd: fix drbd epoch write count for ahead/behind mode")
+What we think happens (line numbers from master d55a9db2a)
 
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
----
- drivers/block/drbd/drbd_nl.c       |  4 ++++
- drivers/block/drbd/drbd_receiver.c |  4 ++++
- drivers/block/drbd/drbd_req.c      | 18 ++++++++++++------
- drivers/block/drbd/drbd_state.c    |  2 ++
- 4 files changed, 22 insertions(+), 6 deletions(-)
+0. C has never been connected to B, so on B its current_uuid is 0 and
+   a_lost_peer_is_on_same_cur_uuid() is true: the promotion mints a new
+   current UUID. With C connected first we do not get UNCONFIRMED.
 
-diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-index 6f5d059394b3..88468615bf2a 100644
---- a/drivers/block/drbd/drbd_nl.c
-+++ b/drivers/block/drbd/drbd_nl.c
-@@ -2515,7 +2515,9 @@ int drbd_nl_chg_net_opts_doit(struct sk_buff *skb, struct genl_info *info)
- 	if (retcode != NO_ERROR)
- 		goto fail;
- 
-+	spin_lock_irq(&connection->resource->req_lock);
- 	rcu_assign_pointer(connection->net_conf, new_net_conf);
-+	spin_unlock_irq(&connection->resource->req_lock);
- 
- 	if (!rsr) {
- 		crypto_free_shash(connection->csums_tfm);
-@@ -2677,7 +2679,9 @@ int drbd_nl_connect_doit(struct sk_buff *skb, struct genl_info *info)
- 		mutex_unlock(&adm_ctx->resource->conf_update);
- 		goto fail;
- 	}
-+	spin_lock_irq(&connection->resource->req_lock);
- 	rcu_assign_pointer(connection->net_conf, new_net_conf);
-+	spin_unlock_irq(&connection->resource->req_lock);
- 
- 	conn_free_crypto(connection);
- 	connection->cram_hmac_tfm = crypto.cram_hmac_tfm;
-diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index 3799b8dece37..b0291f321e64 100644
---- a/drivers/block/drbd/drbd_receiver.c
-+++ b/drivers/block/drbd/drbd_receiver.c
-@@ -3567,7 +3567,9 @@ static int receive_protocol(struct drbd_connection *connection, struct packet_in
- 	new_net_conf->after_sb_2p = convert_after_sb(p_after_sb_2p);
- 	new_net_conf->two_primaries = p_two_primaries;
- 
-+	spin_lock_irq(&connection->resource->req_lock);
- 	rcu_assign_pointer(connection->net_conf, new_net_conf);
-+	spin_unlock_irq(&connection->resource->req_lock);
- 	mutex_unlock(&connection->resource->conf_update);
- 	mutex_unlock(&connection->data.mutex);
- 
-@@ -3819,7 +3821,9 @@ static int receive_SyncParam(struct drbd_connection *connection, struct packet_i
- 				peer_device->connection->csums_tfm = csums_tfm;
- 				drbd_info(device, "using csums-alg: \"%s\"\n", p->csums_alg);
- 			}
-+			spin_lock_irq(&connection->resource->req_lock);
- 			rcu_assign_pointer(connection->net_conf, new_net_conf);
-+			spin_unlock_irq(&connection->resource->req_lock);
- 		}
- 	}
- 
-diff --git a/drivers/block/drbd/drbd_req.c b/drivers/block/drbd/drbd_req.c
-index 70f75ef07945..327396bb8f9f 100644
---- a/drivers/block/drbd/drbd_req.c
-+++ b/drivers/block/drbd/drbd_req.c
-@@ -987,11 +987,17 @@ static void maybe_pull_ahead(struct drbd_device *device)
- 	struct drbd_connection *connection = first_peer_device(device)->connection;
- 	struct net_conf *nc;
- 	bool congested = false;
--	enum drbd_on_congestion on_congestion;
-+	enum drbd_on_congestion on_congestion = OC_BLOCK;
-+	u32 cong_fill = 0;
-+	u32 cong_extents = 0;
- 
- 	rcu_read_lock();
- 	nc = rcu_dereference(connection->net_conf);
--	on_congestion = nc ? nc->on_congestion : OC_BLOCK;
-+	if (nc) {
-+		on_congestion = nc->on_congestion;
-+		cong_fill = nc->cong_fill;
-+		cong_extents = nc->cong_extents;
-+	}
- 	rcu_read_unlock();
- 	if (on_congestion == OC_BLOCK ||
- 	    connection->agreed_pro_version < 96)
-@@ -1007,13 +1013,13 @@ static void maybe_pull_ahead(struct drbd_device *device)
- 	if (!get_ldev_if_state(device, D_UP_TO_DATE))
- 		return;
- 
--	if (nc->cong_fill &&
--	    atomic_read(&device->ap_in_flight) >= nc->cong_fill) {
-+	if (cong_fill &&
-+	    atomic_read(&device->ap_in_flight) >= cong_fill) {
- 		drbd_info(device, "Congestion-fill threshold reached\n");
- 		congested = true;
- 	}
- 
--	if (device->act_log->used >= nc->cong_extents) {
-+	if (device->act_log->used >= cong_extents) {
- 		drbd_info(device, "Congestion-extents threshold reached\n");
- 		congested = true;
- 	}
-@@ -1024,7 +1030,7 @@ static void maybe_pull_ahead(struct drbd_device *device)
- 
- 		if (on_congestion == OC_PULL_AHEAD)
- 			_drbd_set_state(_NS(device, conn, C_AHEAD), 0, NULL);
--		else  /*nc->on_congestion == OC_DISCONNECT */
-+		else  /*on_congestion == OC_DISCONNECT */
- 			_drbd_set_state(_NS(device, conn, C_DISCONNECTING), 0, NULL);
- 	}
- 	put_ldev(device);
-diff --git a/drivers/block/drbd/drbd_state.c b/drivers/block/drbd/drbd_state.c
-index adcba7f1d8ea..e8ba447f593c 100644
---- a/drivers/block/drbd/drbd_state.c
-+++ b/drivers/block/drbd/drbd_state.c
-@@ -2076,7 +2076,9 @@ static int w_after_conn_state_ch(struct drbd_work *w, int unused)
- 		old_conf = connection->net_conf;
- 		connection->my_addr_len = 0;
- 		connection->peer_addr_len = 0;
-+		spin_lock_irq(&connection->resource->req_lock);
- 		RCU_INIT_POINTER(connection->net_conf, NULL);
-+		spin_unlock_irq(&connection->resource->req_lock);
- 		conn_free_crypto(connection);
- 		mutex_unlock(&connection->resource->conf_update);
- 
--- 
-2.34.1
+1. B is diskful but Inconsistent, so drbd_uuid_new_current() does not
+   take the get_ldev_if_state(device, D_UP_TO_DATE) branch
+   (drbd_main.c:5830) and ends up in GEN_OBL_UNCONFIRMED. The comment
+   above hold_completion_for_unconfirmed_gen() says only a diskless
+   primary gets there.
 
+2. Protocol A: the request has no RQ_EXP_*_ACK. HANDED_OVER_TO_NETWORK
+   clears RQ_NET_PENDING, the local write completes, completion_ref
+   reaches zero and the master bio is ended.
+
+3. The peer is in a resync state, so the data packet carries
+   DP_SEND_WRITE_ACK anyway (DP_MAY_SET_IN_SYNC, drbd_main.c:2616-2622)
+   and A answers with a write ack for that already completed request.
+
+4. The ack reaches ack_common (drbd_req.c:1499).
+   hold_completion_for_unconfirmed_gen() is true, so
+   mod_rq_state(req, m, peer_device, RQ_NET_PENDING,
+                RQ_NET_OK | RQ_COMPLETION_SUSP | RQ_UNCONF_GEN)
+   runs. RQ_NET_PENDING is already clear, so no reference is dropped,
+   but setting RQ_COMPLETION_SUSP takes one: completion_ref 0 -> 1 on a
+   completed request.
+
+5. The barrier ack drops the last done_ref. drbd_req_done() sees
+   completion_ref == 1, prints the Logic BUG line and returns before
+   drbd_remove_request_interval(). The request leaves the transfer log
+   in the same walk and is freed with its interval still linked in
+   device->requests.
+
+6. (Not proven, we have not opened the vmcore yet.) The resync conflict
+   search later walks into that interval. The node the CPU was stuck on
+   has sector 2, size 1 KiB, which fits the ext4 superblock write of
+   e2fsck/mount, and the search keeps going right from it.
+
+Reproduction (3 lab nodes, kernel 7.0.0-43, 20 ms netem delay on A->B
+optional; it also triggers without the delay)
+
+  1. Resource with A diskful UpToDate (some GiB of data), C diskless,
+     options as above, c-max-rate low enough to keep the resync running.
+  2. On B, drop all TCP to and from C (iptables), then add B as a
+     diskful copy. B becomes SyncTarget, C stays Connecting/DUnknown.
+  3. Demote A (umount).
+  4. On B: open the device O_DIRECT|O_DSYNC, pwrite 4 KiB, close.
+
+  Result: the Logic BUG line with rq_state e916000, completion_ref = 1
+  on the first write, 3 of 3 runs (2 on our build, 1 on unmodified
+  9.3.4). We rebooted B right after the line each time, so these runs
+  do not show the lockup itself.
+
+Fix for the crash path we are running now
+
+Take the hold only for an ack the request was waiting for. RQ_EXP_* is
+set once at NEW_NET_WRITE and never cleared, so this needs no extra
+locking, and a protocol A request then never takes the hold:
+
+--- a/drbd/drbd_req.c
++++ b/drbd/drbd_req.c
+@@ ack_common:
+-		if (hold_completion_for_unconfirmed_gen(req)) {
++		if ((req->net_rq_state[idx] & (RQ_EXP_WRITE_ACK | RQ_EXP_RECEIVE_ACK)) &&
++		    hold_completion_for_unconfirmed_gen(req)) {
+
+Tested on 9.3.4 with this change (same 3 nodes): 33 writes through the
+recipe above with no Logic BUG line (an instrumented build counted 27
+late write acks on completed protocol A requests, none took the hold);
+e2fsck, mount and file writes on B across the end of the resync, then
+online verify with 0 out-of-sync and matching file checksums on A;
+protocol C still takes and releases the hold (5 of 5, write returns in
+1.5 ms); 20 s and 40 s connection cuts with a running writer, including
+loss of quorum and resume, read back clean on both copies. Ten protocol
+B writes in the same setup took the hold on P_RECV_ACK and released it,
+without a late write ack hitting a completed request.
+
+By code inspection this alone does not cover protocol B during resync
+(P_RECV_ACK first, then the resync-forced write ack; also a write
+issued between setting exposed_gen_epoch and the transition to
+UNCONFIRMED). For that the hold
+reference would have to be taken with atomic_inc_not_zero() on
+completion_ref, and skipped when it fails.
+
+Questions
+
+- Is UNCONFIRMED intended for a diskful node whose disk is not
+  UpToDate, or should that case be handled differently?
+- With protocol A the hold only ever applied by accident (resync-forced
+  acks). Is confirm-before-complete meant to cover protocol A at all?
+- hold_completion_for_unconfirmed_gen() and publishing the hold are not
+  serialized against the confirming transfer-log walk, and
+  NEW_UUID_CONFIRMED / COMPLETION_RESUMED clear the hold for the whole
+  resource. Can a hold taken right after the walk be left without a
+  release?
+- Should drbd_req_done() be able to leave a linked interval behind when
+  its sanity check fires?
+
+We can provide the full dmesg and the vmcore, send the change as a
+patch against master, and test other patches on the 3-node setup.
+
+Thanks,
+Kitae Yoo
