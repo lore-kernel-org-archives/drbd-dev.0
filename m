@@ -1,97 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797863435;
-	b=GBMrlV69zX7WOVw9wFLlQb/eVI/uJuuN/0172dNfDEGAFBgds+Wq3cPrDX4uzFL5YlGl
-	 WhTi20t+covcnkhUOcS7+UWr2lLfMTRt9CkMMjOPdRcW7FYq5co2KXYvnQCNpznVWv6B3
-	 4922lKfn7oyR8cfCdJ4/Nz+8a4v/K1NO9dT93MGc5qpFxvdIE5wd5jZlx41JAUVbGHdVx
-	 mL6q4fR2YRaV5EiY37a+of1Grz0PQ/aHeQqcVD5WF9wK6ZTIL6wZGSmrQ/x5Gfyb466oy
-	 wjh4bi781Vxu9PBcGwEptZmkbkYtd6cEx/U5R5topJWauUqboPM02iaknyrbV42ecWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=+8Mi95gbmFBnP6IGC4lcbGjvSBkoi1ufgSM4eauux0k=;
-	b=QRPHKaH9oL8tCbRGD+B+DyCdsTZ+huoj9mGEIEtRvrdHxz2UkIAIFiq4bB9xQRuO3CwV
-	 FLT1pAJ2AD62iw1Kbnb8Q+ZFU6MG4sE/FNe9UODdK5I0vKdE8l1B/E7vYY2sOpdTHsY6Z
-	 tAXUYATNLM6CpMgjFIxc+PgjNacO9dFCx/vl4GaW2vBmPllLu3Ze3HZzouHzcORVdyYHc
-	 Miy16I17PQrq2YNEkiCpB8/gE7gZNbgsQsI4P6/170ff1KLbeeBk1GEXN20LCibFjqmRC
-	 gdMjqlBKTWusy8lkPXDO/5iF7dP+/TJa9X2cOZqIDA1+r+0U6FtIOBDTbDlSuHo0HLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KP4UWwOb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797908236;
+	b=uvm93JxWOQjnvil8QVgwOZopfbIIEVhBk0s9JCiNxoVm4vqMI6IZZLKgtQCPY9HKcY2+
+	 IoBgnCv1BnWaAIlTfbBVzGJEfQZc8XG/dP4YsIdDXEudQkq4JQq84aVAr4VuXowthAjNC
+	 Hv4sz0NG5g4IXSJb2Yv50gDI4OvcpEvi7Z9sOpT9FCzBLY3I3BHqPoCaPz0cWNgsnO9Oz
+	 nJzD11wKgxh4+OY1WND4QD0tCHaIb1WailpUh5CQ+K2pf2M+MtUT15EApoVyMAnwH23vH
+	 uweUa8qkM+T2HTGCVg5A9Z+2tiDkQFiKNBkc75Dyn2GNpMIto7JH1r3XTWlpdycy7IQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908236;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
+	b=OTDBR8b2rJSqU5R9q77AtRSAJDcYgMX4o3/joL4MWO3t18UjyGFyPrAjvzPPYWetICqC
+	 KP3J5v24l2W09MNinjJLklXiQ10kKQRU3sA3/6babTYdJfEg1kwTv5alKi4a2FyGrHwcn
+	 GiKWZjBU0qPfiRW5Mh8IGmQ5xEVfy3x7c2vCos7uh9nk6yjmnrsqaTq7JYhp0KiGep3Ij
+	 qZ9++GyQbVejb7217HKasQljskstk7xaKxH/AhnCTZ1K5WXg9LSx5mJBAWZZDZgYu1Xnc
+	 DdmTBiqGd3IpL/eV7F0oObiwX5TRdWL68a3qqmM9JDzakae8dlbXdQEQER2IbAQjyTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="O+/6p9S8";
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22726606A31A
-	for <drbd-dev@lists.linux.dev>; Mon, 21 Dec 2026 14:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22726606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6182606A31A
+	for <drbd-dev@lists.linux.dev>; Tue, 22 Dec 2026 02:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6182606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KP4UWwOb
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso307670a12.0
-        for <drbd-dev@lists.linux.dev>; Mon, 21 Dec 2026 06:30:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797863433; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Jus1QGnwgZBsDMKkh7lLqBTPKx9HLsTW+2doaWJP9a7ep2u6dA5muZZ/Uray9Ybx2W
-         KifwUUrIssOeCrEQL7Qe7d/gjrALFEQ3rh6x0ViD7z3dbZ92633MJar5KYk3Ps1OUDZb
-         Xb7kiQGF4iQ/Z7WNylzulwK549z+Ot7s/odPgrVNdPBvvg05+zHGUZQn540ihLATiqKW
-         43ITWsvT+djjzhKL7CBeQs/yxOa/7PcKbANp0Hy6++l09G1sDQVzDafxGx31BGenU2OC
-         eRe3AA50Y6ae05R0i6E5cVydkhIY8iNf18qG17CIvfjVbWxKXaNCXw3zfeJ5K4iGm1iI
-         c/NA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=+8Mi95gbmFBnP6IGC4lcbGjvSBkoi1ufgSM4eauux0k=;
-        fh=xEMsUKye58+ZFLq866WyO8eYHKzsKVzJhiHbdK+36Ro=;
-        b=B3nOxm06ghHN4Pg6kGUFWsefp7m4QkVhaucQMCI780SrBdg4YMd+gp1GivF+YVGmkB
-         zjel/0H9qmyJJcbBrsNaQ2fjZ8JWrF5whT21J8XzLSULV4PGvjNvNisq71/UZRHR27Vx
-         zJchGkeccSmM4dpv6JM80RtjUxlmeNJgWRO9DYFOZLr6wXAmVdZX+8wnn5i9oAcmK148
-         rhFSHLkQQOycIQKH22fpKg/xOEep2ySqbalpRavJq/xcZ+b1JiQk5OFIv6B+VJ+junH0
-         YHBl43doLxA/p78SiRorq2mCAezEo7+6JMB9WAzsysmVkS9vkNAyAAouiTztiUayYCeY
-         Tndw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797863433; x=1798468233; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+8Mi95gbmFBnP6IGC4lcbGjvSBkoi1ufgSM4eauux0k=;
-        b=KP4UWwObGSK2VJl/D1agIh2ebX8ZWWsejFMUffkHR040dZ9kjXkH+a2yCHIDL6aACm
-         6w1GfPpALYeoTgOsa/UOw0xH0zxERn4A+YVTrKZhDBZ/6nPQK4DdqMhnC86M07BK2cCq
-         BRlFfMRY2gzMERNuQEKrZ8Mo0ucm/t5mbG43DjWVtmmNMFAN3L3mYyUQvy/Yeb2f5/WG
-         h+AhrDPJuLxFDN2Db9M4lMRx4FrUaZk5EpGrATFsgR9JrHI9LGYYn2LACMD1JYScbz5l
-         DgtCHRrd3/eIQ5gymypQKCjsCT0upTBvpu5SegFlNdTjDpqz22032IBdDeXRFVaAXkLW
-         y0Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797863433; x=1798468233;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+8Mi95gbmFBnP6IGC4lcbGjvSBkoi1ufgSM4eauux0k=;
-        b=GM9ZqQgJKr3oUoeIAP+hRBBcqs7wD3B7izE+VKQDneJ3dVaARuXVTUPD06O8fDnwEi
-         eNm/ZXWKEEegwg/mE4koZJBOefFlmftGXvMMuuKDY1kXrsnU3IhvQEmXCfD/+bl4QF+K
-         Lg+mKDjYy4apgwPblaw4b0S7WP8WvHlT/BLVHaqoONGOZ/Yk1K79FABToNa7+cr5XkK/
-         KZDf82zTKwCaoOHUcDSLZ9QQRnwsip/oAFxWrzIrZNN9aqUTlVp8X1pD03plnkg2DT4U
-         z82P2o0IAB+KHJCRXqXDk2hmxigpOFLGe7Ikrw4sO5X0SLk2JZvTUD9YbSyEWDTfr4Vw
-         KQpg==
-X-Forwarded-Encrypted: i=1; AL+hErGa44gJz3Lwk02n+TRqHvUt4zhvwmRj+HQl3B0TA9EBunTeDzJ8SsC/1MdyMG3l5WmY+5XBd+SPjA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFahxHvp2otemaBTsYkDy6M0nkvRCv9qGv0OuI0lCijEUVisHAY
-	uZV1m63k96Vh3JoWtwzYnxNR+YT5xgRoDBGomBhImZZNF4EMUjR7EV5Tv2sH4Juu74NeD0DCZ4B
-	I7sislmkMzRmC7XP9M2o74QR4wkC+lTk=
-X-Gm-Gg: AZFdTZcmQZg3sOcEdaxRhylqsbpWyqlAK+QVuZDduDOO860R8Jh0nXezSltjQ0Pnida
-	YtUbykN7Co1Uo4MPYVfWXpGcpxUyJyV/fUW3qKPNARJ2HoIyUM3/WNBab2xk6oKr8Kh+lgL1Cxk
-	IsLmWVYe5dKB/l9qa2+u2lYRjSl4nhWghlHahDZWocToo/1s4Mwd+7HcKG3PCTKEMdYTMZ/Y+Su
-	PaaIrQxtjff6VL5pwBhrsxno02j9K1i6mvERLGA+/PcPikh8PIk2HLSCpMhgJH+Dm9nihKqb2r2
-	2b+Z1+98I+/oUfgXHuEZBglx5TmQDKvOPTk7hxOnud++52LEyXhPXEDXPaWye57e8W/BkMx5EBq
-	s7mG2MfgnuKG8E8MycP+QRuVpTMDT00FhocJbAvYK8ByXN+f1zaih5CdviBY=
-X-Received: by 2002:a17:906:9f8f:b0:c55:9199:b501 with SMTP id
- a640c23a62f3a-c59e0b5da01mr17331866b.0.1797863433046; Mon, 21 Dec 2026
- 06:30:33 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=O+/6p9S8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797908231; bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
+	h=From:To:Cc:Subject:Date;
+	b=O+/6p9S8c/QOGf9jbF3auiIZ/x7xHHBlUt1FciU4N+68NUhGL1wsWRn0r5nGFk3F3
+	 xi7RlYuJwnFbGrGl9JYa1p0hr7mpk+ihpaq7kk9BooZaycCBlgD0/QlyV6siELU8nh
+	 5tNNlVyhc/dGzbm1bG1UErslQ0mzAa5faEecOyl4=
+Received: from server36.. ([2001:da8:b000:6213:5e7c:5217:a5c:3fbf])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id E489307A; Tue, 22 Dec 2026 10:57:08 +0800
+X-QQ-mid: xmsmtpt1797908228txqlf9ovr
+Message-ID: <tencent_CE30CAB98F2FBBFE2D38F4F37D9EB80D940A@qq.com>
+X-QQ-XMAILINFO: NirymN0fup0HOVHSkGtfibbldaE6LGBLM3KTKruWmcZIi+t/lImBoQ/HJSKQfJ
+	 Wf9SF/wrK1jPkxJkXBr2GFP1ASmNOe5ca1EA6JkvA7SasD9oIGY/XvywRf2LPGBvYBPqQNNCO2aG
+	 VU51FwnUk0fWsNE7x2n17LA8XH9fcx9zh23nT3cth6KRg6q3H4IrkdDmzqt/EhkV5b834J57pu5C
+	 nXZksddO3/9p2/AQVAYw4EVmEa46dBc74wUXHCvR1P6eUi3eczStGLw55tH8CMTrRE/NRlbrIRs9
+	 SO/BFjG4d88rQoiQJRboHzygxgmrz9XQro/IPjGs/go3v6ubEFG4IKLO9kQWMrhDgGTkBF1sBucr
+	 YuxeBwvxZxMoEF8j3GQG3dJTuMtPoCiW1l+jWn7AINq87b/OWCUGX5QqJSIsAXeyEC97c05B7GgV
+	 /p7vNk0kiALUbB+zYWf3R4amnUkLg2xZZL5ItNIrtrdHEje21Bml8VRT14EpXmwmJVEVvENzrlzp
+	 nyoglzeA5wMLT02Y4oAlS+fwyacYDm5FI5zpSb2EhocxorI6V3yBBlAQWwEWE6d9EDDbsXmUvVTL
+	 cZsfgtTYzdBUQhwbbBC3eH9Bt+H54Pn46oW1eGiBQEneswqexIIMnq4NcpyDIwhKtrBzl8acGc3z
+	 vJLBNLLjXMySlI27+lg8qMg5BBSRKB3/s7wbm3rqTGDeSjbHPAywnTz0m8s5Y2gKERwDq8iWOttu
+	 yLUiTspJ06Q31WhcSoWdHT7fa7clazlaCu5tTSz3p6imC9m+KRhVh8G1gCEKUml2OWwaUWHcqiOu
+	 hJvaQvWmWVB67PYpJFhydPC+7fiCvjM7YPlYnNOIyv0uaofsPRiDb+4x9V4NJwY0Xm8QAWnOpwhP
+	 4reUrhD67B1zO/dvnJ61ljBU2XVCx7vv3NgEKpqTyKpmeylqNe1FS4JpnvrdfRqU+E0H9GkAQRee
+	 mtl5LPWkbWcfQ9ec9i8O3newiRe7lNUEjVHJPRG/OOEs2oc3Jp3ghGoyKJGOCPMF2KaPw9rqdjfJ
+	 puBtxgOadFLYmrZgWynhkaa5BvdqctYBhLROJR/6OklEpxMRkVTxs+e2Szs4PPGZgamHUjvJQ3Op
+	 1ZSPD+
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Syh-Xiong <1850029304@qq.com>
+To: philipp.reisner@linbit.com,
+	lars.ellenberg@linbit.com,
+	christoph.boehmwalder@linbit.com,
+	axboe@kernel.dk
+Cc: drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] drbd: fix net_conf TOCTOU and use-after-free in maybe_pull_ahead()
+Date: Tue, 22 Dec 2026 10:57:06 +0800
+X-OQ-MSGID: <20261222025706.801626-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -101,77 +81,175 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Anton Gavriliuk <antosha20xx@gmail.com>
-Date: Mon, 21 Dec 2026 16:30:19 +0200
-X-Gm-Features: Aa3M54rIvrHtjAqs1e-kbV2IMPtJFgmRdpwZuxDO8OUf8-yxsMEIwFnUr2l7WFo
-Message-ID: <CAAiJnjo7LLMm=8GSOV9phGrBjEaox8x3H-Ot-457UwfRrU=aWg@mail.gmail.com>
-Subject: [rdma2] Multi-path Online Verify hits PingAck timeout and path tx
- timeout under RoCEv2 CNP backpressure (DRBD 9.3.5)
-To: Philipp Reisner <philipp.reisner@linbit.com>, Lars Ellenberg <lars.ellenberg@linbit.com>, 
-	=?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
-	drbd-dev@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello
+maybe_pull_ahead() obtains connection->net_conf via rcu_dereference(),
+reads on_congestion, then drops the RCU read lock before continuing.
+The remaining net_conf fields, cong_fill and cong_extents, are
+dereferenced later, after get_ldev_if_state(), while nc is no longer
+protected by RCU.
 
-I observed a reproducible connection drop (`PingAck did not arrive in
-time`) during `drbdadm verify` over `transport rdma2` when two direct
-point-to-point RoCEv2 paths are configured.
+Configuration updates (drbd_nl_chg_net_opts_doit(),
+drbd_nl_connect_doit(), receive_protocol(), receive_SyncParam() and
+w_after_conn_state_ch()) replace connection->net_conf with
+rcu_assign_pointer() and free the old object after the RCU grace period
+(kvfree_rcu_mightsleep() or synchronize_rcu() + kfree()).  Once
+maybe_pull_ahead() calls rcu_read_unlock(), that grace period can
+complete and the old net_conf may be reclaimed before it is used again,
+resulting in a slab-use-after-free.  Even without reclamation, the
+congestion decision can mix fields from different net_conf versions.
 
-Environment
-- Kernel: 6.12.0-264.27.1.el10_3.x86_64 (Alma Linux 10.3)
-- DRBD: 9.3.5 (transport rdma2)
-- NIC / HCA: Dual-port Mellanox/HPE ConnectX (`mlx5_core`, FW
-16.35.8008), 1m passive DAC cables, MTU 9000, PCIe Gen3 x16, direct
-point-to-point.
-- Storage stack: NVMe -> LUKS2/AEAD -> MD RAID -> LVM / LVM-VDO -> DRBD.
-- Relevant DRBD parameters:
-  - `transport rdma2; protocol C; sndbuf-size 11796480; rcvbuf-size 11796480;`
-  - `max-buffers 128K; max-epoch-size 20000; timeout 15; ping-timeout 10;`
-  - `c-plan-ahead 20; c-fill-target 16M; resync-rate 8G; c-max-rate 0;`
-  - Two paths per resource: `192.168.0.6 - 192.168.0.8` and `1.1.1.6 -
-1.1.1.8` (`1440` `peer_rx_descs` per data QP = `2880` total).
-  - The cluster is completely idle, so `drbdadm verify` the only workload.
+There is also a check-then-use TOCTOU window: the congestion policy
+checked via on_congestion, the thresholds used for the decision, and
+the resulting state transition are not serialized against net_conf
+replacement.  A concurrent configuration update can disable the
+configured policy (for example, switching on_congestion to OC_BLOCK)
+or change the thresholds after maybe_pull_ahead() has checked them,
+yet the stale snapshot is still used to call start_new_tl_epoch() and
+_drbd_set_state(C_AHEAD/C_DISCONNECTING).
 
-Observed behavior
-1. When `drbdadm verify` starts (even on a single linear non-VDO
-volume), `rdma2` bursts `P_CSUM_RS_REQUEST` packets across both active
-paths.
-2. While the peer reads backing storage and computes checksums, the
-receive queue on the second path (`1.1.1.6 - 1.1.1.8`) saturates,
-triggering hardware RoCEv2 congestion control (`rp_cnp_handled` and
-`roce_slow_restart_cnps` increment on `mlx5_1/1`, with zero physical,
-CRC, or discard errors in `ethtool -S` / `rdma statistic`).
-3. Under this CNP backpressure and exhausted `peer_rx_descs`,
-`PingAck` is delayed past `ping-timeout 10` (1.0s). The kernel tears
-down the entire resource connection, and queued WQEs on the second
-path hit `tx timeout` during teardown:
+Fix both issues:
 
-```log
-drbd ha-iscsi memverge2: PingAck did not arrive in time.
-drbd ha-iscsi memverge2: conn( Connected -> NetworkFailure ) peer(
-Secondary -> Unknown )
-drbd ha-iscsi/4 drbd4 memverge2: Online Verify reached sector 16676408
-drbd ha-iscsi memverge2: sock_recvmsg returned -4
-drbd ha-iscsi rdma2:memverge2: dtr_post_tx_desc() failed -4
-...
-drbd ha-iscsi rdma2:memverge2: 1.1.1.6 - 1.1.1.8: tx timeout
-```log
+- Snapshot on_congestion, cong_fill and cong_extents while still inside
+  the RCU read-side critical section and use only those local copies
+  afterwards.  This prevents any dereference of nc after
+  rcu_read_unlock() and keeps all decision inputs consistent with a
+  single net_conf version.
 
-Removing the second path (1.1.1.6 - 1.1.1.8) and running `drbdadm
-verify` over a single path eliminates both the PingAck timeout and tx
-timeout under identical storage load.
+- Replace connection->net_conf under connection->resource->req_lock at
+  all net_conf update sites.  maybe_pull_ahead() is called with req_lock
+  held and keeps it until _drbd_set_state() has completed, so the
+  configuration cannot change between the check and the action: a
+  concurrent update either happens before this call sees the pointer or
+  waits until the state transition is finished.  This closes the
+  check-then-use window and makes the policy decision and state change
+  atomic with respect to configuration updates.
 
-Potential suggestions / ideas
-1. Reserve credits / pace bulk traffic for keepalive stability:
-Prevent bulk background workloads (Online Verify / Resync) from
-exhausting 100% of peer_rx_descs on data QPs, or apply sender-side
-pacing below a low-watermark threshold so P_PING / P_PING_ACK
-exchanges are not starved under RoCEv2 CNP throttling.
-2. Per-path degradation instead of full connection teardown: In a
-multi-path rdma2 configuration, if a single path stalls or hits tx
-timeout while the other path remains healthy, tear down/reconnect only
-the affected path rather than dropping the entire connection and
-invoking fence-peer.
+The new lock order is existing mutexes -> req_lock; no code path takes
+conf_update or data.mutex while holding req_lock.
 
-Anton
+Fixes: 607f25e56ee0 ("drbd: fix drbd epoch write count for ahead/behind mode")
+
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+ drivers/block/drbd/drbd_nl.c       |  4 ++++
+ drivers/block/drbd/drbd_receiver.c |  4 ++++
+ drivers/block/drbd/drbd_req.c      | 18 ++++++++++++------
+ drivers/block/drbd/drbd_state.c    |  2 ++
+ 4 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index 6f5d059394b3..88468615bf2a 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -2515,7 +2515,9 @@ int drbd_nl_chg_net_opts_doit(struct sk_buff *skb, struct genl_info *info)
+ 	if (retcode != NO_ERROR)
+ 		goto fail;
+ 
++	spin_lock_irq(&connection->resource->req_lock);
+ 	rcu_assign_pointer(connection->net_conf, new_net_conf);
++	spin_unlock_irq(&connection->resource->req_lock);
+ 
+ 	if (!rsr) {
+ 		crypto_free_shash(connection->csums_tfm);
+@@ -2677,7 +2679,9 @@ int drbd_nl_connect_doit(struct sk_buff *skb, struct genl_info *info)
+ 		mutex_unlock(&adm_ctx->resource->conf_update);
+ 		goto fail;
+ 	}
++	spin_lock_irq(&connection->resource->req_lock);
+ 	rcu_assign_pointer(connection->net_conf, new_net_conf);
++	spin_unlock_irq(&connection->resource->req_lock);
+ 
+ 	conn_free_crypto(connection);
+ 	connection->cram_hmac_tfm = crypto.cram_hmac_tfm;
+diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
+index 3799b8dece37..b0291f321e64 100644
+--- a/drivers/block/drbd/drbd_receiver.c
++++ b/drivers/block/drbd/drbd_receiver.c
+@@ -3567,7 +3567,9 @@ static int receive_protocol(struct drbd_connection *connection, struct packet_in
+ 	new_net_conf->after_sb_2p = convert_after_sb(p_after_sb_2p);
+ 	new_net_conf->two_primaries = p_two_primaries;
+ 
++	spin_lock_irq(&connection->resource->req_lock);
+ 	rcu_assign_pointer(connection->net_conf, new_net_conf);
++	spin_unlock_irq(&connection->resource->req_lock);
+ 	mutex_unlock(&connection->resource->conf_update);
+ 	mutex_unlock(&connection->data.mutex);
+ 
+@@ -3819,7 +3821,9 @@ static int receive_SyncParam(struct drbd_connection *connection, struct packet_i
+ 				peer_device->connection->csums_tfm = csums_tfm;
+ 				drbd_info(device, "using csums-alg: \"%s\"\n", p->csums_alg);
+ 			}
++			spin_lock_irq(&connection->resource->req_lock);
+ 			rcu_assign_pointer(connection->net_conf, new_net_conf);
++			spin_unlock_irq(&connection->resource->req_lock);
+ 		}
+ 	}
+ 
+diff --git a/drivers/block/drbd/drbd_req.c b/drivers/block/drbd/drbd_req.c
+index 70f75ef07945..327396bb8f9f 100644
+--- a/drivers/block/drbd/drbd_req.c
++++ b/drivers/block/drbd/drbd_req.c
+@@ -987,11 +987,17 @@ static void maybe_pull_ahead(struct drbd_device *device)
+ 	struct drbd_connection *connection = first_peer_device(device)->connection;
+ 	struct net_conf *nc;
+ 	bool congested = false;
+-	enum drbd_on_congestion on_congestion;
++	enum drbd_on_congestion on_congestion = OC_BLOCK;
++	u32 cong_fill = 0;
++	u32 cong_extents = 0;
+ 
+ 	rcu_read_lock();
+ 	nc = rcu_dereference(connection->net_conf);
+-	on_congestion = nc ? nc->on_congestion : OC_BLOCK;
++	if (nc) {
++		on_congestion = nc->on_congestion;
++		cong_fill = nc->cong_fill;
++		cong_extents = nc->cong_extents;
++	}
+ 	rcu_read_unlock();
+ 	if (on_congestion == OC_BLOCK ||
+ 	    connection->agreed_pro_version < 96)
+@@ -1007,13 +1013,13 @@ static void maybe_pull_ahead(struct drbd_device *device)
+ 	if (!get_ldev_if_state(device, D_UP_TO_DATE))
+ 		return;
+ 
+-	if (nc->cong_fill &&
+-	    atomic_read(&device->ap_in_flight) >= nc->cong_fill) {
++	if (cong_fill &&
++	    atomic_read(&device->ap_in_flight) >= cong_fill) {
+ 		drbd_info(device, "Congestion-fill threshold reached\n");
+ 		congested = true;
+ 	}
+ 
+-	if (device->act_log->used >= nc->cong_extents) {
++	if (device->act_log->used >= cong_extents) {
+ 		drbd_info(device, "Congestion-extents threshold reached\n");
+ 		congested = true;
+ 	}
+@@ -1024,7 +1030,7 @@ static void maybe_pull_ahead(struct drbd_device *device)
+ 
+ 		if (on_congestion == OC_PULL_AHEAD)
+ 			_drbd_set_state(_NS(device, conn, C_AHEAD), 0, NULL);
+-		else  /*nc->on_congestion == OC_DISCONNECT */
++		else  /*on_congestion == OC_DISCONNECT */
+ 			_drbd_set_state(_NS(device, conn, C_DISCONNECTING), 0, NULL);
+ 	}
+ 	put_ldev(device);
+diff --git a/drivers/block/drbd/drbd_state.c b/drivers/block/drbd/drbd_state.c
+index adcba7f1d8ea..e8ba447f593c 100644
+--- a/drivers/block/drbd/drbd_state.c
++++ b/drivers/block/drbd/drbd_state.c
+@@ -2076,7 +2076,9 @@ static int w_after_conn_state_ch(struct drbd_work *w, int unused)
+ 		old_conf = connection->net_conf;
+ 		connection->my_addr_len = 0;
+ 		connection->peer_addr_len = 0;
++		spin_lock_irq(&connection->resource->req_lock);
+ 		RCU_INIT_POINTER(connection->net_conf, NULL);
++		spin_unlock_irq(&connection->resource->req_lock);
+ 		conn_free_crypto(connection);
+ 		mutex_unlock(&connection->resource->conf_update);
+ 
+-- 
+2.34.1
+
