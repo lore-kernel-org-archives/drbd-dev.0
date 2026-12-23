@@ -1,137 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.125
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798011113;
-	b=nfbl5H62pqe+qLJh1sDnXZO3yyLXx/kREQ4SR0WF78iDy6R7urTC6pOQRxvyY3OCx5gF
-	 mx6GR8kW41ofxsZnE4bALBUKc9i6OYh0ZKpqEbj0e2Nc37ajhz4N3/XWY80jF//W28Ojf
-	 GsbLNTbNb5eWsI/MHwEalsDVNpYvUEiNnJmcsdlJW62GXj5R6zvILHXqRLtGAB+Cvmyh5
-	 X0OoVfn2/3XyPbrK9RDbHzEd3Yl551wFenSuNjCG6kZT7unRnpG07J0iHhzn4JLYuf+/o
-	 mzE1j0iISFmjY8Z5QeO5mAzBELG3uRPgDFlbd/JB8dZGJYgPTUX1LW0DDhmEitbfJlQ==
+	t=1798035103;
+	b=Z9BtMXyo10q4do0H/4w4isu6SsB+nuxaLTXY9vvSk/3ZnfepUkOfTtEYxOwuLQrTMUbX
+	 21+tkOSlqJLmG0WhahXSbGHtAodVLe9pEth9r2rFNu9HsnAHXy5z5P9lcxkQ1STJTr0gu
+	 tlICjaNmMuDPooOBhRo74yAErOQm0j9GWlohkRlZDzhpElgQYdCdByTFkVTJ8Pl4gGfeM
+	 IK5ujpadCaBVXxQRx58BOrSoGL0i2TntRW2IemollVHYkLlBUWLJ06UGAtdsNvXNexF4k
+	 rkH/E8xT2Aght0gXTZPfy8B5/jRxbzae7P4K+/VpuvfRbdix8PWBaeUVHAsWBxOUGaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011113;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jGvo0BEDZh/k1MoGmBa7nyYFKPeauon1UPa03qtUoC4=;
-	b=WAVJ8lwyTioD5iNksWkfkptwp9cPo56OLX7yJXXFKiPNPg9SGbc+4eZbXHBGRbHvwfH5
-	 5T/X++GzNf45UYMucaX+NDS9re6zkaEur4g8fvnaCYZGyb/aTnK3pUzxya/P23BVHvgD2
-	 729zhk45Gjq2Ab4VFsp+3OcJLTVFSVmNJNStMH+xf902+iuhHnTOQmtJCmVzHISXdeFns
-	 vHIJTYXwSeJSJ/VAOtdVolLH0nRDhYiUO8GeJ2+aheh1CdV6lVrlafAw7gnmxRdF04UVb
-	 SzmTCdTpNJjduGj0jg5RIcAZdykIYMyLDsAxxj1eKqSYKv2MftF18wXhu6CEVg0bctw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
+	b=piUQ9599DNb3sJkmhyJPk/9VCIHBJyselCSmIW7Xfyu/0VOqT03UnRLE7/3sDvAXKSa+
+	 udmzwA1W2fUN7PJiYxtKKDxaFKzUB2pErAHLMxBuzEZF01xi+HMNxNBSbMPeuCoP3dXTK
+	 AmcOtXlef0m05FcdA/jDifpQitWXreaUggTMym4vBfPXUh1XV0lUEiG6d9Oz+oqwAN1U/
+	 NbSW97eQnb3tgfmtAGlCxb5rOm9hEaTQVBunCwV6b3Xdr2uSZ1xNZUtbgW28DcA681KvS
+	 7yabx6Ap9wASHoHz7xDuyUIRkJvfop54A8aLwBRvnA73OGnzKD6ZwA+haXvi8IOx66g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=navinspire.com;
-	spf=pass smtp.mailfrom=navinspire.com;
-	dkim=pass header.d=navinspire.com header.i=@navinspire.com header.a=rsa-sha256 header.s=selector1 header.b=OxLhW8rg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.125
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022125.outbound.protection.outlook.com [52.101.66.125])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=I6EjgxwG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E95606A31A
-	for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 07:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E95606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=navinspire.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=navinspire.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A6F606A31A
+	for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 14:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A6F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=navinspire.com header.i=@navinspire.com header.a=rsa-sha256 header.s=selector1 header.b=OxLhW8rg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gG5a/gimCJX/m2kvdwF7jI0pBNUbgsrWull3WEuZebuWheSk4HE5GofED3pWvKnvc4eRPvGuolMTrT8gem5oJZRq8b14sr+9aX68XVi45bwVD1CJN8E5d3VplN/XFij1jVrheeqZurlGh4uBCb9zufkiujLEp4ywOwIk1khIkJ4khNrZVEAX80WGYTU0eg/4LDCTCAs2goAH4UIHhD3aFAgNB6H7i2mtK3Na+TXXAebUwfXdjZTrKGtB1+ns5Pj6lcHGl9OLu6zQC6dI0zoe4jQ0TbUxTuvWbTgnKmdw6tCqRcmBMyVdYmRR3r9L3aimjIj0ps4oQMgQsgAcnUNZww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jGvo0BEDZh/k1MoGmBa7nyYFKPeauon1UPa03qtUoC4=;
- b=Om9htAlU9GUeyo7ceec8APy/JLCUicsngY610zmNddCrWNA7oIZpNUuDlSsOYIVRAVJUQSRHgmIxcSTQrIO+fJ3j09RZsDQ8wK6uUxMlyt/viqAPNVLEFQWmFtLn2Sp0fSGrrl7s5bKMhIKJnlAHs0Ktetw/g7STEwWzbgOeeVbfzpGXYIYQaqRg5FU4BkXGLp4wfOXxbBuO7aTJyWx4FmvzCfzNlFwxge2wh59VY15Q16rpbRSvISaAs8Me7YlmOf8H5J65NUgsUrYkMrpFojK8Khbw49pBQrgHujfNLhafCpj3kHcG9F5ak85nlGYEuLkywaX+qQLMbwIZZ6wTbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=navinspire.com; dmarc=pass action=none
- header.from=navinspire.com; dkim=pass header.d=navinspire.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=navinspire.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jGvo0BEDZh/k1MoGmBa7nyYFKPeauon1UPa03qtUoC4=;
- b=OxLhW8rg+eiSXqzdyiGTollRdkbXJm5REjgcvEErtmGqwZdRVHOh+C4hrnDkoyXBCQYYVZW0iyLkPNX7LCnUmTU7eBOzU/HRikjRf4xrQx3pkCQlN26qOyy7kgRWe2uU9VZ1fx3nq6iOphP6rEOL5W0mAeV3mn36OphgQt3l9RrTruq1GyMEKSiMNWAmZRT6V1u38CtkcnjtA//rKKtifmXMxnXal8x58HiRVqoqwl4tz9jf2E4uF6JoKCKbHIIrnS9aB1HxmJxDSIHMD2p2CHVZSsK4+L8MQNeiwO+DdczQEhYMP7Y9ZJKWQDf6hUPXcGMPf1haDgMRPxhPXmpZgg==
-Received: from AM6PR08MB4519.eurprd08.prod.outlook.com (2603:10a6:20b:74::10)
- by AMDPR08MB11555.eurprd08.prod.outlook.com with HTTP via P2P; Wed, 23 Dec
- 2026 07:31:50 +0000
-Received: from AM6PR08MB4519.eurprd08.prod.outlook.com
- ([fe80::c8b:4a79:ab83:d625]) by AM6PR08MB4519.eurprd08.prod.outlook.com
- ([fe80::c8b:4a79:ab83:d625%2]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 07:31:50 +0000
-From: Anis FATHALLAH <anis.fathallah@navinspire.com>
-To: "drbd-dev@lists.linux.dev" <drbd-dev@lists.linux.dev>
-Subject: [PATCH] drbd: fail I/O waiting for admission when the minor is
- deleted
-Thread-Topic: [PATCH] drbd: fail I/O waiting for admission when the minor is
- deleted
-Thread-Index: AQHdkq+sbn1heFFwYUOPhf3tZHRhbw==
-Date: Wed, 23 Dec 2026 07:31:49 +0000
-Message-ID: <20261223073149.3632450-1-anis.fathallah@navinspire.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=navinspire.com;
-x-ms-traffictypediagnostic: AM6PR08MB4519:EE_|AMDPR08MB11555:EE_
-x-ms-publictraffictype: Email
-client-request-id: 96b3d4d7-790d-4396-b70c-8d9fc00e8d76
-request-id: e0884baa-8e2a-4040-a39c-08df60c6cedf
-x-ms-office365-filtering-correlation-id: e0884baa-8e2a-4040-a39c-08df60c6cedf
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|10067099003|38070700021|261022075727099003|261009223027099003|261021121427099003|261021123027099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|56012099006;
-x-microsoft-antispam-message-info:
- vjq57Vw2MBaWvN9woz338MUCtj0KN3GI+QghV8HY+CRpeQPdg4Oj/WGgBY/XBK1QuCZKKbO6MH58FUC8jEFYsetbfX5MJqCx8Cp9/QKpPEue1rXkW3ryR2yYBcyZ7djfgQuM1KR+WN3Qac55IosIy9laDdjtyXyYlwQZ0FstBbuTj6so8hMhq339fqmdV/Y+Qcj+9WjOZUVh8vX6myljDBI0+rxLqDLSoQzS79jPQMNw/VxsCcvES51nvQzKjMLo2kHDsBo4kGFtJvH2oUoqr70YA5KLSrsTgY07tkIPd7j4Hz6t6dbL0PAqWzPKDgBZdpXvRIXNXV4ltFATf7mxOrQlk66kRRuWSiQvGn7o+WUovgtupKEvXE1SIlxT9wIxyMUt648sVRbj8sLxhBn0rZp55pozDn/giU/vvrgdVp3slOUIE6z9OeKqb095FC/WYVlxsAjw1anEai72kk11g8DCVRbir9E0WeYb/Xx4+IK6gHdmpYyLBvpsKfNTYLitBUGawO8ADHEtJBiSoUUNMlaibY+n0QpibT4krvzeJkPBBpsBUtB2I8dl4nQHe7BIGpXE2aUo70lfD+D0YxPsUOgIyeAK8mFYge5yANyonNU1o69OZL0eDxIMtI9h2jeTzkuYq9C9gFFlRnfkgD6t0uOftZwvebhmVchRAueBAFrVjAChQVS04Wql+uzPWuoDzOduIYLb+0/PrWD4UaiIhsYcnPWITDKoZzwh/OBoZ30=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(38070700021)(261022075727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?gA3CJQ4aWT2H8SsreIz9SY+mFCmDWGGTmjTKvS9gWS1hHQIv4i+WPPtABc?=
- =?iso-8859-1?Q?2URaSTS5Llg+bDxZeKlpJfss6s75j/HqFS3VkunZ5PSFuLeyN1bZfpPuEn?=
- =?iso-8859-1?Q?nk0GpMt/JAlHR89ROg6nFeVsRGAx87ZinN1Weq6QgJWJ4qtoBtxaJPVuzp?=
- =?iso-8859-1?Q?q+STDv5SPTYW6I6MvwHU9fkhZYjr20AJSTEgWt/gaJbeCwSSU+eXFhjnCK?=
- =?iso-8859-1?Q?yG31bI1ZNiZKSx/KkH5qz7ejar7B8evJGMQX70kVNHKbxWFbTrnf7nk8vl?=
- =?iso-8859-1?Q?k+iJSgnPQLO7Aa+N43ssk+d/lKzFkFbvDAZx+KJmZzi+Id96qe9rp64hI2?=
- =?iso-8859-1?Q?qBAjT4dxDrOMenWz7dZn18OuptubJ0fIKn8G3srxU4SN2QzMDsHFXFydLV?=
- =?iso-8859-1?Q?YpbkdMScniuUlzZJjVEQD/9SnonGZd9S4V7Gt+olJTHmtz2uB8cyp2h/fN?=
- =?iso-8859-1?Q?fQ7KAGink4wkN4i9Zv9e5NgKFUxcooVFLocZmRd4nkZeLjDQO6OrtXPiGi?=
- =?iso-8859-1?Q?b6jP2Fs1cJMrgu8blkvw46SZCUZyrtiB6bvdg/gOdxO0FlrwKRwZadXh+C?=
- =?iso-8859-1?Q?/WN7df428hONXk7IW6KrLIg5LkuAAREllpI/N3mcwiNNpSNRSLVHUygCDa?=
- =?iso-8859-1?Q?iSFL7OqDyJAIxq1NMcwKHPjqaITuP8sZ6PMoJN+t+VgPCzNwfhUV7ePxs7?=
- =?iso-8859-1?Q?+tP1pfvovq5dGRAqrVnrqZ8k5AQzORHTBNiDVZkt/3C8rOqMaYpckq1tWh?=
- =?iso-8859-1?Q?0Tvt4EPDh1O90AmJ+o2yybU4zukj08sS27fENyA+B3ROo9MRyuWdQWO0yG?=
- =?iso-8859-1?Q?dg0tCDkmMz+puNf9AAfDcvopjfVWw2ghPeTu0Cd8L77M3W3FLH/J8V3XqZ?=
- =?iso-8859-1?Q?p168R1BCrBYNIHfx9sfHnYewGMwVt6xHLNG7yJWOq6U0r+88mBiK6cDNbO?=
- =?iso-8859-1?Q?75S1WllIceJ7UVVoU3nio/8cMkNUdjv6Dmx1ZgClfuozZXpQIFwfmW0/mz?=
- =?iso-8859-1?Q?OOz+oku4w8V2IIVa2ltPtlRM+EIcnbOqQV487aSQx2oVCfySGm6CobSXAN?=
- =?iso-8859-1?Q?00YHFNDGurbxA6g+YKxm78UTRZgRT+wm8KzQW02tJZbjneZSGK3uIYW1wv?=
- =?iso-8859-1?Q?qqNHPOyp+KNX/mVs88o8bD1OH9jZg0EJf9KwL+nmrfXThKarnEn0Glz7uF?=
- =?iso-8859-1?Q?C1KAHHZPJRK7Tnx9zRskbnMwqoiIxY6mZ5k521rxt7TQ27q0lIx9WrHQhQ?=
- =?iso-8859-1?Q?cuUeLIE8MOs+AADf1xxcI+3fkN/DyMDGaDy/+/JYBh9RJgXrOuEo5baS5X?=
- =?iso-8859-1?Q?FL7YE7PJLZC3tepbdCeGg8bJSvMX8L+mOXzMJcWGSNbvGmKri2rFGWB2tN?=
- =?iso-8859-1?Q?EHhDu9zXhWa/gY1xdX+V1wy+WLx/QprrzdbMH8w6rb8r0JNRV6THTBppVz?=
- =?iso-8859-1?Q?OPhalrEwt5pygK4HNfeaEpw8Qga6xDeGFlBAAX728y91NocprwYawif/dl?=
- =?iso-8859-1?Q?2LN/kaIsZuVmDW9PXzOW9blOmPq5dQ2xZGzM3iW1T9X3lQl3A9j0keQSzM?=
- =?iso-8859-1?Q?WviaaY8icZt//OlGAs4hR0OGPzFkQgLbHVPAaZ508dwZ9gxFPmA4f3DWN2?=
- =?iso-8859-1?Q?uCh5bQKPWzWjSI9e1CLnruuv6YKp113oR7QU7LoNt8eyTnbQogROOHk6OZ?=
- =?iso-8859-1?Q?EOUWCcRK3mW5xJ3gZ4wv/zfMbUlyu9ElF0dWHSuRgdbHYV3y7gyXaCpIzt?=
- =?iso-8859-1?Q?9p6LIN9aFgaBa6eHac3D8UC53SgBWqqbmvjahj93Nc7RHumyoEggsKlKse?=
- =?iso-8859-1?Q?XzhV6neyYN8E2zXN6Tk6CNax+VJ4fxY=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=I6EjgxwG
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so2010903a12.2
+        for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 06:11:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798035101; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T0LinnEGlkthIL6oTxscBE0zdIhGecN3Cqy7TDatLWsEXFciiv71q2gimrzJsSp3bM
+         t+cmhJqVgvJ1DPmDVO2LITS7IyuiG64uqNm/JT0Wjh5czQR9yVK6WtgwvSoBchugoSPi
+         kBgX2T7EzMzCN1bi7RwfYknLbl5qzuHBZKI8RhdGJDLEViBleu/0Ka1jzjiRL7Fnbz43
+         IkeefHQjp+CxcR0ffymbPW2EJo4Np2Su3J4sOhfz7IlB4R1j+/CpEfqVU/HRuAb97Gwb
+         ZXI6kHLHZfPUIuZiU5RyipGraDPnlXykYMYsbqxQC/C5uJJwMNGcXdxVu1ARBThFLg/S
+         SGBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
+        fh=mwPhf02QS9aConr/84+C+j0YGlzx187dA3nPzO4/v6g=;
+        b=IBwEMjaLkayzK3O5BkKLCD8KWty9rs51Qo7JrXxyxnZL4CplZEWJTUde+C430Ut2dV
+         yITCfvNk69NcFSbONH8z1UgDMhJABezq3vTYRl1u6E+cfpg22dX8oo6ZrkWp+vkW5+Nx
+         eML3DqeN/IWVchvZkjisGu3F+LmJ0jvoIrZyTBkFbwFWYn2LuVnI4l0ZqeTotJv7em8w
+         XBU3ABUGuXLXStsgvne9p6yV7e/HvDLo/NxNfR6lP/ILQ7W+O11NI1CU0QpIJlUoj+0k
+         h4dOIxanSlGIMeqAjXdDYYik0lIz0xuV4RCv0PJgTrHjFNjiHalXA8HME1FjA2XglT+q
+         1brA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1798035101; x=1798639901; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
+        b=I6EjgxwGRMEnlUWDDYeHPKxJTK9IaeNLF+dKzwWk7+TTFfuMVjRhrvbsjEa4jcLo+3
+         xutnpxdXu3yGX7UyLDs3h/+DF3kCFxa2srNfgtZD5GN/++VdlL+m258St8rZXrPVj3N5
+         BwyWhjDXJPd5bx82qutK82TYusb5SWy6QKa5uqCbICR5erLl16JNaudqF8m0Ph4MPweO
+         JXS88DPlA7Y6jgXW5SaTreW0iSxuaABAwP0V+5T2VwkAyS5J8ChpxJ+iQT14lhHc0grR
+         BLd6gZRAbxqFt5QcxVNH57HzZHrw01tuTHmwMznKxGuFfBD31W9Yhe00LV5O1mrK+wjI
+         5wPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798035101; x=1798639901;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
+        b=nID4nI5bVAwpr1F1XmiNTDwW9sOtPUXPn1PkGdw51Ql3YA5pohvGRPiNbJnFjLnURS
+         EgAcmmn/JT/FtX3S5cGpkgUzs2afyGoSgO1lMLHBHMlydHydNMWKCLvM0flqiCJkhOXQ
+         +tRQOeg5AIzVYF/i5CKR/Q6H+MD1CHQ+7kNQDgWEyFTlYYbH2VjypIL9OY2Kl+nn8G+O
+         MkbpDDKHO300lwB9R/cEio2W1/q4Kkii5/+ZW1rKlw+xY7vBSm6G7/KDzquBTmhRCVC/
+         sQntZQqwYrdmk9G6AYpbQ6X5NBt+oaEeW1BgY/juxG2Y2vEV3vAqn1JnETDFTlUsejUg
+         RG9A==
+X-Gm-Message-State: AB4q+uGHtC6Cml9D+TBoGMsa65LvHYV/WmSPXYux65UMOry/587348O9
+	OY5oLQyQgqtvEhmIDKUDwtEnr9iua8NxqqRkYTtqtgweZtNyTB5WYc8a6uJwgy8I0YuuKr1v3Iv
+	HU4BsiHhVsvREBuCeDqt5tKhwQS/YwHoVLp77RqU5QyMOgyFgkzy+mQ0=
+X-Gm-Gg: AZFdTZeLu7m1ry8D2afvoj8X5zj3PjpD6uTK39uxiKlnSaSS1J/2hNY4/RQpMu2sy3O
+	QCYNvDp+VHivKzECCUeyY3fx5AkOGjzt78j4GzYow10WTPpHYffvBJE/IG9b/6jtUZN3UMw5ANR
+	h/NlJNj6u4RxLeqx93rnBAWQfvOMAIr4G/SSzRAUsplEQJ8TL1ZUJ/OIdHAtJyDqu8z08u+l8PQ
+	pPvSdDwu9C5JSbyYWBjKM9xgmNmXJ0gHn47begujnOhsTOyFOb7AuvWfNdeWXr/pOaMIAyPGMuo
+	hqAF+IPdCyTucysWgIWtKk3fcXvIphweOkRQRDvC51pjrWqU+l6O6Rj0OF/g6D6+XdvUTc0jEDU
+	NVOQUPbwwZHH4n1NjE6BfjzD7aS4TTYNFkMqhCBscrD+750eUf5Zr9aybg0HpY2T9M08f4nQ6tF
+	oJa/s/XHoCOhp/eJt45GmcjXsMrKoLUZVml4jN0qspDDsxKKfkOWnGL6KW2traeg==
+X-Received: by 2002:a05:6402:5024:b0:6d1:a505:bd62 with SMTP id
+ 4fb4d7f45d1cf-6d2ff4f0546mr3207925a12.24.1798035100250; Wed, 23 Dec 2026
+ 06:11:40 -0800 (PST)
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -141,113 +104,114 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: navinspire.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR08MB4519.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e0884baa-8e2a-4040-a39c-08df60c6cedf
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 07:31:49.9900
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 00108a71-0eb2-4529-b558-4dacf53ada47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: NieFkSs4FbUJd5QtjaOLngSyTQydXCP5zjJ0yZyjSTU12YPubc61V4GGmzPfpbGlLx0rPF0eUlzjDnd0aL8grMUijAv07qqma/e4MOw6SN4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR08MB11555
+References: <20261214090631.17054-1-mattia@hidora.io>
+In-Reply-To: <20261214090631.17054-1-mattia@hidora.io>
+From: Philipp Reisner <philipp.reisner@linbit.com>
+Date: Wed, 23 Dec 2026 15:11:27 +0100
+X-Gm-Features: Aa3M54ou_VF6mzvwp5rLmVzUTb08jyf-tQ3UsbitA92deAO0LhY-s3i7v-gkNmA
+Message-ID: <CADGDV=XC0DqcXN0Jw94o_dbsc1SS6mwZv8XvcMt0SJW0W8iokw@mail.gmail.com>
+Subject: Re: [PATCH] drbd: hold completion for an unconfirmed generation only
+ on a pending write
+To: mattia@hidora.io
+Cc: drbd-dev@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A bio submitted while I/O is suspended waits in inc_ap_bio(). If the=0A=
-resource is then taken down, adm_del_minor() ends up in del_gendisk(),=0A=
-which waits for that bio. The device has already been removed from the=0A=
-lookup tables, so no later state change or command resumes its I/O, and=0A=
-both tasks stay in uninterruptible sleep until reboot.=0A=
-=0A=
-Let the wait in inc_ap_bio() also end once the device is marked=0A=
-UNREGISTERED, and complete the bio with an I/O error in that case.=0A=
-=0A=
-Signed-off-by: Anis FATHALLAH <anis.fathallah@navinspire.com>=0A=
----=0A=
-Issue, with reproduction script and stacks:=0A=
-https://github.com/LINBIT/drbd/issues/178=0A=
-Same patch as a pull request: https://github.com/LINBIT/drbd/pull/179=0A=
-=0A=
-We hit this once in production on 9.3.4. It reproduces in a VM on 9.3.4,=0A=
-9.3.5 and master (05370155ef6d). With the patch on master, down completed=
-=0A=
-in 20 of 20 runs and the blocked reads got EIO. Blocked writes behave the=
-=0A=
-same with and without the patch.=0A=
-=0A=
-Is failing the bio acceptable here, or should down refuse while the=0A=
-device is open and I/O is suspended?=0A=
-=0A=
-Prepared with AI assistance; the results come from actual runs.=0A=
-=0A=
- drbd/drbd_nl.c  |  3 +++=0A=
- drbd/drbd_req.c | 18 +++++++++++++++---=0A=
- 2 files changed, 18 insertions(+), 3 deletions(-)=0A=
-=0A=
-diff --git a/drbd/drbd_nl.c b/drbd/drbd_nl.c=0A=
-index 4c2b992..19c5bd6 100644=0A=
---- a/drbd/drbd_nl.c=0A=
-+++ b/drbd/drbd_nl.c=0A=
-@@ -8307,6 +8307,9 @@ static enum drbd_ret_code adm_del_minor(struct drbd_d=
-evice *device)=0A=
- 	if (ret !=3D NO_ERROR)=0A=
- 		return ret;=0A=
- =0A=
-+	/* Fail bios waiting in inc_ap_bio(), del_gendisk() would wait for them. =
-*/=0A=
-+	wake_up(&device->misc_wait);=0A=
-+=0A=
- 	for_each_peer_device_ref(peer_device, im, device) {=0A=
- 		enum drbd_state_rv rv;=0A=
- =0A=
-diff --git a/drbd/drbd_req.c b/drbd/drbd_req.c=0A=
-index ee031d3..7644b99 100644=0A=
---- a/drbd/drbd_req.c=0A=
-+++ b/drbd/drbd_req.c=0A=
-@@ -2525,8 +2525,13 @@ static bool inc_ap_bio_cond(struct drbd_device *devi=
-ce, int rw)=0A=
- 	return true;=0A=
- }=0A=
- =0A=
--static void inc_ap_bio(struct drbd_device *device, int rw)=0A=
-+/* Returns false if the device is being deleted: del_gendisk() waits for t=
-his=0A=
-+ * bio, and no later state change can reach the device to resume I/O.=0A=
-+ */=0A=
-+static bool inc_ap_bio(struct drbd_device *device, int rw)=0A=
- {=0A=
-+	bool admitted =3D false;=0A=
-+=0A=
- 	/* we wait here=0A=
- 	 *    as long as the device is suspended=0A=
- 	 *    until the bitmap is no longer on the fly during connection=0A=
-@@ -2535,7 +2540,10 @@ static void inc_ap_bio(struct drbd_device *device, i=
-nt rw)=0A=
- 	 * to avoid races with the reconnect code,=0A=
- 	 * we need to atomic_inc within the spinlock. */=0A=
- =0A=
--	wait_event(device->misc_wait, inc_ap_bio_cond(device, rw));=0A=
-+	wait_event(device->misc_wait,=0A=
-+		   (admitted =3D inc_ap_bio_cond(device, rw)) ||=0A=
-+		   test_bit(UNREGISTERED, &device->flags));=0A=
-+	return admitted;=0A=
- }=0A=
- =0A=
- void __drbd_make_request(struct drbd_device *device, struct bio *bio,=0A=
-@@ -2545,7 +2553,11 @@ void __drbd_make_request(struct drbd_device *device,=
- struct bio *bio,=0A=
- 	const int rw =3D bio_data_dir(bio);=0A=
- 	struct drbd_request *req;=0A=
- =0A=
--	inc_ap_bio(device, bio_data_dir(bio));=0A=
-+	if (!inc_ap_bio(device, rw)) {=0A=
-+		bio->bi_status =3D BLK_STS_IOERR;=0A=
-+		bio_endio(bio);=0A=
-+		return;=0A=
-+	}=0A=
- 	req =3D drbd_request_prepare(device, bio, start_kt, start_jif);=0A=
- 	if (IS_ERR_OR_NULL(req))=0A=
- 		return;=0A=
--- =0A=
-2.56.1=0A=
-=0A=
+Hi Mattia,
+
+Thanks for the patch and for the analysis. Christoph has applied it. It
+is commit 6861b1154ab9, on drbd-9.2 and on master. It will be part of
+9.2.22 and 9.3.6.
+
+https://github.com/LINBIT/drbd/commit/6861b1154ab9
+
+Best regards,
+Philipp
+
+
+On Mon, Dec 14, 2026 at 10:06=E2=80=AFAM Mattia Eleuteri <mattia@hidora.io>=
+ wrote:
+>
+> A protocol A write is completed as soon as the sender hands it to the
+> network (HANDED_OVER_TO_NETWORK clears RQ_NET_PENDING). drbd_send_dblock(=
+)
+> still asks for a write ack when the peer is in a resync state
+> (DP_MAY_SET_IN_SYNC implies DP_SEND_WRITE_ACK), so a P_WRITE_ACK or
+> P_WRITE_ACK_IN_SYNC can arrive for a request that has already been
+> completed to the upper layers.
+>
+> ack_common used to be a no-op for such a late ack. Since
+> confirm-before-complete, if the data generation is UNCONFIRMED at that
+> moment, it sets RQ_COMPLETION_SUSP | RQ_UNCONF_GEN. That takes a
+> completion_ref (0 -> 1) on a completed request. NEW_UUID_CONFIRMED then
+> drops it (1 -> 0) and drbd_req_put_completion_ref() completes the request
+> a second time:
+>
+>   drbd_req_complete: Logic BUG, master_bio =3D=3D NULL!
+>
+> and puts the done_ref of the completion a second time. done_ref reaches 0
+> while another peer still waits for its barrier ack:
+>
+>   drbd_req_done: Logic BUG rq_state: (0:8916000, 0:858), completion_ref =
+=3D 0
+>
+> drbd_req_done() returns before it removes the request from
+> device->requests. When the remaining barrier ack arrives, done_ref
+> underflows (refcount_t: underflow; use-after-free, from got_BarrierAck ->
+> tl_release), the request is freed, and its interval stays in the tree.
+> The next conflict lookup dereferences freed memory:
+>
+>   general protection fault ... RIP: drbd_find_overlap+0x41
+>   drbd_find_conflict <- receive_Data <- drbd_receiver
+>
+> Seen on 9.3.5 (Primary that had just attached a disk, SyncTarget of three
+> peers, protocol A, on-no-quorum suspend-io, connection loss of one peer
+> rotating the generation). The window is the few milliseconds between
+> "sending new current UUID" and "rotated data generation confirmed".
+> It needs the peer's ack to arrive after the local write completed, so
+> it shows up with inter-site latency: reproduced on a 3-node test setup
+> with 5 ms of added latency on the Primary, at the first generation
+> rotation; never seen in 128 cycles without the latency. With this patch
+> applied, 7 rotations under the same conditions with no Logic BUG.
+>
+> Fix this by holding completion only when the ack releases the write,
+> that is when RQ_NET_PENDING is still set towards this peer. A late ack
+> for a write that is no longer pending only records RQ_NET_OK, as before
+> confirm-before-complete.
+>
+> The flag is tested under rq_lock in mod_rq_state() so that it cannot race
+> with HANDED_OVER_TO_NETWORK on the sender.
+>
+> Fixes: 07e907d8 ("drbd: confirm-before-complete: hold writes in an unconf=
+irmed generation")
+> Signed-off-by: Mattia Eleuteri <mattia@hidora.io>
+> ---
+> Reproducer, traces and analysis: https://github.com/LINBIT/drbd/issues/17=
+3
+>
+> diff --git a/drbd/drbd_req.c b/drbd/drbd_req.c
+> index ce180958..ff15039b 100644
+> --- a/drbd/drbd_req.c
+> +++ b/drbd/drbd_req.c
+> @@ -981,6 +981,15 @@ static void mod_rq_state(struct drbd_request *req, s=
+truct bio_and_error *m,
+>         /* apply */
+>         spin_lock(&req->rq_lock); /* local IRQ already disabled */
+>
+> +       /* Confirm-before-complete: a completion hold (RQ_UNCONF_GEN) is =
+only
+> +        * valid in exchange for the RQ_NET_PENDING it clears. A late ack=
+ for a
+> +        * write that is no longer pending (protocol A write acked becaus=
+e the
+> +        * peer is in resync) must not re-arm completion of a completed r=
+equest.
+> +        */
+> +       if ((set_local & RQ_UNCONF_GEN) && idx !=3D -1 &&
+> +           !(req->net_rq_state[idx] & RQ_NET_PENDING))
+> +               set_local &=3D ~(RQ_COMPLETION_SUSP | RQ_UNCONF_GEN);
+> +
+>         old_local =3D req->local_rq_state;
+>         req->local_rq_state &=3D ~clear_local;
+>         req->local_rq_state |=3D set_local;
+>
