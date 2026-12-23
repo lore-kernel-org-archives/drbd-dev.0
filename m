@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798035103;
-	b=Z9BtMXyo10q4do0H/4w4isu6SsB+nuxaLTXY9vvSk/3ZnfepUkOfTtEYxOwuLQrTMUbX
-	 21+tkOSlqJLmG0WhahXSbGHtAodVLe9pEth9r2rFNu9HsnAHXy5z5P9lcxkQ1STJTr0gu
-	 tlICjaNmMuDPooOBhRo74yAErOQm0j9GWlohkRlZDzhpElgQYdCdByTFkVTJ8Pl4gGfeM
-	 IK5ujpadCaBVXxQRx58BOrSoGL0i2TntRW2IemollVHYkLlBUWLJ06UGAtdsNvXNexF4k
-	 rkH/E8xT2Aght0gXTZPfy8B5/jRxbzae7P4K+/VpuvfRbdix8PWBaeUVHAsWBxOUGaA==
+	t=1798035147;
+	b=podqRUIwa42qFe9SfSYIrZF4ObjPfviLgmDDmU1+UdPVfQiL3ZfM8VkWkJh8NPBvndtY
+	 6IL0JGQfb/Y3dGqmr6k+4eYQX9b5UDWL2DUWOzxCjTNRh+iHvJlVe0IHGMmAS1W0hcil5
+	 w2c1/hsryYWokWaqpOy8b8RfP0S8rmCKf/NGUoWZK5VAKjEm0zlJ88l6nps2oHDwmBz72
+	 hOP2+y8F7g7ceJU/gaRhvH6knR/egKFnnXsA1Wuu/HH7htD8vNR/aBzNjXufs7n04rBcn
+	 WMTX7Dg5bIykObDgHKw78SjOIit+cvWJVPmaYVVxxqyW2S3WQCOf1Tkp2a73zJKLi4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
-	b=piUQ9599DNb3sJkmhyJPk/9VCIHBJyselCSmIW7Xfyu/0VOqT03UnRLE7/3sDvAXKSa+
-	 udmzwA1W2fUN7PJiYxtKKDxaFKzUB2pErAHLMxBuzEZF01xi+HMNxNBSbMPeuCoP3dXTK
-	 AmcOtXlef0m05FcdA/jDifpQitWXreaUggTMym4vBfPXUh1XV0lUEiG6d9Oz+oqwAN1U/
-	 NbSW97eQnb3tgfmtAGlCxb5rOm9hEaTQVBunCwV6b3Xdr2uSZ1xNZUtbgW28DcA681KvS
-	 7yabx6Ap9wASHoHz7xDuyUIRkJvfop54A8aLwBRvnA73OGnzKD6ZwA+haXvi8IOx66g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+	b=dXjzsCIyBrccfofehvPJArmg3Tvb1SR/6JxjPNJz7Dl0Ot9ii774hyetEmUdIfAve+/F
+	 bt9l4nw2lvl3SVGigBn7R4xXxSaIsnU7gzJpXR/5NPPyyLP6qKInAg85tr9gd1ZzXPBhn
+	 eHI3ncKrtjOIwlok1WRe55A3A37dTZQgXcNXibQHEAHCBq9uUtD7a/pCxfS/UaqqRdXkS
+	 uUY2mCGWD46lXraSOPcwru8mt6F8tybrOvNAJVszlTJTORia65wwRBbF8iJKZOem5TTHf
+	 XEs85Ue4tXpK9AVFOdmTOyse+JJ3w7BWvnmBSt5ITp08CcH10c3XTKQZvA7LWeQN3vA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=I6EjgxwG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="u/WOlvyu";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A6F606A31A
-	for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 14:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A6F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5814D606A333
+	for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 14:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5814D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=I6EjgxwG
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so2010903a12.2
-        for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 06:11:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798035101; cv=none;
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=u/WOlvyu
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso2187395a12.1
+        for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 06:12:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798035145; cv=none;
         d=google.com; s=arc-20260327;
-        b=T0LinnEGlkthIL6oTxscBE0zdIhGecN3Cqy7TDatLWsEXFciiv71q2gimrzJsSp3bM
-         t+cmhJqVgvJ1DPmDVO2LITS7IyuiG64uqNm/JT0Wjh5czQR9yVK6WtgwvSoBchugoSPi
-         kBgX2T7EzMzCN1bi7RwfYknLbl5qzuHBZKI8RhdGJDLEViBleu/0Ka1jzjiRL7Fnbz43
-         IkeefHQjp+CxcR0ffymbPW2EJo4Np2Su3J4sOhfz7IlB4R1j+/CpEfqVU/HRuAb97Gwb
-         ZXI6kHLHZfPUIuZiU5RyipGraDPnlXykYMYsbqxQC/C5uJJwMNGcXdxVu1ARBThFLg/S
-         SGBw==
+        b=TV7SYOiPAxvvzSjMucZyf0rsVKtcA/ZkWHyQF5hpV+RoVnHKVy0ViLaSbgXIAgPX2e
+         BikYMIZ8dfBQ380m//jm3uVVH4+e8wjWssPm4NINCem9UpA+FKuTXivQ0ZVwzBRxcSBr
+         CS+JD180gByMbi6/e3eGlKHF+cSF1U3C6HB487GZBWPFS8UxwGz5SsU1qmKz9y4RRsMU
+         GV9DQnOG8BG+e56cv2Ss3e/Ka8cK3G6il32F7gAlFKPrDAhAdNCRmnH9JAZDa65/T2/i
+         fap+yh1ILBwXLMcrjXDdMI0lrYk7QSEJHnGgT8ub7pQnOLkyDQFRGJVrQiQ6eaTYd45F
+         99aw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
-        fh=mwPhf02QS9aConr/84+C+j0YGlzx187dA3nPzO4/v6g=;
-        b=IBwEMjaLkayzK3O5BkKLCD8KWty9rs51Qo7JrXxyxnZL4CplZEWJTUde+C430Ut2dV
-         yITCfvNk69NcFSbONH8z1UgDMhJABezq3vTYRl1u6E+cfpg22dX8oo6ZrkWp+vkW5+Nx
-         eML3DqeN/IWVchvZkjisGu3F+LmJ0jvoIrZyTBkFbwFWYn2LuVnI4l0ZqeTotJv7em8w
-         XBU3ABUGuXLXStsgvne9p6yV7e/HvDLo/NxNfR6lP/ILQ7W+O11NI1CU0QpIJlUoj+0k
-         h4dOIxanSlGIMeqAjXdDYYik0lIz0xuV4RCv0PJgTrHjFNjiHalXA8HME1FjA2XglT+q
-         1brA==;
+        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+        fh=BEuv0fT+6TAgGhA3IWBrfmvMZudXddgWKGBwCfg6rI0=;
+        b=ZpcfTHx1La1PTmW8igCUEBx7guAMlGSjnBlrwfirIfqFkA8yXK4t5OGquoEQMsLrGH
+         ThprpiFmNyBkC2t0X5uirsZUWPP8RDlhwIoozfUFsvV5Wl2BhYoF6EAl+mgvk42qTilf
+         HTlDtjyxtp1yWtMmnNbSTdmDAoWnGWq+xtyj7Wf33hvbDoJ6TIxP75xY84fWtYXzg824
+         oAFy7mjNAjJNstcXWiSYX12z9d05WMgMo0zHRrJzPIm9TbQNxkM09LEXx/pf9AXGFI9p
+         +Pzy8yVMZ7rJIlknPdMddxipbu3gMoPQHPWuJLCItAjY9Gv/K6q8TGVKuJmqraUBhtq8
+         464g==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798035101; x=1798639901; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1798035145; x=1798639945; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
-        b=I6EjgxwGRMEnlUWDDYeHPKxJTK9IaeNLF+dKzwWk7+TTFfuMVjRhrvbsjEa4jcLo+3
-         xutnpxdXu3yGX7UyLDs3h/+DF3kCFxa2srNfgtZD5GN/++VdlL+m258St8rZXrPVj3N5
-         BwyWhjDXJPd5bx82qutK82TYusb5SWy6QKa5uqCbICR5erLl16JNaudqF8m0Ph4MPweO
-         JXS88DPlA7Y6jgXW5SaTreW0iSxuaABAwP0V+5T2VwkAyS5J8ChpxJ+iQT14lhHc0grR
-         BLd6gZRAbxqFt5QcxVNH57HzZHrw01tuTHmwMznKxGuFfBD31W9Yhe00LV5O1mrK+wjI
-         5wPw==
+        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+        b=u/WOlvyu/r2mXOUiSANYT5GifNwyx/wD14eu2TJJcNdvCFxj0a14raxdkWTLAgOxHS
+         5vJmV+qUuyUpYRjqUWG7jFtsjSA2rbbX2Z6Mp5zbcQaOAmfAmfG2SqUYfQP+M7y0pZDs
+         E7WvbT5u43qO9YrSczDP5DlzGUHv9C8kjd2e3u3I4Cxe5eKJL4ZWHTQ/jccO+W7dqowb
+         FsBuY9MXaKPfvvBv0nrrctJrBCTIpFRig461pHh7BQiJouUezHbuAS5EzhzhCIsy5PZu
+         Z93qUZCc1wXEYXJPFEGTJWqgk0NfXlFstZ9vhIZHGTZpvsS6M3hf6er1rhCasjoB58wR
+         1aKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035101; x=1798639901;
+        d=1e100.net; s=20260707; t=1798035145; x=1798639945;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tnQ404RQzz3OU0x9xNi5wXgn7rDeCLkfFKk8Tjbp5mA=;
-        b=nID4nI5bVAwpr1F1XmiNTDwW9sOtPUXPn1PkGdw51Ql3YA5pohvGRPiNbJnFjLnURS
-         EgAcmmn/JT/FtX3S5cGpkgUzs2afyGoSgO1lMLHBHMlydHydNMWKCLvM0flqiCJkhOXQ
-         +tRQOeg5AIzVYF/i5CKR/Q6H+MD1CHQ+7kNQDgWEyFTlYYbH2VjypIL9OY2Kl+nn8G+O
-         MkbpDDKHO300lwB9R/cEio2W1/q4Kkii5/+ZW1rKlw+xY7vBSm6G7/KDzquBTmhRCVC/
-         sQntZQqwYrdmk9G6AYpbQ6X5NBt+oaEeW1BgY/juxG2Y2vEV3vAqn1JnETDFTlUsejUg
-         RG9A==
-X-Gm-Message-State: AB4q+uGHtC6Cml9D+TBoGMsa65LvHYV/WmSPXYux65UMOry/587348O9
-	OY5oLQyQgqtvEhmIDKUDwtEnr9iua8NxqqRkYTtqtgweZtNyTB5WYc8a6uJwgy8I0YuuKr1v3Iv
-	HU4BsiHhVsvREBuCeDqt5tKhwQS/YwHoVLp77RqU5QyMOgyFgkzy+mQ0=
-X-Gm-Gg: AZFdTZeLu7m1ry8D2afvoj8X5zj3PjpD6uTK39uxiKlnSaSS1J/2hNY4/RQpMu2sy3O
-	QCYNvDp+VHivKzECCUeyY3fx5AkOGjzt78j4GzYow10WTPpHYffvBJE/IG9b/6jtUZN3UMw5ANR
-	h/NlJNj6u4RxLeqx93rnBAWQfvOMAIr4G/SSzRAUsplEQJ8TL1ZUJ/OIdHAtJyDqu8z08u+l8PQ
-	pPvSdDwu9C5JSbyYWBjKM9xgmNmXJ0gHn47begujnOhsTOyFOb7AuvWfNdeWXr/pOaMIAyPGMuo
-	hqAF+IPdCyTucysWgIWtKk3fcXvIphweOkRQRDvC51pjrWqU+l6O6Rj0OF/g6D6+XdvUTc0jEDU
-	NVOQUPbwwZHH4n1NjE6BfjzD7aS4TTYNFkMqhCBscrD+750eUf5Zr9aybg0HpY2T9M08f4nQ6tF
-	oJa/s/XHoCOhp/eJt45GmcjXsMrKoLUZVml4jN0qspDDsxKKfkOWnGL6KW2traeg==
-X-Received: by 2002:a05:6402:5024:b0:6d1:a505:bd62 with SMTP id
- 4fb4d7f45d1cf-6d2ff4f0546mr3207925a12.24.1798035100250; Wed, 23 Dec 2026
- 06:11:40 -0800 (PST)
+        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+        b=llm2XiX91F3vIssGhUetFi87bNPixcFXDkVk/Y4t30i5HEBuYzOxiwgoNiEm52c/tm
+         lmhqk+Ce1p6XY4NZO4bAgnfqsN/GIe29RwslHE+L/4DYjMixb/2bqUrpX99bsSTPm83I
+         wc9VWQttu3jTXwwfXcc7bkE7aqp91bta/b63zMOLsc/O3pWUgwEq2p5J5zCAr8HioACG
+         CPb7U/8mUCk7HL1usmFe+9QWisCPBI+ZYZD8KbDHXWs6hXhoOZy1AuYgpbtI7tJ5Z7IS
+         L3fDztNGDHNl4LYYs3OT7T2g3O10p3LMOFAdafxwpdc6oiaP8jGAAqtB5i1L6XeLhssd
+         iyIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHK/ewmUk0lQZnnol64FNr/N29Ek2Y7y+9G1t1G3GB47jtcSnKDudVA44vpsOcPGJnG95VzDzkGQw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFHevvEbcQYohJ3EwQDbUadbURzvgroYzCgvCWieK/x2hBBcanv
+	X/uqSSmcjLisaO6LlsFyts+a2jxpKGukVlxa+Mi7iN4sMomIE2bHDurGIJjCQEE+4kze/xLuuAP
+	OOMVm4v3rpGfJjPw7IfVTaJacpWp4J91N/2BDfflEBA==
+X-Gm-Gg: AZFdTZdZSIUpRlgdS0t0AAm8loQ1hFdeXs6C/ILYbYGx8m0XwjSvrC6TTEX/qWqX7rC
+	6JaYnsS6P+Pjj1cBy9bq/VEXiQVXylntu5rOJGWXHb+yyggpqBmFp6/FsaLCWCfEzd2QP/5fbk2
+	YmU2MuTdnNrrIvORlkJBnDAhtsAyYZsjIRJhP6hxnz0ZR0dI3EKJpqk6IgWSQCsgo3y9kc2bF7t
+	vPXJQluMa7Z6p4XO2e62Egfu0KROk3aMHhYoyJNC6gUzID+huprPX/CGAVc7ANnZxtUu35ummSa
+	6s85Oiqjn3eGwnkcDpwvz3k35seZrvVwbSlytxlJ3CCVgEe00GhoubPuvTY/i2j8bJsrS6pa4/I
+	UpwjWZ323lEQVoFuAO8NNeM+Gi0c7e2vNcYXzHy3VTkXGG25KcAbBNEHx/BsMaicFz8s3c0znmU
+	nVgZCoHO2xkEu2wCLnwQZw+KjpAIGUlx9BOGOwMnMqnz6Et7StsHEmpv++WjQ99Q==
+X-Received: by 2002:a05:6402:234c:b0:6d2:9149:4415 with SMTP id
+ 4fb4d7f45d1cf-6d300086841mr3422993a12.29.1798035144692; Wed, 23 Dec 2026
+ 06:12:24 -0800 (PST)
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -104,114 +105,156 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214090631.17054-1-mattia@hidora.io>
-In-Reply-To: <20261214090631.17054-1-mattia@hidora.io>
+References: <20261217030831.193-1-dangyuyan0427@gmail.com>
+In-Reply-To: <20261217030831.193-1-dangyuyan0427@gmail.com>
 From: Philipp Reisner <philipp.reisner@linbit.com>
-Date: Wed, 23 Dec 2026 15:11:27 +0100
-X-Gm-Features: Aa3M54ou_VF6mzvwp5rLmVzUTb08jyf-tQ3UsbitA92deAO0LhY-s3i7v-gkNmA
-Message-ID: <CADGDV=XC0DqcXN0Jw94o_dbsc1SS6mwZv8XvcMt0SJW0W8iokw@mail.gmail.com>
-Subject: Re: [PATCH] drbd: hold completion for an unconfirmed generation only
- on a pending write
-To: mattia@hidora.io
-Cc: drbd-dev@lists.linux.dev
+Date: Wed, 23 Dec 2026 15:12:12 +0100
+X-Gm-Features: Aa3M54oqrHFjVuxJGDEmHe7DdTSfk80ly426cX_T46DpFxaflCOieQabd7aKbzk
+Message-ID: <CADGDV=VRdL_y+BqJYTwj0DtdGrLovR_Z07f=f2evz3Or55Dr6A@mail.gmail.com>
+Subject: Re: [PATCH next v3] drbd: fix peer_device conf and rs_plan_s memory
+ leak in drbd_create_device()
+To: dangyuyan0427@gmail.com
+Cc: christoph.boehmwalder@linbit.com, lars.ellenberg@linbit.com, 
+	axboe@kernel.dk, drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Mattia,
+Hi Yuyan,
 
-Thanks for the patch and for the analysis. Christoph has applied it. It
-is commit 6861b1154ab9, on drbd-9.2 and on master. It will be part of
+Thanks for the patch. Christoph has applied it to the out-of-tree module.
+It is commit 5c14331ee519, on drbd-9.2 and on master. It will be part of
 9.2.22 and 9.3.6.
 
-https://github.com/LINBIT/drbd/commit/6861b1154ab9
+https://github.com/LINBIT/drbd/commit/5c14331ee519
 
 Best regards,
 Philipp
 
 
-On Mon, Dec 14, 2026 at 10:06=E2=80=AFAM Mattia Eleuteri <mattia@hidora.io>=
- wrote:
+On Thu, Dec 17, 2026 at 4:08=E2=80=AFAM Yuyan Dang <dangyuyan0427@gmail.com=
+> wrote:
 >
-> A protocol A write is completed as soon as the sender hands it to the
-> network (HANDED_OVER_TO_NETWORK clears RQ_NET_PENDING). drbd_send_dblock(=
-)
-> still asks for a write ack when the peer is in a resync state
-> (DP_MAY_SET_IN_SYNC implies DP_SEND_WRITE_ACK), so a P_WRITE_ACK or
-> P_WRITE_ACK_IN_SYNC can arrive for a request that has already been
-> completed to the upper layers.
+> In drbd_create_device(), create_peer_device() allocates a default
+> peer_device->conf (32 bytes) and peer_device->rs_plan_s (128 bytes via
+> adjust_resync_fifo()) inside drbd_create_peer_device_default_config().
 >
-> ack_common used to be a no-op for such a late ack. Since
-> confirm-before-complete, if the data generation is UNCONFIRMED at that
-> moment, it sets RQ_COMPLETION_SUSP | RQ_UNCONF_GEN. That takes a
-> completion_ref (0 -> 1) on a completed request. NEW_UUID_CONFIRMED then
-> drops it (1 -> 0) and drbd_req_put_completion_ref() completes the request
-> a second time:
+> However, if a subsequent step in drbd_create_device() fails (for example
+> idr_alloc(&resource->devices, ...) returning -ENOSPC when a duplicate
+> volume number is requested with a new minor, or
+> idr_alloc(&connection->peer_devices, ...) failing), both the
+> out_remove_peer_device and out_no_peer_device rollback paths directly
+> call kfree(peer_device) instead of free_peer_device(), leaking both
+> peer_device->conf and peer_device->rs_plan_s:
 >
->   drbd_req_complete: Logic BUG, master_bio =3D=3D NULL!
+>   BUG: memory leak
+>   unreferenced object 0xff11000028301dc0 (size 32):
+>     comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
+>     backtrace:
+>       __kmalloc_cache_noprof+0x55a/0x720
+>       drbd_create_peer_device_default_config+0x45/0x110 drivers/block/drb=
+d/drbd_nl.c:4822
+>       create_peer_device+0x24a/0xa20 drivers/block/drbd/drbd_main.c:4363
+>       drbd_create_device+0x14b8/0x3410 drivers/block/drbd/drbd_main.c:456=
+9
+>       drbd_adm_new_minor+0x451/0x8b0 drivers/block/drbd/drbd_nl.c:8192
+>       drbd2_do+0x63/0x230 drivers/block/drbd/drbd_nl_drbd2.c:1967
 >
-> and puts the done_ref of the completion a second time. done_ref reaches 0
-> while another peer still waits for its barrier ack:
+>   unreferenced object 0xff11000039011d00 (size 128):
+>     comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
+>     backtrace:
+>       __kmalloc_noprof+0x5aa/0x850
+>       fifo_alloc+0x22/0xf0
+>       adjust_resync_fifo.isra.0+0xc4/0x680
+>       drbd_create_peer_device_default_config+0x95/0x110
+>       create_peer_device+0x24a/0xa20
+>       drbd_create_device+0x14b8/0x3410
 >
->   drbd_req_done: Logic BUG rq_state: (0:8916000, 0:858), completion_ref =
-=3D 0
+> Additionally, in drbd_create_peer_device_default_config(), if
+> adjust_resync_fifo() fails, the freshly allocated conf is returned
+> without being freed.
 >
-> drbd_req_done() returns before it removes the request from
-> device->requests. When the remaining barrier ack arrives, done_ref
-> underflows (refcount_t: underflow; use-after-free, from got_BarrierAck ->
-> tl_release), the request is freed, and its interval stays in the tree.
-> The next conflict lookup dereferences freed memory:
+> Use the existing free_peer_device() helper in both rollback paths of
+> drbd_create_device(), and free conf on error in
+> drbd_create_peer_device_default_config().
 >
->   general protection fault ... RIP: drbd_find_overlap+0x41
->   drbd_find_conflict <- receive_Data <- drbd_receiver
->
-> Seen on 9.3.5 (Primary that had just attached a disk, SyncTarget of three
-> peers, protocol A, on-no-quorum suspend-io, connection loss of one peer
-> rotating the generation). The window is the few milliseconds between
-> "sending new current UUID" and "rotated data generation confirmed".
-> It needs the peer's ack to arrive after the local write completed, so
-> it shows up with inter-site latency: reproduced on a 3-node test setup
-> with 5 ms of added latency on the Primary, at the first generation
-> rotation; never seen in 128 cycles without the latency. With this patch
-> applied, 7 rotations under the same conditions with no Logic BUG.
->
-> Fix this by holding completion only when the ack releases the write,
-> that is when RQ_NET_PENDING is still set towards this peer. A late ack
-> for a write that is no longer pending only records RQ_NET_OK, as before
-> confirm-before-complete.
->
-> The flag is tested under rq_lock in mod_rq_state() so that it cannot race
-> with HANDED_OVER_TO_NETWORK on the sender.
->
-> Fixes: 07e907d8 ("drbd: confirm-before-complete: hold writes in an unconf=
-irmed generation")
-> Signed-off-by: Mattia Eleuteri <mattia@hidora.io>
+> Fixes: 0375d719bbc3 ("drbd: rework module core for DRBD 9 transport and m=
+ulti-peer")
+> Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
+> Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
+> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
 > ---
-> Reproducer, traces and analysis: https://github.com/LINBIT/drbd/issues/17=
-3
+> Changes in v3:
+>   - Add Fixes tags for both affected commits and Christoph's Reviewed-by =
+tag.
 >
-> diff --git a/drbd/drbd_req.c b/drbd/drbd_req.c
-> index ce180958..ff15039b 100644
-> --- a/drbd/drbd_req.c
-> +++ b/drbd/drbd_req.c
-> @@ -981,6 +981,15 @@ static void mod_rq_state(struct drbd_request *req, s=
-truct bio_and_error *m,
->         /* apply */
->         spin_lock(&req->rq_lock); /* local IRQ already disabled */
+> Changes in v2:
+>   - Resend via git send-email with intact tab indentation and no line
+>     wrapping (v1 was whitespace-mangled by webmail).
 >
-> +       /* Confirm-before-complete: a completion hold (RQ_UNCONF_GEN) is =
-only
-> +        * valid in exchange for the RQ_NET_PENDING it clears. A late ack=
- for a
-> +        * write that is no longer pending (protocol A write acked becaus=
-e the
-> +        * peer is in resync) must not re-arm completion of a completed r=
-equest.
-> +        */
-> +       if ((set_local & RQ_UNCONF_GEN) && idx !=3D -1 &&
-> +           !(req->net_rq_state[idx] & RQ_NET_PENDING))
-> +               set_local &=3D ~(RQ_COMPLETION_SUSP | RQ_UNCONF_GEN);
-> +
->         old_local =3D req->local_rq_state;
->         req->local_rq_state &=3D ~clear_local;
->         req->local_rq_state |=3D set_local;
+> Reproduction & Verification Notes:
+>   1. Create a resource via DRBD2_CMD_RESOURCE_NEW ("r0", node_id=3D0).
+>   2. Create a connection via DRBD2_CMD_CONNECTION_NEW ("r0", peer_node_id=
+=3D1).
+>   3. Create a device via DRBD2_CMD_DEVICE_NEW ("r0", volume=3D0, minor=3D=
+0).
+>   4. Request a duplicate volume with a new minor via
+>      DRBD2_CMD_DEVICE_NEW ("r0", volume=3D0, minor=3D1), which bypasses
+>      pre_doit and fails at idr_alloc(&resource->devices, ...) with -ENOSP=
+C.
+>   5. Tear down the resource via DRBD2_CMD_RESOURCE_DOWN ("r0") and run
+>      kmemleak scan.
 >
+>   Before patch: kmemleak reports unreferenced 32-byte (peer_device->conf)
+>   and 128-byte (peer_device->rs_plan_s) objects on every failed call.
+>   After patch: kmemleak reports 0 leaks under the exact same reproducer.
+>
+>  drivers/block/drbd/drbd_main.c | 4 ++--
+>  drivers/block/drbd/drbd_nl.c   | 4 +++-
+>  2 files changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
+n.c
+> index e5fb543c3..090ef0148 100644
+> --- a/drivers/block/drbd/drbd_main.c
+> +++ b/drivers/block/drbd/drbd_main.c
+> @@ -4662,7 +4662,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_a=
+dm_ctx *adm_ctx, unsigned int
+>
+>                 idr_remove(&connection->peer_devices, device->vnr);
+>                 list_del(&peer_device->peer_devices);
+> -               kfree(peer_device);
+> +               free_peer_device(peer_device);
+>                 kref_put(&connection->kref, drbd_destroy_connection);
+>         }
+>         idr_remove(&resource->devices, vnr);
+> @@ -4679,7 +4679,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_a=
+dm_ctx *adm_ctx, unsigned int
+>  out_no_peer_device:
+>         list_for_each_entry_safe(peer_device, tmp_peer_device, &peer_devi=
+ces, peer_devices) {
+>                 list_del(&peer_device->peer_devices);
+> -               kfree(peer_device);
+> +               free_peer_device(peer_device);
+>         }
+>
+>         __free_page(device->md_io.page);
+> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+> index 1e879a3f7..9db0e9f9d 100644
+> --- a/drivers/block/drbd/drbd_nl.c
+> +++ b/drivers/block/drbd/drbd_nl.c
+> @@ -4825,8 +4825,10 @@ int drbd_create_peer_device_default_config(struct =
+drbd_peer_device *peer_device)
+>
+>         drbd_set_peer_device_conf_defaults(conf);
+>         err =3D adjust_resync_fifo(peer_device, conf, NULL);
+> -       if (err)
+> +       if (err) {
+> +               kfree(conf);
+>                 return err;
+> +       }
+>
+>         RCU_INIT_POINTER(peer_device->conf, conf);
+>
+> --
+> 2.47.0
