@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076609;
-	b=hZdZC1lOUIawHYvy4oFJMoZtNu3VlQUK4u89pYthm0eQFTPBYYRI55eyy61egwxanJXO
-	 nxO22WJDuOoyeNmBkOwhS22hQcSZgfJzEXdYt22LZsxERsgvrNnMTbsB8qn1xst37BwEW
-	 8mUMxlHlQb+Kt5qlTd3iY8yNQGfX2+LOTXjKMiWeKqERPBIvXCY7YezgeYmAL160XSqgl
-	 kxBR1hPKG1H2ZMo/L0PmuH7ZUE9vpvhlZSaLsT0lqQMQNShZizoLzFaGk+awVd/3jekzz
-	 TbVqBCdWOzYU+Y2jEJhX6DuBDe3VJ38uSE0qXmrYaz/Z2ms70XJCUguN2h+WetxmjQA==
+	t=1798324907;
+	b=fAoeMBUpI7+IfhD/+Qk3EBr5PrOJHCHhqsLvv8dbQD/bjJ7yPrzRW8hX6Svrsa6Q2SVS
+	 DCjlXwSrnnT/LMpjnGE+8LgfENWHpJucFMqAJZdySoianwMpnRUT1lSHJHf0S5F+Rmksi
+	 a/WrMVxTuqrp7fX7f6yaamLf0zQ3KnZZgoxrix62EeHS9R6LsFmzJPZ+QgKB9H0D+ATKY
+	 6mfMQLnrkwwYhOs/MpBLa7xdzOAxmFjxiKy19/yHC3U0/eNhsrDBtqgbMEGhq/K7+jUbB
+	 lKzs/ptHmQtu6f6D/Ukmoinj/iV7n64PXwTkZ9cTwZCIcxpshss1pSEo0Vod2ty221g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798324907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XOFTJU0EY18KGMyCqZJJGMKBL34yoZVCm35Y+0zDmTU=;
-	b=mpAt7NeJp+/YlPyudCYU8797pXeWFfB0EqrXtnkqxUcxT9hXz7vHLYFvIobOQjcOrio7
-	 Y1uZAtrlN+3Oytp8a+PNmv64BnsKO97HkTpH8+fwpJp82sOfHPXVSLrLW80m0fwLPFYoe
-	 hIIRrYOl0IeMx8QMPAmIyfhk6zxGpRnAYWVCo/2XvwAjCd+GuRW94DvL6b0yjb0iQUxiJ
-	 CrjqrF6ciAjsJ+TBYBL1KOkcisxlBS8Ok1g7bhGLrBEJ27W2TdnIICkatCrvOlfk8Mh5l
-	 ejkRyWgeCVTC1qA2C1um+YF5+xhf6xvajimTlw6dcC+7GqiR5zu+nHiv+NP+8p6Zi0w==
+	bh=YCiXSNLBg6PQ+J4sbCU9uKFSoe+E0o0I5bk06MD2vCI=;
+	b=nRMSfeusXsbJsu8K0IVS03IlTOWiNxLWVd7siUV7WRcMJM/XcpyS/M262O8fKTz6P0lr
+	 asaoFbQa4NYzZRlPqegvvi2oDh+492YEBGgqWi65OOGJT+lxLcLYXo5yElRKP/PPeQ6Jc
+	 x9DEuOoHmge6gvsQMfXhOUs2yamW8AkWvP6m1aTaWIHl5XqW6hbPpPneSlCrhklYh5ZPJ
+	 OLvNjTtRK8hsfXN1MWv7RF6faSWhV7rNVQRCPUoLuG0QC890xUQvKnCBW3K+341XL/acl
+	 F9xDw051IFOW2XpwzhdDyCNeQBIok6O/UvKrwJvZhOo5ogpmG6p5l7xYuS5u2hYEScQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxg78PFs;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNjtzt3V;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0788606A31A
-	for <drbd-dev@lists.linux.dev>; Thu, 24 Dec 2026 01:43:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0788606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EA3606A320
+	for <drbd-dev@lists.linux.dev>; Sat, 26 Dec 2026 22:41:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EA3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxg78PFs
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa699ce1cso4178407eec.1
-        for <drbd-dev@lists.linux.dev>; Wed, 23 Dec 2026 17:43:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNjtzt3V
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f15e363f36so834465f8f.2
+        for <drbd-dev@lists.linux.dev>; Sat, 26 Dec 2026 14:41:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798076608; x=1798681408; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XOFTJU0EY18KGMyCqZJJGMKBL34yoZVCm35Y+0zDmTU=;
-        b=pxg78PFs3yGw8gMQxabZcUX6SeS0oEo1+pngEHJQk0Nq7rQK8+WaIBip27R59MI3O9
-         1vAJEJaHsFuO0+aIs/oYpVxmqQiU6RQ3bCDnuGVy1a5UuCKfxgDIq/v42kX3LYqtKt5L
-         sM8jthZbTYaKFDCogpLTBDzQV4s1WNsGRXn/n0jv0+PC6ahT+KiADtbJt0MSafD4A/zQ
-         LCracCNswePIzj16AN0YciE3zmt4TQqaxsFnpCLSYZmnjV1LykAiiNibKTnkZ5SyNf2B
-         tkm+mWeHvaU0Dd4eOg0bchnDyVBCxvMih8INjPp7nMR6pV2WrJWCEyC9TylhHGMof6vN
-         19MA==
+        d=gmail.com; s=20260707; t=1798324905; x=1798929705; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YCiXSNLBg6PQ+J4sbCU9uKFSoe+E0o0I5bk06MD2vCI=;
+        b=nNjtzt3VGaYMZELXrAj/BPDXNVV3lXy7PKGf11V4Mrn+pGCCQ6aJJigB40qgzsFZuy
+         JIWQWMzDUvAcvNOsm5TCOW6T0gtX3BCPYMXXYcxbp2/JbYGi49JIaW01M2Xy/uzFrs2W
+         YoSifbK6in2kfZ/MqI7ovALtmOqNDGdetIo1+xD32t7NS4Kn733tfwRgps8orYVAs/Dj
+         qDT8PbDvD77Lw4SLx5H+z2xQ2yT4oUESE+l5/FzNbhvJZVOI9PWf7ujmT7f9jbsTzQkq
+         kULSa1bd1gtkR8sgE3NMzV+23x8Pj1Y0kM9pmjUMtiOP3xVka0LA6a28uB5iT2+xhzsr
+         nm1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798076608; x=1798681408;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=XOFTJU0EY18KGMyCqZJJGMKBL34yoZVCm35Y+0zDmTU=;
-        b=poHbuovz4YMNdYMz+gkZbhaiK46GJe7bNwpwACOOeDyWyEzlnowBuNRiYxnMPJ5PNN
-         W7EKDnyy3Ka4El9/Jqy7L2qvZX6oV5yR7zG08UVODVEj1H9XxgCr7QiisiLkM+UWeDGC
-         zPSwxzshwR3ZhahqK/oHQYUaAV7guitfxg1WUS5PGj7n9MmwvhhuOYOAJADQq1DMHIH4
-         cSgrTXf1+d0TcH/0Kwi+a9DjD0euliZGy5ylVOFrgi6F0x7IdHDgtsA12yyhuM/wxMBR
-         w9uE8n/N6SCWfE/HPdVdjJwtkhVF5syu2ODyaXi88VDcESVu2aw1d9qcb0Wm59ZAbLjP
-         Bwbw==
-X-Gm-Message-State: AB4q+uEjES1knZ4l2CyAoI56Z7YBuE6VQZYZ22hCZ/c2jCPDztu9sRVn
-	SwGUfR3Xqs4lItwxiUY0HafzoxKsleQTZKPEi0XKXXMSE3ezL2PWBQEP6GC04w==
-X-Gm-Gg: AZFdTZcHfZrpjNhKEgJX0QWleKCoIEJoDU6yB956nxdCP57uWAfBnO7G9h3TD38lfKO
-	72UPFk5xtkfDMehRiqeti9B6/OddqmIsuEnADx1wy0Ldu+GcrvJnPuoJNfhCJV4IH48yJ2GqVAB
-	fw3uAFhILagFn6MG7yEHdZVxeGtzjNpI75/BmSpPj5aJfeN8aQAZfjkcLkdcV8VWDCOh/Bl1Tnq
-	Dr99008vAWlats+m4muhOFOeqOjWtum988ROa2FX2aFOY+udtZ9nFTnQdVHc56QvCN8+QQbRuXr
-	CNVsPWmwLUL8JV2f2UXTQwhFtE7utgQaNz/ab0nWK92o+rkjLZDCQucZKCaRkA37K9HCGs5t3Sj
-	qPBZhN7uTHDJlTMF01VHHJxBGujpsNxiMkw1iIRuCcCqCMyVde8TjHN5DYBQ197Ylq6PjQIXBoB
-	bFv6Td0t1D7pP3gfPhTsgBGyMP1OkZzCaXiByaYwZAukSvNtXSi9kbt34TPD1RK0KfXbQzDjxmG
-	Q6bS8ckvEYra3lfS7CIAa6M9I4inL0napjNppYHcixRoAzRpiw/1dg9pG+2d54+DHLB/EJJntWx
-	jm298YkCvp7h4Iipq25a5gMSYDamZfk9q2NksW5zTDbV6MZqahWyZhtsEIxdGbJxRdnAqTT56g=
-	=
-X-Received: by 2002:a05:7300:4349:b0:389:9662:df38 with SMTP id 5a478bee46e88-38b27839c6bmr10622232eec.5.1798076607793;
-        Wed, 23 Dec 2026 17:43:27 -0800 (PST)
-Received: from localhost.localdomain ([121.133.58.58])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm57666079eec.24.2026.12.23.17.43.27
-        for <drbd-dev@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 17:43:27 -0800 (PST)
-From: Kitae Yoo <kitaeyoo777@gmail.com>
-To: drbd-dev@lists.linux.dev
-Subject: [PATCH RFC] drbd: do not make a resync request depend on writes the source does not get
-Date: Thu, 24 Dec 2026 10:43:18 +0900
-Message-ID: <20261224014318.18468-2-kitaeyoo777@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261224014318.18468-1-kitaeyoo777@gmail.com>
-References: <20261224014318.18468-1-kitaeyoo777@gmail.com>
+        d=1e100.net; s=20260707; t=1798324905; x=1798929705;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YCiXSNLBg6PQ+J4sbCU9uKFSoe+E0o0I5bk06MD2vCI=;
+        b=q3o7Jkmu+1VRhpNFGsxDqk3dj7FV924aJI9C3tpIy1HnBEfqzK1u6z42RBNpvsfOGi
+         xeUAQkr0XMLER0VsLT/LBdikhl9y2IEjYKX2E70GEdFhiMZ0Fb3RR/a8tLb4jUHIhomd
+         wcDH4HW65obMExQV8ktAu2eqTtS0OdyDJ4k+n0n1vKwvbE+fwMSyJIAZXDoWN96y4F0W
+         lFBXG4sWmpzWywFpeBW8YBBfbDJulyvM37T6hJtI9TYaiHMId2dhtY9vnOPPuMkKQOq0
+         V6pf0+AHgxFjy82Ov3hMSe6K5j/ydjYA4L+/2A+/y0+PdcVYuBFGG23cqWH/DN/CyCYq
+         aZSw==
+X-Forwarded-Encrypted: i=1; AL+hErGsjV0txCO4/Fp3pRqr3JNCcA+Z9LXsKNvmUCj9H5eE7cCJANOj4mJSTuGswx0+YtpQpnRyguPoAg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG2HzYKunxNtwtl4w83WmTxoicF5g6jpk6cT5Bq/V/1yA2rhsPS
+	8nDvcANYsFzKvdvNOdgj2W+lW39KtlT+Hz/iE5npD2KeAj2dwUalMjFd
+X-Gm-Gg: AZFdTZfyGLc1aFYHdqN4sRdawmXbZUWXDtbIIg6kipZbTcSFyKAtsMgumLKDRlGBVSD
+	xxumT3Rjcx0H/fE8ifNSDRCbCszRLVvICNGOPXwGDmAZbUBeo3EZzhaDkFJj0rdWWazl0rFljUG
+	C88Zw0gmyHUkAyx5N9EyFUlaDNYuibr0qIO5pI3BDYQu87CRSAcOLrR1TaK7EJSL4CoCsRgGxmX
+	Ou6pSC+H9n3KobMVe5mZA5xd1I5s0iV0pPcdcufypKnSfPKmfBYHCVIdtMu5STtaWGAc4/YZyS9
+	+v0BeKqccabMoJD+w5CT+Y98WgcRmUMi4XebIFp1mkCpK8VfHilpgmQ2VSknADL9J50jrkCgSQb
+	Rl+e4G1HSjFZfif8yh0fuKUWRY/U3ddnZx/w5B+6/xqxpyM7fV2hcG7y7dwJ4lq5q+X9Ifu4LJh
+	n7h6V03tCpoEoF8NZ5ACZQgIzlaw7t69ousp6HGBZtp8DP9lTDe7wP1Wh0CdrZ+bpCzTgxeIRfm
+	YookFd6nXM0sn0iLvvy5yOEv1EpRjvbpnp6J2VU37I6iWpWV+7bOyJQMv/dVaWLf/NWxt7YkzYu
+	lBhctVTU/5dP/q+734218EN7UFFY9rmv1Twuc9onPtY=
+X-Received: by 2002:a05:6000:2c0c:b0:4f1:4fa6:62b2 with SMTP id ffacd0b85a97d-4f14fa66482mr14576776f8f.20.1798324905513;
+        Sat, 26 Dec 2026 14:41:45 -0800 (PST)
+Received: from beelink ([187.40.48.200])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm47867978f8f.12.2026.12.26.14.41.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 14:41:44 -0800 (PST)
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+To: Philipp Reisner <philipp.reisner@linbit.com>,
+	Lars Ellenberg <lars.ellenberg@linbit.com>,
+	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org
+Subject: [PATCH] drbd: reject a Negotiating peer state that comes before the UUIDs
+Date: Sat, 26 Dec 2026 19:41:23 -0300
+Message-ID: <20261226224123.1682694-1-qwe.aldo@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -98,112 +99,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A Primary that is SyncTarget makes every resync request depend on its own
-write stream: find_current_dagtag() returns resource->dagtag_sector, and
-the sync source holds the request in dagtag_wait until its
-last_dagtag_sector for that Primary has reached the position.
+receive_state() reads device->p_uuid[UI_FLAGS] when the peer reports
+its disk as D_NEGOTIATING. device->p_uuid is only allocated by
+receive_uuids(), and nothing makes the peer send P_UUIDS first.
 
-The source only learns that position from a replicated write, or from the
-P_DAGTAG that w_send_dagtag() sends when drbd_should_do_remote() turns
-true. A source whose disk is Outdated gets neither. If the connection is
-lost while writes are in flight and the source outdates itself before it
-comes back ("lost-peer": it still sees the Primary through a third node),
-the positions differ after the reconnect and nothing will ever close the
-gap:
+A peer that completes the feature handshake and then sends P_STATE
+with the disk state set to D_NEGOTIATING, without a preceding P_UUIDS,
+makes the receiver thread dereference a NULL pointer:
 
-  target, Primary:   resource->dagtag_sector: 8656
-  source, Outdated:  last_dagtag_sector: 6368
-                     dagtag_wait ... ResyncRead (16 of them)
+  KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
+  CPU: 0 UID: 0 PID: 4072 Comm: drbd_r_r0 Not tainted 7.4.0+ #1
+  RIP: 0010:receive_state+0x14cd/0x1780
+  Call Trace:
+   drbd_receiver.cold+0x5fc/0xa95
+   drbd_thread_setup+0x142/0x240
+   kthread+0x3cc/0x4f0
+   ret_from_fork+0x300/0x850
 
-The resync is announced on both sides and stays at done:0.00. The Primary
-has no UpToDate data (own disk Inconsistent, source Outdated) and stays in
-suspended:no-data. dagtag_reach() keeps answering DAGTAG_WAITING because
-the connection is up.
+When no shared secret is configured the packet is accepted from any
+host that can connect to the DRBD port of a node that is waiting
+for its peer; the source address of the incoming connection is not
+compared with the configured peer address.
 
-Fix this by taking the dependency only for a peer we replicate writes to.
-A peer that is not sent our writes has nothing to wait for. When
-replication to it starts, the state change sends it the dagtag as before.
+Treat the packet as a protocol error and drop the connection.
 
-Reproduced on 05370155e and on 9.3.4 (3 nodes, one of them diskless,
-protocol A, on-no-quorum suspend-io, 5 s connection cut between a writing
-Primary SyncTarget and its source). With this patch the resync runs to
-the end in the same test. A run without the cut (5676 writes on the
-Primary SyncTarget during the resync) ends with online verify finding 0
-blocks out of sync and all writes reading back on both nodes.
-
-The resync from the Outdated source still ends with both disks Outdated;
-this patch does not change that.
-
-Signed-off-by: Kitae Yoo <kitaeyoo777@gmail.com>
+Fixes: b411b3637fa7 ("The DRBD driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 ---
- drbd/drbd_sender.c | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+Testing (QEMU, base a79543c10b20, KASAN; a user space peer that speaks
+the DRBD protocol, no shared secret configured):
+ - without this patch: the Oops above on the first P_STATE.
+ - with this patch: 5 boots, 2 attempts each; all 10 are rejected with
+   "peer is Negotiating, but sent no UUIDs", the node goes back to
+   WFConnection, and a well-behaved peer then connects and reaches
+   Connected, UpToDate/UpToDate.
+ - a well-behaved peer alone: same result as without the patch.
+ - W=1 build of drivers/block/drbd: no warning.
+Not tested: a real DRBD peer on a second node, and a configuration
+with a shared secret.
 
-diff --git a/drbd/drbd_sender.c b/drbd/drbd_sender.c
-index 010756c57..cad194a25 100644
---- a/drbd/drbd_sender.c
-+++ b/drbd/drbd_sender.c
-@@ -441,8 +441,9 @@ struct dagtag_find_result {
- 	u64 dagtag;
- };
+Not covered: device->p_uuid is also freed and cleared by
+drbd_adm_attach() under req_lock, and receive_state() reads it without
+that lock, so an attach that runs at the same time can still race with
+this read. That is a separate, older problem which this patch does not
+change; I found it by reading the code and have not reproduced it.
+
+The DRBD 9 rework that is in linux-next replaces this code; the patch
+is for mainline as it is now and for stable.
+
+The test peer is not included; I can send it to the maintainers on
+request.
+
+ drivers/block/drbd/drbd_receiver.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
+index 4869434..1495ba9 100644
+--- a/drivers/block/drbd/drbd_receiver.c
++++ b/drivers/block/drbd/drbd_receiver.c
+@@ -4244,6 +4244,10 @@ static int receive_state(struct drbd_connection *connection, struct packet_info
  
--static struct dagtag_find_result find_current_dagtag(struct drbd_resource *resource)
-+static struct dagtag_find_result find_current_dagtag(struct drbd_peer_device *peer_device)
- {
-+	struct drbd_resource *resource = peer_device->device->resource;
- 	struct drbd_connection *connection;
- 	struct dagtag_find_result ret = { 0 };
- 
-@@ -452,9 +453,19 @@ static struct dagtag_find_result find_current_dagtag(struct drbd_resource *resou
- 		/* Sending data and sending resync requests are not
- 		 * synchronized with each other, so our peer may need to wait
- 		 * until it has received more data before it can reply to this
--		 * request. */
--		ret.node_id = resource->res_opts.node_id;
--		ret.dagtag = resource->dagtag_sector;
-+		 * request.
-+		 *
-+		 * That only holds for a peer we replicate our writes to. A
-+		 * peer we do not replicate to, such as a sync source that
-+		 * became Outdated, gets neither our writes nor our dagtag, so
-+		 * it would wait for this position forever. Do not depend on
-+		 * our write stream then. When replication to this peer starts,
-+		 * the state change sends it the dagtag (see send_dagtag_work).
-+		 */
-+		if (drbd_should_do_remote(peer_device, NOW)) {
-+			ret.node_id = resource->res_opts.node_id;
-+			ret.dagtag = resource->dagtag_sector;
+ 	real_peer_disk = peer_state.disk;
+ 	if (peer_state.disk == D_NEGOTIATING) {
++		if (!device->p_uuid) {
++			drbd_err(device, "peer is Negotiating, but sent no UUIDs\n");
++			return -EIO;
 +		}
- 	} else {
- 		for_each_connection(connection, resource) {
- 			if (connection->peer_role[NOW] != R_PRIMARY)
-@@ -499,7 +510,7 @@ static void send_resync_request(struct drbd_peer_request *peer_req)
- 
- 	inc_rs_pending(peer_device);
- 
--	dagtag_result = find_current_dagtag(peer_device->device->resource);
-+	dagtag_result = find_current_dagtag(peer_device);
- 	if (dagtag_result.err) {
- 		change_cstate(peer_device->connection, C_DISCONNECTING, CS_HARD);
- 		return;
-@@ -1650,7 +1661,7 @@ static void send_ov_request(struct drbd_peer_request *peer_req)
- 
- 	inc_rs_pending(peer_device);
- 
--	dagtag_result = find_current_dagtag(peer_device->device->resource);
-+	dagtag_result = find_current_dagtag(peer_device);
- 	if (dagtag_result.err) {
- 		change_cstate(peer_device->connection, C_DISCONNECTING, CS_HARD);
- 		return;
-@@ -2600,7 +2611,7 @@ int w_e_end_ov_req(struct drbd_work *w, int cancel)
- 		}
+ 		real_peer_disk = device->p_uuid[UI_FLAGS] & 4 ? D_INCONSISTENT : D_CONSISTENT;
+ 		drbd_info(device, "real peer disk state = %s\n", drbd_disk_str(real_peer_disk));
  	}
- 
--	dagtag_result = find_current_dagtag(peer_device->device->resource);
-+	dagtag_result = find_current_dagtag(peer_device);
- 	if (dagtag_result.err)
- 		goto out;
- 
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
