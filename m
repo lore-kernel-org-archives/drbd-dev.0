@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798352164;
-	b=rz1YhbrsWJgJNwerjwP6LXeq+hDqK2HTy12DWaLzWlQjrn33lcAezlSjnt0KRlIReuoz
-	 mvuhXGUqAOWE2qcU9CkfLLJ+Kd0izTZxB9Kx1uVAgvX7x6yBV8tAj326rJcREvSr6IHyo
-	 5Swef9WMDI7+/i84Iq6eofdOVnUu3ZcfG55CyFWLBWmxKQpxZuHJSbMD3kP6cDFE7z+4Q
-	 oCa6BT8NybngPSTj4bAp9uQDIkVwUr0oodnIoJLxgA3pTS0j+aJLUzRNcwSils4H6FQUK
-	 xwf+fVySha0haSCaU2LonItOWELBm53tlLJVii2hBIYpmjJKcO7AHjJXcnm/DqhMyhA==
+	t=1798482115;
+	b=4vzxjvKpyLw1pj6vF0Vb+bavNxMS/lBRsUZ9K1cgSNyQe1wpAyZxEMU+UCKX8I2P21Yq
+	 VYoRibMMCTYD7w2TggAabCrCh0QxibjTWH9i8mzVPUSzvlZbFul1s7NE1+HhR3EQ7tpi5
+	 e4xxjsspoPuPvN5KtgW6kvigxB0Pw6fnfoAyG07neduoLmOhJuWt5DfNeN+HblKo6ywC3
+	 Glq2oqMyY16bLf127Eww1x+bvmr81bLPX1dPzIgWMXnRUxfcYE+yxzQIHPCFrBS3tXy8M
+	 NwfjShhh6EjZV8wsefijGpc+UrOWlkQVWz+dBvezXgkI6QQOrJnejmYEEnfo7Lt4Uqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798352164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482115;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hLKLyJLZeNw0tcbWwgtkqibjZCPUqze5NO9TElBX6Y0=;
-	b=C53Nfv0ypfzkdWZbkVzoN4+TQNbWGxHr9cIqoiWvsoKrQsUQFwzhtrXaG++p2EYkmFM3
-	 YbuFTU/tuAyvaeDGkmldvvzcuoCC/mMgkIUM03yw74vT8ElgBwYV3Z139g31V5Doozqa4
-	 yAWXKvN4qNTzYd/18FAjFfVJ++nA/Qi1KSPHkdHKnSRV6IkaaUOGmql6oqHQhHlEWBYY1
-	 68Ru6VU917jjKLBNMXjsIx1KE33NQ+RhQpu5eAPPDLsMnsSsz/HSyaZRDg2LP8MsVHFwG
-	 qPfjgOSmqG50cTAKnbWqiHrk1NfunOrKc+R6V3EyQDzwKA6DbB2s/NavIAu/mc48M9Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LjXk7MHLMSdLXrvemGq4bSaQTRmlkgCiSSuiLCz3cag=;
+	b=BeZDr8VWPtgxrKMfXYDdBKvbLAMyaNxh6P5I9dnmqeb9qNkZkm49Cx+PtSTPBBXMzqQo
+	 dULyZkrJqRriXUH9hzNW8ErCMmg+QSo8BEw3+8BmD/xIMqPbM8E5guFbRXy9xnoyEaHp/
+	 tpchi83TqwyHBtEtKIqSaP2/AvupS7AULQ0vMqPuIlbfZCtkCR3iB9KfehfeyGclygyNZ
+	 7PcC4Ros4ZKQ6U5C0d7lhwAusBfYyfdAo5HU8V7v01E1BK+9x4UMaSao4gQYsa5X/nzJI
+	 faqVsCKjRV0hsnyloo19STbm4fnlHrKGphXgtlYIqCk83BYTt3NQM8GAM6UmBHIOrJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=lukits.com;
-	spf=pass smtp.mailfrom=lukits.com;
-	dkim=pass header.d=lukits.com header.i=@lukits.com header.a=rsa-sha256 header.s=google header.b=Ij1Xn1ZD;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="YeBQid/M";
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A51606A31A
-	for <drbd-dev@lists.linux.dev>; Sun, 27 Dec 2026 06:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A51606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lukits.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lukits.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969FE606A682
+	for <drbd-dev@lists.linux.dev>; Mon, 28 Dec 2026 18:21:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 969FE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lukits.com header.i=@lukits.com header.a=rsa-sha256 header.s=google header.b=Ij1Xn1ZD
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso1361281a91.1
-        for <drbd-dev@lists.linux.dev>; Sat, 26 Dec 2026 22:16:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=YeBQid/M
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so38904825e9.0
+        for <drbd-dev@lists.linux.dev>; Mon, 28 Dec 2026 10:21:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lukits.com; s=google; t=1798352163; x=1798956963; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hLKLyJLZeNw0tcbWwgtkqibjZCPUqze5NO9TElBX6Y0=;
-        b=Ij1Xn1ZDg19ppCp3Zyr/FJxWNeXjuPAULi+8TgorXZhEY7rVU/gEntWX0bU5DWnaH7
-         e+DtyXwZmFAiEZN9mgn4UvYnXWI0KhhH//wHpSI47kgH9MakEVYa3e+Wv5zmXUOeofhm
-         HVtPwm9XSqifHScs6idWUcO8h4xre8yCMPOHs=
+        d=linbit.com; s=google; t=1798482113; x=1799086913; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LjXk7MHLMSdLXrvemGq4bSaQTRmlkgCiSSuiLCz3cag=;
+        b=YeBQid/MokrLsUs0GhzbmCvq/HzWp+zG1VBm+J4BtRw1iJQ1h+iAuhFu2CCB1C82lU
+         892LfkDlWzubXTry1C/9901jE7vFp7WOdBMabKpraGpz8dbcRyRtIFvxSqYPvaFIq5di
+         ILSQLn3TNkQskNEAqweTCJfDTWukP06RXiNY8THVGRIJyVVXcSKKzScQ/U5k7fmKQ6xl
+         KP611mZSyoNZ/aMpuiJmDCtA9g7oCIeAnmpPZVxZ5whE1mpTlqm/icH/hwhYzCzVtAdp
+         sagEPnINKrGQr8E8q/vz9Etp4HA3RNz90IdOdn1Gz1+rwFYYVSBeOlc3oqMRBqMdD7zU
+         GFVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798352163; x=1798956963;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hLKLyJLZeNw0tcbWwgtkqibjZCPUqze5NO9TElBX6Y0=;
-        b=dtOXHVD4r2yiAgcc32CkPF7iTQ8R/hETOVwHqmxup3nWIPpvtVfh7bVplG3QyT5xqm
-         /PhIR1q0TtDeW5iKsrTn7l4F+pvNeNQGLH8qMV7z+NQyXQQHKyUb4st4pObjCiIDjMRA
-         EKRaSRBIoUBRKX0xWTkWn9iMflFzBM+lV8ck4gLS9R6toJdpIkyMHu0gGood9GdcezAy
-         WS8WSORTm0CJ5zguZKmvV+xzjyF/OvsAKsET/qisze1eUsTnl53RPkI9N6rJI7wnQXRw
-         D+dNJbC2x5PJhRx00OC12+MKFkvZMoMm7uY8IIpVaD0adn5+4Fs8eKd/NCA6TAxvRMuL
-         qvpw==
-X-Gm-Message-State: AB4q+uGbCdCS/LMSqJF6EUHM1oHzrY0+kag1BSg6BeU7fZ0V7Wjmv6fy
-	hqU9+pubdsvP70BgXi1xRm1kyJw89IxtJMbH4JZMiPBl9wD2BSSed8N7TJT7xu9uC/Cn0kMn27g
-	66nPaC/x0fL6jOioVW+rcF4UL7yY+Q98hqBt/oTDM7YYKPXYl/CfILeXGmozP+DpHtus/2ZWt1G
-	T5Vr2OtxWwo8aiRXs+seLWwK3QsFF3L1oWuJJrvC07OzenDvZy
-X-Gm-Gg: AZFdTZdTB0aofYbu1p34w9V1znvkRUYyT1RzNYXSGwaFtmZbU+9Wp0+EZvgjx2xRGFg
-	Udq4SuRbhMomzNg5LNzRPsmJJkjjvJbnI9695kR1/VpyAqU+m5wBV+rQiXYSX8GjG6qRlavNnsC
-	8p+8XU0y5D/zuQlqTwHoGA65eim/hj7lh9InUf57I+Ho50+tdJpgEPTcwtKySml/BgBfdQWt5Il
-	lNwRZGKhE/y61t+BGGm11M4Oi2UYenMgoB3KwPxEVIIO5wucyvX3Z79blv8dNAUEwK4Oc5xXDrA
-	JTDm0GhAXqDN2ggZWknq2/HM+lNOv2pSkv/GpvjzACQ/16MCMmpchYBhSWd6wEYcpTQuG/TWT7I
-	H4Oo0y/9ScbC/2bOIb8Q9EeGXgLzn0bUdbCq4p/SCGhxnfDpi1TPaJ5plFMCVGKvJ6lWc3LXIrc
-	fyR1VmKTEVZYQKCSSff9recHujd+s5TeFzcnL2SW0eD/yDJFI6txDTtgZgMRVsLknR2xegL7mBU
-	KCYkRX4JnV01sDdvwCy/XUNJdRj9+NwRlIxZlGb8bfuRJhRvp+l6KTBjWwDf3sBF9RIfxzN3Z2J
-	OPK0YNpY9V/uIVFK3tqm1BkUtkybHdQeWZSdPrhXsKw0xGawcuBXxA==
-X-Received: by 2002:a17:90b:33c8:b0:3bb:bc0e:24a1 with SMTP id 98e67ed59e1d1-3bbbc0e27f6mr12017713a91.23.1798352162625;
-        Sat, 26 Dec 2026 22:16:02 -0800 (PST)
-Received: from localhost ([2403:6200:8851:e78f:50e:7f1c:6a27:efc6])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm8469624a12.25.2026.12.26.22.16.00
+        d=1e100.net; s=20260707; t=1798482113; x=1799086913;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LjXk7MHLMSdLXrvemGq4bSaQTRmlkgCiSSuiLCz3cag=;
+        b=eOko924GP5RyCnCCHKmQOu22VF8e3cKuBnPDf5pjjnC3RcHOaNV9JlCBGxfhpiEc3h
+         C3HGYy+OmCrWusnFuuMspcT5zLxIoRzqiHHTWvmiOrftfZXn4tdBye1vzpTEslJE1Vb0
+         bTHMcVMR7vGb0flf9Ji0Sdsbkx50rY8QnW7FTG9GR9QQu9i5nQmv4o2dxy+jkqLjUVOX
+         RKCQfBF46foy6HHp6q1q9TFzgCD6/7vcAuPK7bF7OY3rjORg7LALLcmL6cAawApGQakY
+         38UDMbTsIjasnL2wbTKcEQ7TeRRz7CorDTNNBM4kIwaK20eQrCpv76z/abNE4oZbp7li
+         ECZA==
+X-Forwarded-Encrypted: i=1; AL+hErE2lDuJJXeu2LM/H4u9FXtpHHeDRP1Y9+M64KZbFSlvgWWsNvKFyyBV7cQQU80nyBZ4/ugQvfPa+w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGQzOIPH/W6lv+BbNX3qWtCuuq6Rbwp69MLxWFVFvWWi/wRRSf4
+	/iEZhws8i4M6kXUcOX0d/mb2zXPCLw0sKjop2mDtG7DKZBdYRcRE4QV++a9oQWYfZIQ=
+X-Gm-Gg: AZFdTZdRyn1ss/l7/f+TMM9toxaD0TsjLLXsauVxfDnpVpZ1undudVBzGK+cBmcg25x
+	Uvj9kdCzWqF3w29DudUEK2aj7XCjwYEaSOEVWm4DZ7omuIUfWGKa/RFgmc8VFdYSlV6U/VeXfFf
+	MOEo70d1AGIxgXhqEaiXWcv23w8Xa7v7OkhoyX+D43d8ZN/+OfPiAhaOARmAyV2g+wF6x2LemC1
+	uMie6uKGDXTcqmpJPGgh9R4/zETja38ZH66cwR0VCUfzrLOcaoGtLyCxHdsUI+ERxZJonjjBb2U
+	Jj6rfOU50kU//Jz3nzljP3nZp22sRCLg500yjXoKcIVQp1KjAkgH34NsSTxxPTJzCQRE6pYWhMu
+	BpZiqwwV21IvHEhDxm7/bLvYsX/tjac75Hkh/HKQEfQvWH2QDy1ErrYqEG9y+RLWkXpEsayyxCv
+	/GdYlXrMJA0Heti2ysLzws6HYTMIxesAcvAulzWEZcsQNPy9bvQW37PrCEcf6vlDlz8h9DBxI5U
+	j/rwoijpCiVFABJXx53kF40Q4cxjCPNhpFx23URwlm05HtnzkBgvYjpzV2aQzNA66h6o3sQU4kL
+	b/Npyz6ZWULCeYno7UyOPwk3OvjOzanvMid4Tsphc8yVGnwgWUDgJZDzSxyHtw7hGSCbL29dKfV
+	FevhNQSoD+CGmEnXUJEDar1e3kxI4/9hvxA==
+X-Received: by 2002:a05:600c:8718:b0:4bd:ccb8:fade with SMTP id 5b1f17b1804b1-4bdcf8bfb46mr321019565e9.14.1798482112873;
+        Mon, 28 Dec 2026 10:21:52 -0800 (PST)
+Received: from localhost.localdomain (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm500805315e9.3.2026.12.28.10.21.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:16:02 -0800 (PST)
-From: Theera Suwanchatree <theera@lukits.com>
-To: drbd-dev@lists.linux.dev
-Cc: poper@lukits.com,
-	Theera Suwanchatree <theera@lukits.com>
-Subject: [PATCH] drbd: fail a write that waited across a forced demotion
-Date: Sun, 27 Dec 2026 13:15:21 +0700
-Message-ID: <20261227061521.1487-1-theera@lukits.com>
-X-Mailer: git-send-email 2.51.0.windows.1
+        Mon, 28 Dec 2026 10:21:52 -0800 (PST)
+From: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Date: Mon, 28 Dec 2026 19:21:33 +0100
+Subject: [PATCH] drbd: wake the receiver throttled at max-buffers when
+ pages are freed
 X-Mailing-List: drbd-dev@lists.linux.dev
 List-Id: <drbd-dev.lists.linux.dev>
 List-Post: <mailto:drbd-dev@lists.linux.dev>
@@ -91,170 +92,143 @@ List-Unsubscribe: <mailto:drbd-dev+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:drbd-dev+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261228-drbd-max-buffers-wake-v1-1-66d51564f0bc@linbit.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MSQqAMAxA0atI1ga0qFWvIi5am2oQB1IcQLy7x
+ eVb/P9AIGEK0CYPCJ0ceFsj8jSBYTLrSMguGlSmqlypGp1Yh4u50R7ekwS8zEzYFLoqrfG11g5
+ iuwt5vv9v17/vB9k2wKZnAAAA
+X-Change-ID: 20261228-drbd-max-buffers-wake-94765baf877d
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, drbd-dev@lists.linux.dev, 
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+X-Mailer: b4 0.14.3
 
-In failover tests with on-no-quorum suspend-io and
-on-suspended-primary-outdated force-secondary, an old write from the
-former Primary replaced data that the new Primary had already
-acknowledged. Both disks ended up with the old block. Both were
-UpToDate, and the log says nothing about the overwritten block.
+From: Lars Ellenberg <lars.ellenberg@linbit.com>
 
-What happens:
+When a device holds max-buffers pages of received data,
+drbd_alloc_pages() sleeps a full 100 ms, even when local writes complete
+and free their pages a millisecond later: nothing wakes it. On a
+Secondary the receiver thread does the sleep, so replication throughput
+is capped at about max-buffers pages per 100 ms, 80 MiB/s with the
+default of 2048 and 4 KiB pages.
 
-1. node-a is Primary and loses both peers while a write is still waiting
-   inside DRBD. IO is suspended.
-2. node-b is promoted and writes the same block.
-3. node-a is demoted by force and reconnects, which ends the suspension.
-4. The old write is submitted on node-a. It goes to the local disk and
-   to node-b.
+Fix this by waiting on a wait queue that drbd_free_pages() wakes when
+pp_in_use drops below max-buffers. The wait still ends after 100 ms and
+then allocates anyway, so max-buffers stays a soft limit.
 
-drbd_submit_bio() checks the role and cached_err_io, but only before the
-write can wait. If the write was parked on suspended_reqs, do_retry()
-passes it to __drbd_make_request(), which is past those checks. This
-happens every time, it is not a race. a635a39fae7c ("drbd: complete
-resumed writes against the new io-error state") mentions this case as
-not covered.
+Do not wait at all for read_for_csum(), which asks for a non-blocking
+allocation: return NULL, and the checksum based resync retries later.
+Until now it slept in the worker thread, which also sends the
+application writes.
 
-A write sleeping in inc_ap_bio() can get through as well. The forced
-demotion wakes it up, and if it only runs after IO has been resumed, it
-is submitted. This one is a race.
-
-The drbdsetup man page says a forced demotion "causes all pending and
-new IO requests to terminate with IO errors". So check the role and
-cached_err_io again in drbd_send_and_submit() and fail the request
-there. Postponing it is not enough, a Secondary without cached_err_io
-would retry it forever.
-
-The cached_err_io check also covers reads, and a Primary with an
-io-error policy. drbd_req_complete() already failed those requests, now
-they are not executed first.
-
-This needs f9e7eb95a352 ("drbd: release conflicts when removing a write
-from the interval tree"). Without it the retried write and a resync of
-the same block can wait for each other forever, and this patch makes
-that more likely.
-
-Fixes: 6e155c85c3e2 ("drbd: introduce fail_io state member to abort all pending and future IO")
-Fixes: e9d4b48d1518 ("drbd: let I/O drain when userspace freezes I/O on a DRBD device")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Theera Suwanchatree <theera@lukits.com>
+Fixes: d5dd409812ec ("drbd: Remove the open-coded page pool")
+Cc: stable@vger.kernel.org # 6.17+
+Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
+Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 ---
-I used Claude for this. It found the bug, wrote the patch, ran the tests
-and drafted this mail.
+ drivers/block/drbd/drbd_int.h      |  1 +
+ drivers/block/drbd/drbd_main.c     |  1 +
+ drivers/block/drbd/drbd_receiver.c | 31 ++++++++++++++-----------------
+ 3 files changed, 16 insertions(+), 17 deletions(-)
 
-Tested on kernel 6.8 with three nodes, two with a disk and one diskless,
-always the same build on all three. Rounds in which newer data was lost,
-counting only those where a write was still waiting when IO was resumed:
-
-  9.3.5                  26 of 26
-  ed422b29               28 of 28
-  ed422b29 + this patch   0 of 26
-
-If nobody takes over and node-a is still Primary when it reconnects, the
-parked writes succeed as before (2 rounds).
-
-The patch also applies to 150ebd3e01d6, but I have no build or test
-results for that one. The comment that 86b3760278c9 adds in
-may_inc_ap_bio(), "a request to be failed is executed first", is no
-longer true with this patch.
-
-Not covered: drbdsetup secondary --force on a Primary that is connected
-and not suspended. From reading the code, writes that are already in the
-transfer log are still sent after the role change. I have not tested
-that.
-
-Script to reproduce it with one block. The last read on node-b gives OLD
-without the patch and NEW with it.
-
-#!/bin/sh
-# Overwrites two blocks, so use an empty test resource.
-#
-# R needs a disk on node-a and node-b (both UpToDate), a diskless third node
-# and internal meta data. Options: protocol C, quorum majority, on-no-quorum
-# suspend-io, on-no-data-accessible suspend-io, on-suspended-primary-outdated
-# force-secondary, rr-conflict retry-connect, auto-promote yes.
-#
-# LV is the backing device on node-a (device-mapper), PORT the TCP port of R.
-# Add 1024 to BLOCK for every further run, its 4 MiB area must not be in the
-# activity log yet.
-#   R=r0 DEV=/dev/drbd0 LV=/dev/vg0/r0 PORT=7789 sh late-write.sh
-A=${A:-ssh root@node-a} B=${B:-ssh root@node-b}
-: "${R:?}" "${DEV:?}" "${LV:?}" "${PORT:?}" "${BLOCK:=2048}"
-# clean up node-a, also after Ctrl-C
-trap '$A "dmsetup resume $LV; nft delete table inet latewrite" 2>/dev/null' EXIT
-trap 'exit 1' INT TERM
-write="dd of=$DEV bs=4096 count=1 iflag=fullblock oflag=direct conv=notrunc"
-peek="bs=4096 count=1 iflag=direct skip=$BLOCK 2>/dev/null | head -c 3"
-# hold the device open to stay Primary
-hold="(exec 3<>$DEV; sleep 60) >/dev/null 2>&1 </dev/null &"
-
-$A "$hold sleep 1; printf %-4096s first | $write seek=0 2>/dev/null"
-echo "node-a is Primary. Its disk gets stuck, then one write (OLD) is issued"
-$A "dmsetup suspend --noflush --nolockfs $LV
-    (printf %-4096s OLD | $write seek=$BLOCK) >/tmp/late-write.log 2>&1 </dev/null & sleep 1"
-echo "node-a loses the network. Once IO is suspended, its disk answers again"
-$A "nft 'table inet latewrite {
-      chain i { type filter hook input priority -300; tcp sport $PORT drop; tcp dport $PORT drop; }
-      chain o { type filter hook output priority -300; tcp sport $PORT drop; tcp dport $PORT drop; }
-    }'
-    until drbdsetup status $R | grep -q suspended:quorum; do sleep .2; done
-    dmsetup resume $LV; sleep 1"
-echo "node-b takes over and writes the same block (NEW)"
-$B "until (: <>$DEV) 2>/dev/null; do sleep .5; done; $hold sleep 1"
-[ "$($B "dd if=$DEV $peek")" = OLD ] &&
-    { echo "RESULT: none. node-b has OLD already, node-a's write did not wait"; exit 4; }
-$B "until printf %-4096s NEW | $write seek=$BLOCK 2>/dev/null; do sleep .5; done"
-echo "node-b reads: $($B "dd if=$DEV $peek")"
-echo "node-a gets the network back"
-$A "nft delete table inet latewrite; sleep 2
-    until drbdsetup status $R --json | tr -d ' \n' | grep -q '\"disk-state\":\"UpToDate\".*Connected.*Established.*Connected.*Established'; do sleep .5; done"
-echo "node-a's writer got: $($A "grep -o 'Input/output error' /tmp/late-write.log || cat /tmp/late-write.log")"
-$A "drbdsetup status $R"
-echo "node-a's disk holds: $($A "dd if=$LV $peek")"
-got=$($B "dd if=$DEV $peek")
-echo "node-b reads: $got"
-case $got in
-NEW) echo "RESULT: ok" ;;
-OLD) echo "RESULT: node-b's acknowledged write is lost"; exit 3 ;;
-*) echo "RESULT: none. The last read on node-b failed"; exit 4 ;;
-esac
-
- drbd/drbd_req.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/drbd/drbd_req.c b/drbd/drbd_req.c
-index 6142ffd0..3ee75fd0 100644
---- a/drbd/drbd_req.c
-+++ b/drbd/drbd_req.c
-@@ -2268,6 +2268,26 @@ static void drbd_send_and_submit(struct drbd_request *req)
- 		maybe_pull_ahead(device);
- 	}
+diff --git a/drivers/block/drbd/drbd_int.h b/drivers/block/drbd/drbd_int.h
+index 20899a0d7e45..5a8958fdb5b1 100644
+--- a/drivers/block/drbd/drbd_int.h
++++ b/drivers/block/drbd/drbd_int.h
+@@ -902,6 +902,7 @@ struct drbd_device {
  
-+	/* drbd_submit_bio() tested the role and cached_err_io before the request
-+	 * waited (inc_ap_bio(), activity log, conflicting request,
-+	 * suspended_reqs).  A forced demotion may have come in between, and the new
-+	 * Primary may have written the same block already.  Fail the request here;
-+	 * it must reach neither the local disk nor a peer.
-+	 */
-+	if (device->cached_err_io ||
-+	    (rw == WRITE && resource->role[NOW] != R_PRIMARY)) {
-+		if (req->private_bio) {
-+			bio_put(req->private_bio);
-+			req->private_bio = NULL;
-+			put_ldev(device);
-+		}
-+		/* No backing bio will complete: a resync or peer write of the same
-+		 * block must not wait for one.
-+		 */
-+		set_bit(INTERVAL_BACKING_COMPLETED, &req->i.flags);
-+		goto out;
-+	}
-+
- 	/* A write admitted before a divergence-start event must not enter the old
- 	 * generation; its retry waits in inc_ap_bio_cond(), which mints first.
- 	 */
+ 	struct list_head resync_reads;
+ 	atomic_t pp_in_use;		/* allocated from page pool */
++	wait_queue_head_t pp_wait;	/* pp_in_use dropped below max-buffers */
+ 	atomic_t pp_in_use_by_net;	/* sendpage()d, still referenced by tcp */
+ 	wait_queue_head_t ee_wait;
+ 	struct drbd_md_io md_io;
+diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
+index 38026d38aa38..22eca5bc214c 100644
+--- a/drivers/block/drbd/drbd_main.c
++++ b/drivers/block/drbd/drbd_main.c
+@@ -1974,6 +1974,7 @@ void drbd_init_set_defaults(struct drbd_device *device)
+ 	init_waitqueue_head(&device->misc_wait);
+ 	init_waitqueue_head(&device->state_wait);
+ 	init_waitqueue_head(&device->ee_wait);
++	init_waitqueue_head(&device->pp_wait);
+ 	init_waitqueue_head(&device->al_wait);
+ 	init_waitqueue_head(&device->seq_wait);
+ 
+diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
+index 4869434dc73a..203fda71f03e 100644
+--- a/drivers/block/drbd/drbd_receiver.c
++++ b/drivers/block/drbd/drbd_receiver.c
+@@ -85,17 +85,14 @@ static struct page *__drbd_alloc_pages(unsigned int number)
+ }
+ 
+ /**
+- * drbd_alloc_pages() - Returns @number pages, retries forever (or until signalled)
++ * drbd_alloc_pages() - Returns @number pages
+  * @peer_device:	DRBD device.
+  * @number:		number of pages requested
+- * @retry:		whether to retry, if not enough pages are available right now
+- *
+- * Tries to allocate number pages, first from our own page pool, then from
+- * the kernel.
+- * Possibly retry until DRBD frees sufficient pages somewhere else.
++ * @may_wait:		whether to wait while at or above max-buffers
+  *
+  * If this allocation would exceed the max_buffers setting, we throttle
+- * allocation (schedule_timeout) to give the system some room to breathe.
++ * allocation: wait until pages are freed, for at most 100 ms, to give the
++ * system some room to breathe. A caller that may not wait gets NULL instead.
+  *
+  * We do not use max-buffers as hard limit, because it could lead to
+  * congestion and further to a distributed deadlock during online-verify or
+@@ -105,20 +102,18 @@ static struct page *__drbd_alloc_pages(unsigned int number)
+  * Returns a page chain linked via page->private.
+  */
+ struct page *drbd_alloc_pages(struct drbd_peer_device *peer_device, unsigned int number,
+-			      bool retry)
++			      bool may_wait)
+ {
+ 	struct drbd_device *device = peer_device->device;
+ 	struct page *page;
+-	struct net_conf *nc;
+-	unsigned int mxb;
+ 
+-	rcu_read_lock();
+-	nc = rcu_dereference(peer_device->connection->net_conf);
+-	mxb = nc ? nc->max_buffers : 1000000;
+-	rcu_read_unlock();
+-
+-	if (atomic_read(&device->pp_in_use) >= mxb)
+-		schedule_timeout_interruptible(HZ / 10);
++	if (may_wait)
++		wait_event_interruptible_timeout(device->pp_wait,
++						 atomic_read(&device->pp_in_use) <
++						 drbd_get_max_buffers(device),
++						 HZ / 10);
++	else if (atomic_read(&device->pp_in_use) >= drbd_get_max_buffers(device))
++		return NULL;
+ 	page = __drbd_alloc_pages(number);
+ 
+ 	if (page)
+@@ -149,6 +144,8 @@ static void drbd_free_pages(struct drbd_device *device, struct page *page)
+ 	i = atomic_sub_return(i, &device->pp_in_use);
+ 	if (i < 0)
+ 		drbd_warn(device, "ASSERTION FAILED: pp_in_use: %d < 0\n", i);
++	if (wq_has_sleeper(&device->pp_wait) && i < drbd_get_max_buffers(device))
++		wake_up(&device->pp_wait);
+ }
+ 
+ /*
 
-base-commit: ed422b29d66951c2e3fb3b98947791f5a43a684d
+---
+base-commit: b4157e095cd34c055d821541deaec9dab2d71209
+change-id: 20261228-drbd-max-buffers-wake-94765baf877d
+
+Best regards,
 -- 
-2.43.0
+Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 
